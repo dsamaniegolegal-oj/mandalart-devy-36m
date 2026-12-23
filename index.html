@@ -3,1991 +3,1430 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mandalart Jurídico 36M — Enfoque, Calma y Pomodoro</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Mandalart 36M · Plan Maestro Abogada Independiente</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (serif elegance) & Plus Jakarta Sans (clean readability) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-canvas: #FAF7F2;
-      --bg-surface: #FFFFFF;
-      --bg-cell-neutral: #FDFBF7;
-      --text-primary: #3D3530;
-      --text-secondary: #756A63;
-      --border-subtle: #E6DFD5;
-      --border-block: #C5B9AC;
-
-      --center-bg: #4A3B39;
-      --center-text: #FAF7F2;
-
-      --done-bg: #EBF1EC;
-      --done-border: #A8C0AE;
-      --done-text: #566E5C;
-
-      --p1-bg: #F3E4E1; --p1-border: #D9B7B0; --p1-accent: #8E5B52;
-      --p2-bg: #E5ECE6; --p2-border: #B6C9B9; --p2-accent: #4E6E54;
-      --p3-bg: #F5EBD9; --p3-border: #DEC7A1; --p3-accent: #8C6D3F;
-      --p4-bg: #E5E9EE; --p4-border: #B5C1CF; --p4-accent: #4A5F75;
-      --p5-bg: #EFE6EC; --p5-border: #CEB7C6; --p5-accent: #78556D;
-      --p6-bg: #F4E6DC; --p6-border: #DBBBA6; --p6-accent: #8F5E41;
-      --p7-bg: #EAE7DF; --p7-border: #C7C1B2; --p7-accent: #635D4E;
-      --p8-bg: #E3ECEB; --p8-border: #B1C8C5; --p8-accent: #456B67;
-
-      --shadow-soft: 0 4px 20px rgba(61, 53, 48, 0.05);
-      --shadow-modal: 0 12px 40px rgba(61, 53, 48, 0.14);
+      --bg-linen: #FAF7F2;
+      --text-espresso: #3D3530;
+      --text-muted: #786B63;
+      --center-burgundy: #4A3B39;
+      --border-soft: #E5DCD3;
+      --border-block: #C9BBAF;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
+      background-color: var(--bg-linen);
+      color: var(--text-espresso);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.4;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 2px 10px rgba(61, 53, 48, 0.03);
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
     }
 
-    .header-top {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-area h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--center-bg);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-area p { font-size: 0.76rem; color: var(--text-secondary); }
-    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-
-    .pomodoro-widget {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #FAF3F1;
-      border: 1px solid #DEC2BC;
-      padding: 6px 12px;
-      border-radius: 12px;
-    }
-
-    .pomo-display {
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #6E3F37;
-      min-width: 54px;
-      text-align: center;
-    }
-
-    .pomo-presets { display: flex; gap: 3px; }
-    .pomo-preset-btn { padding: 3px 6px; font-size: 0.7rem; border-radius: 6px; background: #FFFFFF; border: 1px solid #E2CECA; color: #6E3F37; }
-    .pomo-preset-btn.active-preset { background: #8E5B52; color: #FFFFFF; border-color: #8E5B52; }
-    .pomo-ctrl-btn { padding: 4px 9px; font-size: 0.75rem; font-weight: 600; border-radius: 7px; background: #8E5B52; color: #FAF7F2; border: none; }
-    .pomo-ctrl-btn:hover { background: #764941; color: #FAF7F2; }
-    .pomo-reset-btn { padding: 4px 7px; font-size: 0.75rem; background: transparent; border: 1px solid #DEC2BC; color: #6E3F37; }
-
-    .progress-widget {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg-canvas);
-      padding: 7px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .progress-bar-wrap { width: 110px; height: 8px; background: #E6DFD5; border-radius: 99px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #8E5B52, #6A8B71); width: 0%; transition: width 0.35s ease; }
-    .progress-text { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
-
-    .toolbar {
-      max-width: 1440px;
-      margin: 10px auto 0;
-      padding-top: 9px;
-      border-top: 1px dashed var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-    .tool-label { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 3px; }
-
-    button, select {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      padding: 5px 10px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    button:hover, select:hover { border-color: var(--border-block); background: var(--bg-canvas); }
-    button.active { background: var(--center-bg); color: #FAF7F2; border-color: var(--center-bg); }
-    button.btn-magic { background: #F3E4E1; border-color: #D9B7B0; color: #6E3F37; font-weight: 600; }
-    button.btn-magic:hover { background: #EBD5D0; }
-    button.btn-edit-active { background: #F5EBD9; border-color: #C9A66B; color: #6B4F23; font-weight: 600; }
-    main {
-      flex: 1;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px 20px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .today-banner {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid #D9B7B0;
-      border-left: 4px solid #8E5B52;
-      border-radius: 10px;
-      padding: 10px 16px;
-      margin-bottom: 14px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .today-banner.visible { display: flex; }
-    .today-items { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .today-chip {
-      background: #FAF3F1;
-      border: 1px solid #DEC2BC;
-      color: #5C3832;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .today-chip:hover { background: #F3E4E1; }
-
-    .mandalart-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      width: 100%;
-      background: var(--border-block);
-      padding: 10px;
-      border-radius: 14px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .mandalart-board.focus-mode { grid-template-columns: 1fr; max-width: 640px; padding: 14px; }
-    .mandalart-board.focus-mode .subgrid-3x3 { display: none; }
-    .mandalart-board.focus-mode .subgrid-3x3.focused-block { display: grid; min-height: 440px; }
-    .mandalart-board.focus-mode .cell { min-height: 128px; font-size: 0.92rem; padding: 12px; }
-
-    .subgrid-3x3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 3px;
-      background: var(--border-subtle);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .cell {
-      background: var(--bg-cell-neutral);
-      padding: 7px 6px;
-      min-height: 75px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
-      user-select: none;
-    }
-
-    .cell:hover { z-index: 2; box-shadow: inset 0 0 0 1.5px var(--border-block); }
-
-    .cell-text {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      word-break: break-word;
-      hyphens: auto;
-      padding: 2px 0;
-    }
-
-    .cell.core-goal {
-      background: var(--center-bg);
-      color: var(--center-text);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      line-height: 1.2;
-      padding: 8px;
-    }
-
-    .cell.pillar-cell { font-weight: 700; font-size: 0.74rem; }
-
-    .p1-style { background-color: var(--p1-bg) !important; color: var(--p1-accent) !important; }
-    .p2-style { background-color: var(--p2-bg) !important; color: var(--p2-accent) !important; }
-    .p3-style { background-color: var(--p3-bg) !important; color: var(--p3-accent) !important; }
-    .p4-style { background-color: var(--p4-bg) !important; color: var(--p4-accent) !important; }
-    .p5-style { background-color: var(--p5-bg) !important; color: var(--p5-accent) !important; }
-    .p6-style { background-color: var(--p6-bg) !important; color: var(--p6-accent) !important; }
-    .p7-style { background-color: var(--p7-bg) !important; color: var(--p7-accent) !important; }
-    .p8-style { background-color: var(--p8-bg) !important; color: var(--p8-accent) !important; }
-
-    .cell-meta {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.59rem;
-      color: var(--text-secondary);
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-
-    .horizon-badge { padding: 1px 4px; border-radius: 4px; background: rgba(61, 53, 48, 0.06); font-weight: 600; }
-    .exec-count { font-weight: 600; }
-
-    .cell.action-cell.completed { background-color: var(--done-bg); color: var(--done-text); }
-    .cell.action-cell.completed .cell-text { text-decoration: line-through; opacity: 0.82; }
-    .cell.today-highlight { box-shadow: inset 0 0 0 2.5px #8E5B52 !important; background-color: #FDF3F0 !important; }
-    .cell.dimmed { opacity: 0.25; }
-    .edit-mode .cell { outline: 1px dashed #B89B72; }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(61, 53, 48, 0.28);
-      backdrop-filter: blur(2px);
-      z-index: 40;
-      display: none;
-    }
-    .drawer-backdrop.open { display: block; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -440px;
-      width: 100%;
-      max-width: 420px;
-      height: 100vh;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-modal);
-      z-index: 50;
-      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open { right: 0; }
-
-    .drawer-header { padding: 20px 22px 16px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-canvas); }
-    .drawer-pillar-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
-    .drawer-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
-    .drawer-subtitle { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; display: flex; align-items: center; gap: 10px; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 20px 22px; }
-
-    .section-heading {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .exec-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-
-    .exec-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-    }
-
-    .exec-item.checked { background: var(--done-bg); border-color: var(--done-border); }
-    .exec-item input[type="checkbox"] { margin-top: 3px; accent-color: #566E5C; width: 16px; height: 16px; cursor: pointer; }
-    .exec-item label { flex: 1; font-size: 0.85rem; color: var(--text-primary); cursor: pointer; }
-    .exec-item.checked label { text-decoration: line-through; color: var(--done-text); }
-    .exec-edit-btn, .exec-delete { background: transparent; border: none; color: #A3968E; padding: 0 4px; font-size: 0.85rem; }
-    .exec-edit-btn:hover { color: #6B4F23; background: transparent; }
-    .exec-delete:hover { color: #8E5B52; background: transparent; }
-
-    .add-exec-form { display: flex; gap: 8px; margin-top: 14px; }
-    .add-exec-form input {
-      flex: 1;
-      padding: 8px 11px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .drawer-footer {
-      padding: 14px 22px;
-      border-top: 1px solid var(--border-subtle);
-      background: var(--bg-canvas);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-complete-action { flex: 1; justify-content: center; padding: 9px 14px; font-weight: 600; background: var(--center-bg); color: #FAF7F2; border-color: var(--center-bg); }
-    .btn-complete-action.is-done { background: var(--done-bg); color: var(--done-text); border-color: var(--done-border); }
-
-    .modal-box {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 22px;
-      width: 92%;
-      max-width: 400px;
-      z-index: 60;
-      box-shadow: var(--shadow-modal);
-      display: none;
-    }
-
-    .modal-box.open { display: block; }
-    .modal-box h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; margin-bottom: 10px; color: var(--center-bg); }
-    .modal-box textarea, .modal-box select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-    @media print {
-      @page { size: landscape; margin: 6mm; }
-      body { background: #FFFFFF !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      header, .today-banner, .drawer, .drawer-backdrop, .modal-box { display: none !important; }
-      main { padding: 0 !important; max-width: 100% !important; }
-      .mandalart-board {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        max-width: 100% !important;
-        gap: 4px !important;
-        padding: 4px !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        height: 96vh !important;
+    /* Highlight pulse for "¿Qué hago hoy?" */
+    @keyframes gentlePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(74, 59, 57, 0.45), 0 0 0 3px #4A3B39;
+        transform: scale(1.015);
       }
-      .mandalart-board.focus-mode .subgrid-3x3 { display: grid !important; min-height: auto !important; }
-      .subgrid-3x3 { gap: 1.5px !important; border-radius: 2px !important; }
-      .cell { min-height: 0 !important; padding: 2px 3px !important; font-size: 6.4pt !important; line-height: 1.15 !important; }
-      .cell.core-goal { font-size: 7.5pt !important; }
-.cell.pillar-cell { font-size: 6.8pt !important; }
-.cell-meta { font-size: 5pt !important; margin-top: 1px !important; }
-.cell.dimmed { opacity: 1 !important; }
-}
-@media (max-width: 900px) {
-.mandalart-board { grid-template-columns: 1fr; }
-.cell { min-height: 68px; font-size: 0.78rem; }
-}
-      .cell.pillar-cell { font-size: 6.8pt !important; }
-      .cell-meta { font-size: 5pt !important; margin-top: 1px !important; }
-      .cell.dimmed { opacity: 1 !important; }
+      50% {
+        box-shadow: 0 0 0 8px rgba(74, 59, 57, 0), 0 0 0 3px #9B5F58;
+        transform: scale(1.03);
+      }
     }
 
-    @media (max-width: 900px) {
-      .mandalart-board { grid-template-columns: 1fr; }
-      .cell { min-height: 68px; font-size: 0.78rem; }
+    .today-highlight {
+      animation: gentlePulse 2s infinite ease-in-out;
+      z-index: 20 !important;
+      position: relative;
+      border-color: #4A3B39 !important;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2ECE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9BBAF;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8988B;
+    }
+
+    /* Smooth cell transitions */
+    .mandala-cell {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .mandala-cell:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(61, 53, 48, 0.08);
+      z-index: 10;
+    }
+
+    .dimmed-cell {
+      opacity: 0.24 !important;
+      filter: grayscale(35%);
+    }
+
+    /* Drawer transition */
+    #action-drawer {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Print optimization: 1 landscape sheet */
+    @page {
+      size: landscape;
+      margin: 6mm;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-header {
+        display: flex !important;
+      }
+      #mandalart-scroll-wrapper {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      #mandalart-board {
+        min-width: 100% !important;
+        width: 100% !important;
+        gap: 4px !important;
+      }
+      .mandala-block {
+        gap: 2px !important;
+        padding: 2px !important;
+        border-width: 1.5px !important;
+        border-color: #B5A598 !important;
+      }
+      .mandala-cell {
+        min-height: 46px !important;
+        padding: 3px !important;
+        box-shadow: none !important;
+      }
+      .cell-text {
+        font-size: 7.2px !important;
+        line-height: 1.15 !important;
+      }
+      .stage-badge {
+        font-size: 5.8px !important;
+        padding: 1px 3px !important;
+      }
+      .dimmed-cell {
+        opacity: 1 !important;
+        filter: none !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <div class="header-top">
-      <div class="brand-area">
-        <h1>Plan Maestro 36 Meses · Abogada Independiente</h1>
-        <p>4 horas diarias (20 h/sem) · Especialización secuencial, calma y flujo de caja</p>
-      </div>
-
-      <div class="header-right">
-        <div class="pomodoro-widget" title="Temporizador para tus bloques de enfoque">
-          <div class="pomo-presets">
-            <button type="button" class="pomo-preset-btn" onclick="setPomodoroMinutes(5, this)">5m</button>
-            <button type="button" class="pomo-preset-btn active-preset" onclick="setPomodoroMinutes(25, this)">25m</button>
-            <button type="button" class="pomo-preset-btn" onclick="setPomodoroMinutes(45, this)">45m</button>
-            <button type="button" class="pomo-preset-btn" onclick="setPomodoroMinutes(90, this)">90m</button>
-          </div>
-          <span class="pomo-display" id="pomoDisplay">25:00</span>
-          <button type="button" class="pomo-ctrl-btn" id="pomoToggleBtn" onclick="togglePomodoro()">▶ Iniciar</button>
-          <button type="button" class="pomo-reset-btn" onclick="resetPomodoro()" title="Reiniciar reloj">↺</button>
-        </div>
-
-        <div class="progress-widget">
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="globalProgressFill"></div>
-          </div>
-          <span class="progress-text" id="globalProgressText">0 / 64 acciones (0%)</span>
-        </div>
-      </div>
+  <!-- Print-only header -->
+  <div id="print-header" class="hidden items-center justify-between border-b border-[#C9BBAF] pb-2 mb-2 px-1">
+    <div>
+      <h1 class="font-serif-display text-lg font-bold text-[#3D3530]">Mandalart · Plan Maestro a 36 Meses</h1>
+      <p class="text-[10px] text-[#786B63]">Abogada Independiente en Panamá · 4 h/tarde (20 h/semana)</p>
     </div>
+    <div id="print-progress" class="text-[11px] font-semibold text-[#4A3B39]"></div>
+  </div>
 
-    <div class="toolbar">
-      <div class="tool-group">
-        <span class="tool-label">Vista:</span>
-        <button type="button" id="btnViewFull" class="active" onclick="setViewMode('full')">Cuadrícula 9×9</button>
-        <button type="button" id="btnViewFocus" onclick="setViewMode('focus')">Modo Enfoque (1 Pilar)</button>
-        <select id="pillarSelector" style="display:none;" onchange="selectFocusPillar(this.value)">
-          <option value="0">1. Ancla de Calma y Temperamento</option>
-          <option value="1">2. Orden y Constancia Diaria</option>
-          <option value="2">3. Flujo de Caja Inmediato</option>
-          <option value="3">4. Especialización Secuencial</option>
-          <option value="4">5. Habilidades Técnicas y Oratoria</option>
-          <option value="5">6. Reputación y Red Académica</option>
-          <option value="6">7. Salud Financiera del Despacho</option>
-          <option value="7">8. Inglés de Cero a B2</option>
-        </select>
+  <!-- TOP HEADER & CONTROLS -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DCD3] shadow-[0_2px_12px_rgba(61,53,48,0.03)]">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-col gap-2.5">
+      
+      <!-- Row 1: Brand Title + Pomodoro Timer -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Progress -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#4A3B39]"></span>
+              <h1 class="font-serif-display text-xl sm:text-2xl font-semibold tracking-tight text-[#3D3530] leading-tight">
+                Plan Maestro 36 Meses
+              </h1>
+            </div>
+            <p class="text-xs text-[#786B63] mt-0.5">
+              Mandalart 9×9 · Abogada Independiente en Panamá · 4 h/tarde (20 h/sem)
+            </p>
+          </div>
+
+          <!-- Global Progress Bar -->
+          <div class="flex flex-col justify-center bg-white/80 border border-[#E5DCD3] rounded-xl px-3.5 py-2 min-w-[210px] shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#3D3530] mb-1">
+              <span>Progreso Global</span>
+              <span id="progress-label" class="text-[#4A3B39]">0 / 64 · 0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#EFE8DF] overflow-hidden">
+              <div id="progress-bar-fill" class="h-full rounded-full bg-[#4A3B39] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pomodoro Timer -->
+        <div class="flex flex-wrap items-center gap-2 bg-white/90 border border-[#E5DCD3] rounded-2xl px-3 py-2 shadow-sm">
+          <div class="flex items-center gap-2 pr-2 border-r border-[#E5DCD3]">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#786B63]">Pomodoro</span>
+            <span id="timer-display" class="font-mono text-lg sm:text-xl font-bold text-[#4A3B39] min-w-[62px] text-center">25:00</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="setTimerMinutes(5)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition">5m</button>
+            <button onclick="setTimerMinutes(25)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition" data-active="true">25m</button>
+            <button onclick="setTimerMinutes(45)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition">45m</button>
+            <button onclick="setTimerMinutes(90)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition">90m</button>
+          </div>
+          <div class="flex items-center gap-1.5 pl-1 border-l border-[#E5DCD3]">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm">
+              Iniciar
+            </button>
+            <button onclick="resetTimer()" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-[#D9CEC3] hover:bg-[#F5EFE8] text-[#3D3530] transition" title="Reiniciar temporizador">
+              Reiniciar
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="tool-group">
-        <span class="tool-label">Etapa:</span>
-        <button type="button" class="horizon-btn active" onclick="setHorizonFilter('ALL', this)">Todos (36M)</button>
-        <button type="button" class="horizon-btn" onclick="setHorizonFilter('M1-3', this)">Meses 1–3</button>
-        <button type="button" class="horizon-btn" onclick="setHorizonFilter('M4-6', this)">Meses 4–6</button>
-        <button type="button" class="horizon-btn" onclick="setHorizonFilter('M7-12', this)">Meses 7–12</button>
-        <button type="button" class="horizon-btn" onclick="setHorizonFilter('M13-36', this)">Meses 13–36</button>
+      <!-- Row 2: View Switcher + Stage Filters + Utility Actions -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- View Mode -->
+          <div class="inline-flex bg-[#EFE8DF] p-0.5 rounded-xl border border-[#E5DCD3]">
+            <button id="btn-view-grid" onclick="setViewMode('grid')" class="px-3 py-1 text-xs font-semibold rounded-[10px] bg-white text-[#4A3B39] shadow-sm transition">
+              Cuadrícula 9×9
+            </button>
+            <button id="btn-view-focus" onclick="setViewMode('focus')" class="px-3 py-1 text-xs font-semibold rounded-[10px] text-[#786B63] hover:text-[#3D3530] transition">
+              Modo Enfoque
+            </button>
+          </div>
+
+          <!-- Stage Filter -->
+          <div class="flex flex-wrap items-center gap-1 bg-white/75 px-2 py-1 rounded-xl border border-[#E5DCD3]">
+            <span class="text-[11px] font-semibold text-[#786B63] mr-1">Etapa:</span>
+            <button onclick="setStageFilter('ALL')" data-stage="ALL" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition">Todos (36M)</button>
+            <button onclick="setStageFilter('M1-3')" data-stage="M1-3" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M1-3</button>
+            <button onclick="setStageFilter('M4-6')" data-stage="M4-6" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M4-6</button>
+            <button onclick="setStageFilter('M7-12')" data-stage="M7-12" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M7-12</button>
+            <button onclick="setStageFilter('M13-36')" data-stage="M13-36" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M13-36</button>
+          </div>
+
+          <!-- What to do today -->
+          <button onclick="pickTodayActions()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EEDFDA] hover:bg-[#E4CFC8] text-[#4A3B39] border border-[#D9BEB6] transition shadow-sm">
+            <span>✨</span>
+            <span>¿Qué hago hoy?</span>
+          </button>
+        </div>
+
+        <!-- Utility Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-edit-mode" onclick="toggleEditMode()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
+            Modo Edición: OFF
+          </button>
+          <button onclick="exportJSON()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
+            Exportar JSON
+          </button>
+          <button onclick="triggerImportJSON()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
+            Importar JSON
+          </button>
+          <input id="import-file-input" type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+          <button onclick="window.print()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#3D3530] hover:bg-[#2B2521] text-white transition shadow-sm">
+            Imprimir / PDF
+          </button>
+        </div>
       </div>
 
-      <div class="tool-group">
-        <button type="button" class="btn-magic" onclick="pickTodayActions()">✨ ¿Qué hago hoy?</button>
-        <button type="button" id="btnEditToggle" onclick="toggleEditMode()">✎ Modo Edición</button>
-        <button type="button" onclick="exportJSON()" title="Descargar respaldo">↓ JSON</button>
-        <button type="button" onclick="document.getElementById('importFileInput').click()" title="Cargar respaldo">↑ JSON</button>
-        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
-        <button type="button" onclick="window.print()" title="Imprimir o guardar en PDF">🖨️ PDF</button>
-      </div>
     </div>
   </header>
 
-  <main>
-    <div class="today-banner" id="todayBanner">
-      <div class="today-items" id="todayItemsContainer"></div>
-      <button type="button" onclick="clearTodayHighlight()">Limpiar enfoque de hoy</button>
+  <!-- FOCUS MODE PILLAR BAR (visible only in focus view) -->
+  <div id="focus-pillar-bar" class="no-print hidden max-w-[1100px] w-full mx-auto px-4 pt-4">
+    <div id="focus-pillar-tabs" class="flex flex-wrap items-center justify-center gap-2"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-[1600px] mx-auto px-2 sm:px-4 py-3 sm:py-4">
+    <!-- Toast / Status Notification -->
+    <div id="toast-banner" class="no-print hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#4A3B39] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span id="toast-message"></span>
     </div>
 
-    <div class="mandalart-board" id="mandalartBoard"></div>
+    <!-- 9x9 MANDALART GRID VIEW -->
+    <div id="mandalart-scroll-wrapper" class="w-full overflow-x-auto pb-4">
+      <div id="mandalart-board" class="min-w-[1060px] grid grid-cols-3 gap-2.5 sm:gap-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- FOCUS MODE VIEW (1 Pillar at a time) -->
+    <div id="focus-view-container" class="hidden max-w-[980px] mx-auto pt-2 pb-10">
+      <!-- Rendered dynamically by JS -->
+    </div>
   </main>
 
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="execDrawer">
-    <div class="drawer-header">
-      <span class="drawer-pillar-tag" id="drawerPillarTag">Pilar</span>
-      <h2 class="drawer-title" id="drawerActionTitle">Título de la acción</h2>
-      <div class="drawer-subtitle">
-        <span id="drawerHorizonBadge">Etapa: M1-3</span>
-        <span>·</span>
-        <span id="drawerExecProgress">0/3 pasos</span>
+  <!-- LEGEND FOOTER (no-print) -->
+  <footer class="no-print border-t border-[#E5DCD3] bg-[#F5EFE8]/60 py-2.5 px-4 text-center text-[11px] text-[#786B63]">
+    Haz clic en cualquier acción para abrir sus micro-ejecuciones · Doble clic en una celda (o activa <strong>Modo Edición</strong>) para editar texto y etapa · Guardado automático en tu navegador.
+  </footer>
+
+  <!-- ACTION DETAIL SIDE DRAWER -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="no-print fixed inset-0 bg-[#3D3530]/25 backdrop-blur-[1px] z-40 hidden"></div>
+  <aside id="action-drawer" class="no-print fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF7F2] border-l border-[#D9CEC3] shadow-2xl z-50 translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div id="drawer-header" class="p-5 border-b border-[#E5DCD3] flex items-start justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span id="drawer-pillar-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+          <span id="drawer-stage-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/80 border border-[#D9CEC3] text-[#4A3B39]"></span>
+        </div>
+        <h2 id="drawer-title" class="font-serif-display text-lg font-semibold text-[#3D3530] leading-snug"></h2>
+      </div>
+      <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-black/5 text-[#5B4F47] transition" aria-label="Cerrar panel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Complete Toggle Card -->
+      <div class="bg-white border border-[#E5DCD3] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+        <div>
+          <p class="text-sm font-semibold text-[#3D3530]">Estado de la acción</p>
+          <p id="drawer-status-sub" class="text-xs text-[#786B63]">Pendiente de completar</p>
+        </div>
+        <button id="drawer-complete-btn" onclick="toggleDrawerActionComplete()" class="px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm"></button>
+      </div>
+
+      <!-- Stage Selector inside Drawer -->
+      <div class="flex items-center justify-between bg-white/70 border border-[#E5DCD3] rounded-xl px-3.5 py-2.5">
+        <span class="text-xs font-semibold text-[#5B4F47]">Etapa asignada</span>
+        <select id="drawer-stage-select" onchange="updateDrawerStage(this.value)" class="text-xs font-semibold bg-[#FAF7F2] border border-[#D9CEC3] rounded-lg px-2.5 py-1 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
+          <option value="M1-3">Meses 1-3 (M1-3)</option>
+          <option value="M4-6">Meses 4-6 (M4-6)</option>
+          <option value="M7-12">Meses 7-12 (M7-12)</option>
+          <option value="M13-36">Meses 13-36 (M13-36)</option>
+        </select>
+      </div>
+
+      <!-- Micro-executions List -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#786B63]">Micro-ejecuciones paso a paso</h3>
+          <span id="drawer-micro-count" class="text-[11px] font-semibold text-[#4A3B39]">0/0</span>
+        </div>
+        <div id="drawer-micro-list" class="space-y-2"></div>
+
+        <!-- Add Micro-execution -->
+        <form onsubmit="addMicroStep(event)" class="mt-3 flex gap-2">
+          <input id="new-micro-input" type="text" placeholder="Añadir micro-paso..." class="flex-1 text-xs bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] placeholder-[#A3958B] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30" />
+          <button type="submit" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">
+            Añadir
+          </button>
+        </form>
       </div>
     </div>
 
-    <div class="drawer-body">
-      <div class="section-heading">
-        <span>Micro-ejecuciones (Paso a paso)</span>
-        <button type="button" style="padding:3px 8px; font-size:0.72rem;" onclick="openEditModalFromDrawer()">✎ Editar acción</button>
-      </div>
-      <ul class="exec-list" id="drawerExecList"></ul>
-
-      <form class="add-exec-form" onsubmit="addExecutionStep(event)">
-        <input type="text" id="newExecInput" placeholder="Añadir nuevo micro-paso..." />
-        <button type="submit">+ Añadir</button>
-      </form>
-    </div>
-
-    <div class="drawer-footer">
-      <button type="button" class="btn-complete-action" id="btnToggleActionDone" onclick="toggleCurrentActionDone()">✓ Marcar acción como completada</button>
-      <button type="button" onclick="closeDrawer()">Cerrar</button>
+    <!-- Drawer Footer -->
+    <div class="p-4 border-t border-[#E5DCD3] bg-[#F5EFE8]/60 flex items-center justify-between">
+      <button onclick="openEditModalFromDrawer()" class="text-xs font-semibold text-[#4A3B39] hover:underline">
+        Editar texto de la acción
+      </button>
+      <button onclick="closeDrawer()" class="px-4 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
+        Listo
+      </button>
     </div>
   </aside>
 
-  <div class="modal-box" id="editModal">
-    <h3 id="editModalTitle">Editar elemento</h3>
-    <textarea id="editModalText" rows="3"></textarea>
-    <div id="editHorizonWrap">
-      <label style="font-size:0.78rem; color:var(--text-secondary); display:block; margin-bottom:4px;">Etapa del plan (36 meses):</label>
-      <select id="editModalHorizon">
-        <option value="M1-3">M1-3 (Meses 1 a 3)</option>
-        <option value="M4-6">M4-6 (Meses 4 a 6)</option>
-        <option value="M7-12">M7-12 (Meses 7 a 12)</option>
-        <option value="M13-36">M13-36 (Meses 13 a 36)</option>
-      </select>
-    </div>
-    <div class="modal-actions">
-      <button type="button" onclick="closeEditModal()">Cancelar</button>
-      <button type="button" class="active" onclick="saveEditModal()">Guardar cambios</button>
+  <!-- CELL EDIT MODAL (no alert/prompt) -->
+  <div id="edit-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4">
+    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-md p-5">
+      <h3 id="edit-modal-title" class="font-serif-display text-lg font-semibold text-[#3D3530] mb-3">Editar celda</h3>
+      <label class="block text-xs font-semibold text-[#786B63] mb-1">Texto</label>
+      <textarea id="edit-modal-text" rows="3" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl p-3 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30"></textarea>
+
+      <div id="edit-modal-stage-wrap" class="mt-3 hidden">
+        <label class="block text-xs font-semibold text-[#786B63] mb-1">Etapa</label>
+        <select id="edit-modal-stage" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
+          <option value="M1-3">M1-3 (Meses 1-3)</option>
+          <option value="M4-6">M4-6 (Meses 4-6)</option>
+          <option value="M7-12">M7-12 (Meses 7-12)</option>
+          <option value="M13-36">M13-36 (Meses 13-36)</option>
+        </select>
+      </div>
+
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">Cancelar</button>
+        <button onclick="saveEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">Guardar cambios</button>
+      </div>
     </div>
   </div>
+
   <script>
-    const STORAGE_KEY = 'mandalart_abogada_36m_v2';
+    const STORAGE_KEY = 'mandalart_abogada_panama_36m_v1';
 
-    const DEFAULT_DATA = {
-      coreGoal: "Abogada Independiente Especialista: Resp. Civil, Seguros, Datos y Ciberseguridad · Inglés B2 · Reputación y Solidez",
-      pillars: [
-        {
-          id: 0,
-          styleClass: "p1-style",
-          title: "1. Ancla de Calma y Temperamento",
-          actions: [
-            {
-              text: "Iniciar la tarde con silencio breve",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Apagar notificaciones del teléfono 5 minutos antes de las 2:00 p. m.", done: false },
-                { text: "Respirar profundo 3 veces antes de abrir la computadora.", done: false },
-                { text: "Encomendar el trabajo del día en silencio.", done: false }
-              ]
-            },
-            {
-              text: "Elegir una sola tarea prioritaria diaria",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Revisar el tablero al iniciar el bloque.", done: false },
-                { text: "Seleccionar máximo 1 o 2 micro-acciones del día.", done: false },
-                { text: "Cerrar pestañas que no correspondan a esa tarea.", done: false }
-              ]
-            },
-            {
-              text: "Aplicar regla de cinco minutos iniciales",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Poner temporizador de 5 minutos ante tareas que den pereza.", done: false },
-                { text: "Empezar sin buscar perfección estética.", done: false },
-                { text: "Continuar una vez superada la resistencia inicial.", done: false }
-              ]
-            },
-            {
-              text: "Publicar borradores al ochenta por ciento",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Revisar ortografía y fondo legal una sola vez.", done: false },
-                { text: "Evitar reescribir párrafos por miedo al juicio.", done: false },
-                { text: "Enviar o publicar el trabajo listo.", done: false }
-              ]
-            },
-            {
-              text: "Anotar ideas sueltas en libreta aparte",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Mantener un cuaderno físico junto al teclado.", done: false },
-                { text: "Escribir cualquier idea nueva que surja de repente.", done: false },
-                { text: "Volver de inmediato a la tarea actual.", done: false }
-              ]
-            },
-            {
-              text: "Frenar impulsos de comprar cursos nuevos",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Aplicar regla de espera obligatoria de 72 horas.", done: false },
-                { text: "Verificar si el curso corresponde al trimestre actual.", done: false },
-                { text: "Descartar si desvía del plan secuencial.", done: false }
-              ]
-            },
-            {
-              text: "Cerrar el escritorio al terminar bloques",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Guardar documentos físicos en su carpeta.", done: false },
-                { text: "Cerrar pestañas del navegador.", done: false },
-                { text: "Dejar la mesa despejada para mañana.", done: false }
-              ]
-            },
-            {
-              text: "Practicar examen breve de cierre diario",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Dedicar 5 minutos finales a evaluar cumplimiento.", done: false },
-                { text: "Agradecer lo avanzado sin autocrítica destructiva.", done: false },
-                { text: "Dejar anotada la primera tarea de mañana.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 1,
-          styleClass: "p2-style",
-          title: "2. Orden y Constancia Diaria",
-          actions: [
-            {
-              text: "Respetar horario fijo de cuatro horas",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Bloquear tardes de lunes a viernes (2:00 p. m. a 6:00 p. m.).", done: false },
-                { text: "Avisar a familiares que estás en horario laboral.", done: false },
-                { text: "Silenciar redes sociales personales en ese horario.", done: false }
-              ]
-            },
-            {
-              text: "Dividir la tarde en bloques claros",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Bloque 1 (90 min): Práctica legal y trámites de caja.", done: false },
-                { text: "Bloque 2 (90 min): Especialización secuencial y habilidades.", done: false },
-                { text: "Bloque 3 (45 min): Inglés · Bloque 4 (15 min): Cierre y finanzas.", done: false }
-              ]
-            },
-            {
-              text: "Usar temporizador visual por cada bloque",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Usar el reloj Pomodoro superior para cada bloque de 90 o 45 min.", done: false },
-                { text: "Tomar 5 minutos de pausa estirando el cuerpo entre bloques.", done: false }
-              ]
-            },
-            {
-              text: "Planificar la semana cada viernes tarde",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Usar los últimos 15 minutos del viernes.", done: false },
-                { text: "Revisar avances logrados en la semana.", done: false },
-                { text: "Dejar asignadas las tareas del lunes.", done: false }
-              ]
-            },
-            {
-              text: "Mantener carpetas digitales limpias y nombradas",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Crear carpetas: Idoneidades, Municipios, Clientes, Estudio.", done: false },
-                { text: "Nombrar archivos con fecha y tema (AAAA-MM-DD_Nombre).", done: false }
-              ]
-            },
-            {
-              text: "Registrar avance diario en una línea",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Marcar casillas completadas en este Mandalart.", done: false },
-                { text: "Anotar horas reales trabajadas en tu bitácora.", done: false }
-              ]
-            },
-            {
-              text: "Depurar pendientes acumulados cada fin mes",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Revisar lista de pendientes el último viernes del mes.", done: false },
-                { text: "Eliminar tareas que ya no aportan valor.", done: false },
-                { text: "Reprogramar solo las esenciales.", done: false }
-              ]
-            },
-            {
-              text: "Evaluar cumplimiento trimestral y ajustar ritmo",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Revisar porcentaje de avance cada 90 días.", done: false },
-                { text: "Ajustar cargas si algún bloque resultó muy pesado.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 2,
-          styleClass: "p3-style",
-          title: "3. Flujo de Caja Inmediato",
-          actions: [
-            {
-              text: "Armar checklist estándar para gestionar idoneidades",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Listar requisitos exactos por profesión y junta técnica en Panamá.", done: false },
-                { text: "Crear plantilla de solicitud y poder.", done: false },
-                { text: "Definir tiempos estimados de respuesta.", done: false }
-              ]
-            },
-            {
-              text: "Estandarizar requisitos de trámites municipales frecuentes",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Documentar pasos para avisos de operación y permisos municipales.", done: false },
-                { text: "Crear hoja de ruta clara para paz y salvo e inscripciones.", done: false }
-              ]
-            },
-            {
-              text: "Definir tarifas claras por paquetes administrativos",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Calcular costos de timbres, copias y transporte.", done: false },
-                { text: "Fijar honorarios base competitivos.", done: false },
-                { text: "Redactar hoja de cotización rápida.", done: false }
-              ]
-            },
-            {
-              text: "Crear plantillas base de poderes y solicitudes",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Redactar modelos listos para rellenar.", done: false },
-                { text: "Verificar formalidades legales vigentes en Panamá.", done: false },
-                { text: "Guardar en carpeta de acceso rápido.", done: false }
-              ]
-            },
-            {
-              text: "Ofrecer gestión administrativa a recién graduados",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Identificar grupos de egresados que requieren idoneidad.", done: false },
-                { text: "Enviar mensaje claro ofreciendo gestión llave en mano.", done: false }
-              ]
-            },
-            {
-              text: "Contactar comercios locales para trámites municipales",
-              horizon: "M4-6",
-done: false,
-steps: [
-{ text: "Listar emprendedores y comercios locales en crecimiento.", done: false },
-{ text: "Ofrecer regularización municipal y permisos sin filas.", done: false }
-]
-},
-{
-text: "Establecer seguimiento semanal de expedientes activos",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Crear tabla: Cliente / Trámite / Institución / Estado / Próximo paso.", done: false },
-{ text: "Revisar estatus de todos los expedientes cada miércoles.", done: false }
-]
-},
-{
-text: "Solicitar reseñas tras entregar trámites exitosos",
-horizon: "M4-6",
-done: false,
-steps: [
-{ text: "Pedir testimonio breve por WhatsApp al entregar la resolución.", done: false },
-{ text: "Guardar captura para respaldo de reputación.", done: false }
-]
-}
-]
-},
-{
-id: 3,
-styleClass: "p4-style",
-title: "4. Especialización Secuencial",
-actions: [
-{
-text: "Completar formación base en Compliance corporativo",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Asistir con disciplina a las clases del diplomado/curso.", done: false },
-{ text: "Tomar apuntes estructurados por módulo.", done: false },
-{ text: "Entregar evaluaciones en fecha.", done: false }
-]
-},
-{
-text: "Redactar manual básico de prevención lavado",  
-horizon: "M4-6",
-done: false,
-steps: [
-{ text: "Aplicar lo aprendido en Compliance a un caso práctico.", done: false },
-{ text: "Crear modelo de debida diligencia (KYC) para tu despacho.", done: false }
-]
-},
-{
-text: "Estudiar marco legal de Responsabilidad Civil",
-horizon: "M7-12",
-done: false,
-steps: [
-{ text: "Elegir un solo libro guía o curso de daños y perjuicios.", done: false },
-{ text: "Resumir jurisprudencia civil clave de Panamá.", done: false }
-]
-},
-{
-text: "Analizar pólizas y reclamos de seguros",
-horizon: "M7-12",
-done: false,
-steps: [
-{ text: "Estudiar el contrato de seguro y exclusiones frecuentes.", done: false },
-{ text: "Redactar guía práctica de reclamación ante aseguradoras.", done: false }
-]
-},
-{
-text: "Dominar Ley 81 de Protección Datos",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Estudiar la Ley 81 de Panamá y su reglamento ejecutivo.", done: false },
-{ text: "Elaborar checklist de cumplimiento para empresas y clínicas.", done: false }
-]
-},
-{
-text: "Diseñar plantillas de políticas de privacidad",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Redactar avisos de privacidad y cláusulas de consentimiento.", done: false },
-{ text: "Crear modelo de contrato de encargado de tratamiento.", done: false }
-]
-},
-{
-text: "Cursar especialización en Ciberseguridad para abogados",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Estudiar fundamentos ISO 27001, gestión de brechas y delitos informáticos.", done: false },
-{ text: "Traducir requisitos técnicos a obligaciones contractuales.", done: false }
-]
-},
-{
-text: "Integrar servicios legales de datos y ciberseguridad",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Unificar portafolio de auditoría preventiva (Compliance + Ley 81 + Cyber).", done: false },
-{ text: "Preparar propuesta comercial B2B.", done: false }
-]
-}
-]
-},
-              done: false,
-              steps: [
-                { text: "Listar emprendedores y comercios locales en crecimiento.", done: false },
-                { text: "Ofrecer regularización municipal y permisos sin filas.", done: false }
-              ]
-            },
-            {
-              text: "Establecer seguimiento semanal de expedientes activos",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Crear tabla: Cliente / Trámite / Institución / Estado / Próximo paso.", done: false },
-                { text: "Revisar estatus de todos los expedientes cada miércoles.", done: false }
-              ]
-            },
-            {
-              text: "Solicitar reseñas tras entregar trámites exitosos",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Pedir testimonio breve por WhatsApp al entregar la resolución.", done: false },
-                { text: "Guardar captura para respaldo de reputación.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 3,
-          styleClass: "p4-style",
-          title: "4. Especialización Secuencial",
-          actions: [
-            {
-              text: "Completar formación base en Compliance corporativo",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Asistir con disciplina a las clases del diplomado/curso.", done: false },
-                { text: "Tomar apuntes estructurados por módulo.", done: false },
-                { text: "Entregar evaluaciones en fecha.", done: false }
-              ]
-            },
-            {
-              text: "Redactar manual básico de prevención lavado",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Aplicar lo aprendido en Compliance a un caso práctico.", done: false },
-                { text: "Crear modelo de debida diligencia (KYC) para tu despacho.", done: false }
-              ]
-            },
-            {
-              text: "Estudiar marco legal de Responsabilidad Civil",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Elegir un solo libro guía o curso de daños y perjuicios.", done: false },
-                { text: "Resumir jurisprudencia civil clave de Panamá.", done: false }
-              ]
-            },
-            {
-              text: "Analizar pólizas y reclamos de seguros",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Estudiar el contrato de seguro y exclusiones frecuentes.", done: false },
-                { text: "Redactar guía práctica de reclamación ante aseguradoras.", done: false }
-              ]
-            },
-            {
-              text: "Dominar Ley 81 de Protección Datos",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Estudiar la Ley 81 de Panamá y su reglamento ejecutivo.", done: false },
-                { text: "Elaborar checklist de cumplimiento para empresas y clínicas.", done: false }
-              ]
-            },
-            {
-              text: "Diseñar plantillas de políticas de privacidad",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Redactar avisos de privacidad y cláusulas de consentimiento.", done: false },
-                { text: "Crear modelo de contrato de encargado de tratamiento.", done: false }
-              ]
-            },
-            {
-              text: "Cursar especialización en Ciberseguridad para abogados",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Estudiar fundamentos ISO 27001, gestión de brechas y delitos informáticos.", done: false },
-                { text: "Traducir requisitos técnicos a obligaciones contractuales.", done: false }
-              ]
-            },
-            {
-              text: "Integrar servicios legales de datos y ciberseguridad",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Unificar portafolio de auditoría preventiva (Compliance + Ley 81 + Cyber).", done: false },
-                { text: "Preparar propuesta comercial B2B.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 4,
-          styleClass: "p5-style",
-          title: "5. Habilidades Técnicas y Oratoria",
-          actions: [
-            {
-              text: "Grabar videos educativos cortos dos veces semana",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Preparar guion claro de 60 segundos.", done: false },
-                { text: "Grabar cuidando postura, mirada y tono de voz.", done: false },
-                { text: "Publicar cada martes y sábado.", done: false }
-              ]
-            },
-            {
-              text: "Practicar lectura en voz alta diaria",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Leer 10 minutos diarios de doctrina o fallos.", done: false },
-                { text: "Modular entonación, pausas y dicción.", done: false }
-              ]
-            },
-            {
-              text: "Aplicar estructura clara en redacción jurídica",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Usar párrafos cortos y encabezados descriptivos.", done: false },
-                { text: "Eliminar lenguaje rebuscado innecesario en contratos y escritos.", done: false }
-              ]
-            },
-            {
-              text: "Crear carpeta de cláusulas jurídicas reutilizables",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Guardar mejores cláusulas (confidencialidad, datos, honorarios).", done: false },
-                { text: "Clasificar por materia para redacción ágil.", done: false }
-              ]
-            },
-            {
-              text: "Estructurar casos usando matrices de pensamiento crítico",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Separar cada caso en: Hechos probados, Norma, Riesgos y Opciones.", done: false },
-                { text: "Evitar responder consultas legales por impulso.", done: false }
-              ]
-            },
-            {
-              text: "Organizar métricas del despacho en hojas cálculo",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Registrar consultas recibidas y tasa de cierre.", done: false },
-                { text: "Medir tiempos promedio por tipo de trámite.", done: false }
-              ]
-            },
-            {
-              text: "Analizar datos de siniestros y sanciones públicas",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Recopilar resoluciones públicas (ANTAI / SuperSeguros).", done: false },
-                { text: "Identificar patrones frecuentes de incumplimiento.", done: false }
-              ]
-            },
-            {
-              text: "Preparar ponencias prácticas con apoyo visual",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Diseñar presentaciones limpias y ejecutivas.", done: false },
-                { text: "Ensayar exposiciones con cronómetro.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 5,
-          styleClass: "p6-style",
-          title: "6. Reputación y Red Académica",
-          actions: [
-            {
-              text: "Optimizar perfil profesional en LinkedIn e Instagram",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Actualizar fotografía profesional y biografía clara.", done: false },
-                { text: "Enfocar propuesta en resolver necesidades concretas.", done: false },
-                { text: "Configurar enlace directo de contacto.", done: false }
-              ]
-            },
-            {
-              text: "Publicar carruseles prácticos sobre trámites y derechos",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Diseñar 1 carrusel semanal explicando un problema y su solución.", done: false },
-                { text: "Usar lenguaje cercano que genere confianza.", done: false }
-              ]
-            },
-            {
-              text: "Responder dudas frecuentes con guías descargables",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Crear PDF breve sobre trámites de idoneidad.", done: false },
-                { text: "Crear guía rápida sobre qué hacer tras un accidente de tránsito.", done: false }
-              ]
-            },
-            {
-              text: "Conectar con corredores de seguros locales",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Identificar 10 corredores de seguros activos.", done: false },
-                { text: "Ofrecer apoyo legal para sus clientes en reclamos y daños.", done: false }
-              ]
-            },
-            {
-              text: "Participar activamente en eventos y congresos jurídicos",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Asistir a seminarios de derecho, seguros o tecnología.", done: false },
-                { text: "Hacer una pregunta pertinente y saludar a ponentes.", done: false }
-              ]
-            },
-            {
-              text: "Contactar profesores y centros de investigación",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Escribir a docentes de tus especializaciones agradeciendo sus clases.", done: false },
-{ text: "Consultar oportunidades de colaboración o investigación.", done: false }
-]
-},
-{
-text: "Publicar artículos jurídicos en revistas o blogs",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Redactar 1 artículo semestral sobre Daños, Ley 81 o Ciberseguridad.", done: false },
-{ text: "Postularlo a revistas jurídicas o boletines gremiales.", done: false }
-]
-},
-{
-text: "Postular como ponente o docente invitada",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Ofrecer charlas prácticas sobre cumplimiento y datos.", done: false },
-{ text: "Contactar universidades, gremios o cámaras empresariales.", done: false }
-]
-}
-]
-},
-{
-id: 6,
-styleClass: "p7-style",
-title: "7. Salud Financiera del Despacho",
-actions: [
-{
-text: "Separar cuenta bancaria personal de la profesional",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Destinar una cuenta exclusiva para movimientos del despacho.", done: false },
-{ text: "Evitar pagar gastos personales directamente desde esa cuenta.", done: false }
-]
-},
-{
-text: "Separar honorarios propios de gastos de clientes",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Registrar fondos en tránsito (timbres, tasas, notaría) aparte.", done: false },
-{ text: "Nunca considerar reembolsos como ganancia neta.", done: false }
-]
-},
-{
-text: "Registrar cada ingreso y gasto el mismo día",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Usar los 15 minutos de cierre diario para anotar movimientos.", done: false },
-{ text: "Guardar comprobantes digitales organizados por mes.", done: false }
-]
-},
-{
-text: "Calcular punto de equilibrio mensual mínimo",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Sumar compromisos fijos esenciales.", done: false },
-{ text: "Definir cuántos trámites mensuales cubren esa base.", done: false }
-]
-},
-{
-text: "Emitir cotizaciones y recibos formales siempre",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Detallar alcance, honorarios y gastos antes de iniciar.", done: false },
-{ text: "Entregar comprobante por cada abono recibido.", done: false }
-]
-},
-{
-text: "Destinar porcentaje fijo a fondo de reserva",
-horizon: "M4-6",
-done: false,
-steps: [
-{ text: "Apartar entre 10% y 20% de cada honorario cobrado.", done: false },
-{ text: "Transferir a cuenta de respaldo sin tocarlo.", done: false }
-]
-},
-{
-text: "Reservar presupuesto mensual para formación y equipo",
-horizon: "M7-12",
-done: false,
-steps: [
-{ text: "Crear fondo específico para cursos secuenciales y libros.", done: false },
-{ text: "Planificar renovación tecnológica sin endeudamiento impulsivo.", done: false }
-]
-},
-{
-text: "Revisar rentabilidad por servicio cada trimestre",
-horizon: "M7-12",
-done: false,
-steps: [
-{ text: "Evaluar margen real por hora invertida en cada servicio.", done: false },
-{ text: "Ajustar tarifas o priorizar servicios más rentables.", done: false }
-]
-}
-]
-},
-{
-id: 7,
-styleClass: "p8-style",
-title: "8. Inglés de Cero a B2",
-actions: [
-{
-text: "Completar cuarenta y cinco minutos diarios estudio",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Cumplir el bloque diario de lunes a viernes (45 min).", done: false },
-{ text: "Mantener el portugués pausado para no dividir energía.", done: false }
-]
-},
-{
-text: "Dominar vocabulario base y estructuras A1",
-horizon: "M1-3",
-done: false,
-steps: [
-{ text: "Seguir un solo método estructurado desde cero.", done: false },
-{ text: "Dominar tiempos simples, preguntas y vocabulario cotidiano.", done: false }
-]
-},
-{
-text: "Consolidar gramática funcional y comprensión A2",
-horizon: "M4-6",
-done: false,
-steps: [
-{ text: "Practicar tiempos pasados, futuros y conectores.", done: false },
-{ text: "Leer textos cortos graduados 15 minutos al día.", done: false }
-]
-},
-{
-text: "Escuchar audios en inglés quince minutos diarios",
-horizon: "M4-6",
-done: false,
-steps: [
-{ text: "Escuchar podcasts educativos (A1→B1) durante tareas de la mañana.", done: false },
-{ text: "Repetir frases clave en voz alta.", done: false }
-]
-},
-{
-text: "Practicar conversación guiada dos veces semana",
-horizon: "M7-12",
-done: false,
-steps: [
-{ text: "Agendar sesiones cortas de práctica oral estructurada.", done: false },
-{ text: "Perder el miedo a cometer errores al hablar (nivel B1).", done: false }
-]
-},
-{
-text: "Incorporar glosario básico de inglés jurídico",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Aprender términos clave de contratos, compliance y privacidad.", done: false },
-{ text: "Crear libreta de vocabulario Legal English.", done: false }
-]
-},
-{
-text: "Leer artículos técnicos de privacidad en inglés",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Leer guías sobre ciberseguridad y datos directamente en inglés.", done: false },
-{ text: "Subrayar solo 5 palabras nuevas por artículo para no saturarte.", done: false }
-]
-},
-{
-text: "Certificar o validar nivel B2 alcanzado",
-horizon: "M13-36",
-done: false,
-steps: [
-{ text: "Presentar examen de nivelación o certificación B2.", done: false },
-{ text: "Añadir certificación a tu perfil profesional y CV.", done: false }
-]
-}
-]
-}
-]
-};
-                          horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Escribir a docentes de tus especializaciones agradeciendo sus clases.", done: false },
-                { text: "Consultar oportunidades de colaboración o investigación.", done: false }
-              ]
-            },
-            {
-              text: "Publicar artículos jurídicos en revistas o blogs",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Redactar 1 artículo semestral sobre Daños, Ley 81 o Ciberseguridad.", done: false },
-                { text: "Postularlo a revistas jurídicas o boletines gremiales.", done: false }
-              ]
-            },
-            {
-              text: "Postular como ponente o docente invitada",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Ofrecer charlas prácticas sobre cumplimiento y datos.", done: false },
-                { text: "Contactar universidades, gremios o cámaras empresariales.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 6,
-          styleClass: "p7-style",
-          title: "7. Salud Financiera del Despacho",
-          actions: [
-            {
-              text: "Separar cuenta bancaria personal de la profesional",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Destinar una cuenta exclusiva para movimientos del despacho.", done: false },
-                { text: "Evitar pagar gastos personales directamente desde esa cuenta.", done: false }
-              ]
-            },
-            {
-              text: "Separar honorarios propios de gastos de clientes",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Registrar fondos en tránsito (timbres, tasas, notaría) aparte.", done: false },
-                { text: "Nunca considerar reembolsos como ganancia neta.", done: false }
-              ]
-            },
-            {
-              text: "Registrar cada ingreso y gasto el mismo día",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Usar los 15 minutos de cierre diario para anotar movimientos.", done: false },
-                { text: "Guardar comprobantes digitales organizados por mes.", done: false }
-              ]
-            },
-            {
-              text: "Calcular punto de equilibrio mensual mínimo",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Sumar compromisos fijos esenciales.", done: false },
-                { text: "Definir cuántos trámites mensuales cubren esa base.", done: false }
-              ]
-            },
-            {
-              text: "Emitir cotizaciones y recibos formales siempre",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Detallar alcance, honorarios y gastos antes de iniciar.", done: false },
-                { text: "Entregar comprobante por cada abono recibido.", done: false }
-              ]
-            },
-            {
-              text: "Destinar porcentaje fijo a fondo de reserva",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Apartar entre 10% y 20% de cada honorario cobrado.", done: false },
-                { text: "Transferir a cuenta de respaldo sin tocarlo.", done: false }
-              ]
-            },
-            {
-              text: "Reservar presupuesto mensual para formación y equipo",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Crear fondo específico para cursos secuenciales y libros.", done: false },
-                { text: "Planificar renovación tecnológica sin endeudamiento impulsivo.", done: false }
-              ]
-            },
-            {
-              text: "Revisar rentabilidad por servicio cada trimestre",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Evaluar margen real por hora invertida en cada servicio.", done: false },
-                { text: "Ajustar tarifas o priorizar servicios más rentables.", done: false }
-              ]
-            }
-          ]
-        },
-        {
-          id: 7,
-          styleClass: "p8-style",
-          title: "8. Inglés de Cero a B2",
-          actions: [
-            {
-              text: "Completar cuarenta y cinco minutos diarios estudio",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Cumplir el bloque diario de lunes a viernes (45 min).", done: false },
-                { text: "Mantener el portugués pausado para no dividir energía.", done: false }
-              ]
-            },
-            {
-              text: "Dominar vocabulario base y estructuras A1",
-              horizon: "M1-3",
-              done: false,
-              steps: [
-                { text: "Seguir un solo método estructurado desde cero.", done: false },
-                { text: "Dominar tiempos simples, preguntas y vocabulario cotidiano.", done: false }
-              ]
-            },
-            {
-              text: "Consolidar gramática funcional y comprensión A2",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Practicar tiempos pasados, futuros y conectores.", done: false },
-                { text: "Leer textos cortos graduados 15 minutos al día.", done: false }
-              ]
-            },
-            {
-              text: "Escuchar audios en inglés quince minutos diarios",
-              horizon: "M4-6",
-              done: false,
-              steps: [
-                { text: "Escuchar podcasts educativos (A1→B1) durante tareas de la mañana.", done: false },
-                { text: "Repetir frases clave en voz alta.", done: false }
-              ]
-            },
-            {
-              text: "Practicar conversación guiada dos veces semana",
-              horizon: "M7-12",
-              done: false,
-              steps: [
-                { text: "Agendar sesiones cortas de práctica oral estructurada.", done: false },
-                { text: "Perder el miedo a cometer errores al hablar (nivel B1).", done: false }
-              ]
-            },
-            {
-              text: "Incorporar glosario básico de inglés jurídico",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Aprender términos clave de contratos, compliance y privacidad.", done: false },
-                { text: "Crear libreta de vocabulario Legal English.", done: false }
-              ]
-            },
-            {
-              text: "Leer artículos técnicos de privacidad en inglés",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Leer guías sobre ciberseguridad y datos directamente en inglés.", done: false },
-                { text: "Subrayar solo 5 palabras nuevas por artículo para no saturarte.", done: false }
-              ]
-            },
-            {
-              text: "Certificar o validar nivel B2 alcanzado",
-              horizon: "M13-36",
-              done: false,
-              steps: [
-                { text: "Presentar examen de nivelación o certificación B2.", done: false },
-                { text: "Añadir certificación a tu perfil profesional y CV.", done: false }
-              ]
-            }
-          ]
-        }
-      ]
-    };
-    let state = loadState();
-    let viewMode = 'full';
-    let focusedPillarIdx = 0;
-    let horizonFilter = 'ALL';
-    let editMode = false;
-    let todayHighlights = [];
-    let activeDrawerTarget = null;
-    let activeEditTarget = null;
+    // 9x9 Block Positions:
+    // Block indices 0..8 map to 3x3 outer grid (4 is center block).
+    // Pillars 0..7 occupy outer blocks [0, 1, 2, 3, 5, 6, 7, 8].
+    const OUTER_BLOCK_FOR_PILLAR = [0, 1, 2, 3, 5, 6, 7, 8];
+    const ACTION_CELL_POSITIONS = [0, 1, 2, 3, 5, 6, 7, 8]; // inside each 3x3 block (4 is center)
 
-    let pomoTotalSeconds = 25 * 60;
-    let pomoRemaining = pomoTotalSeconds;
-    let pomoInterval = null;
-    let pomoRunning = false;
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updatePomoUI() {
-      document.getElementById('pomoDisplay').textContent = formatTime(pomoRemaining);
-      document.getElementById('pomoToggleBtn').textContent = pomoRunning ? '❚❚ Pausar' : '▶ Iniciar';
-    }
-
-    function setPomodoroMinutes(mins, btnEl) {
-      if (pomoRunning) {
-        clearInterval(pomoInterval);
-        pomoRunning = false;
-      }
-      pomoTotalSeconds = mins * 60;
-      pomoRemaining = pomoTotalSeconds;
-      document.querySelectorAll('.pomo-preset-btn').forEach(b => b.classList.remove('active-preset'));
-      if (btnEl) btnEl.classList.add('active-preset');
-      updatePomoUI();
-    }
-
-    function togglePomodoro() {
-      if (pomoRunning) {
-        clearInterval(pomoInterval);
-        pomoRunning = false;
-      } else {
-        pomoRunning = true;
-        pomoInterval = setInterval(() => {
-          if (pomoRemaining > 0) {
-            pomoRemaining--;
-            updatePomoUI();
-          } else {
-            clearInterval(pomoInterval);
-            pomoRunning = false;
-            updatePomoUI();
-            playGentleChime();
-            alert("¡Bloque completado! Tómate 5 minutos de pausa y respira.");
+    // Default structured dataset with EXACT requested content
+    function buildDefaultData() {
+      return {
+        centralGoal: 'Abogada Independiente Especialista: Resp. Civil, Seguros, Datos y Ciberseguridad · Inglés B2 · Reputación y Solidez',
+        pillars: [
+          {
+            id: 0,
+            title: 'Ancla de Calma y Temperamento',
+            colorBg: '#F3E5E3',      // Rosa empolvado
+            colorHeader: '#E8D2CE',
+            colorBorder: '#DEC1BC',
+            colorAccent: '#9A6B66',
+            actions: [
+              { id: '0-0', text: 'Iniciar la tarde con silencio breve', stage: 'M1-3', done: false, steps: [
+                { text: 'Dejar el teléfono en otra habitación durante 3 minutos.', done: false },
+                { text: 'Realizar 5 respiraciones profundas antes de abrir la laptop.', done: false },
+                { text: 'Definir la intención de la tarde en una frase corta.', done: false }
+              ]},
+              { id: '0-1', text: 'Elegir una sola tarea prioritaria diaria', stage: 'M1-3', done: false, steps: [
+                { text: 'Escribir la tarea #1 en un post-it visible junto al monitor.', done: false },
+                { text: 'Bloquear el primer tramo de la tarde exclusivamente para ella.', done: false }
+              ]},
+              { id: '0-2', text: 'Aplicar regla de cinco minutos iniciales', stage: 'M1-3', done: false, steps: [
+                { text: 'Activar el temporizador en 5m para vencer la fricción inicial.', done: false },
+                { text: 'Avanzar solo el primer párrafo, paso o carpeta sin juzgar.', done: false }
+              ]},
+              { id: '0-3', text: 'Publicar borradores al ochenta por ciento', stage: 'M4-6', done: false, steps: [
+                { text: 'Revisar ortografía, claridad y dato clave una sola vez.', done: false },
+                { text: 'Publicar o enviar sin caer en retoques infinitos.', done: false }
+              ]},
+              { id: '0-4', text: 'Anotar ideas sueltas en libreta aparte', stage: 'M1-3', done: false, steps: [
+                { text: 'Mantener un cuaderno físico de "Ideas para después" cerrado.', done: false },
+                { text: 'Revisar la libreta únicamente los viernes al cierre.', done: false }
+              ]},
+              { id: '0-5', text: 'Frenar impulsos de comprar cursos nuevos', stage: 'M1-3', done: false, steps: [
+                { text: 'Aplicar pausa obligatoria de 72 horas antes de cualquier pago.', done: false },
+                { text: 'Verificar si ya terminaste la formación activa de tu etapa.', done: false }
+              ]},
+              { id: '0-6', text: 'Cerrar el escritorio al terminar bloques', stage: 'M1-3', done: false, steps: [
+                { text: 'Cerrar todas las pestañas y guardar archivos en su carpeta.', done: false },
+                { text: 'Apagar o cerrar físicamente la laptop a la hora pactada.', done: false }
+              ]},
+              { id: '0-7', text: 'Practicar examen breve de cierre diario', stage: 'M1-3', done: false, steps: [
+                { text: 'Responder: ¿qué completé hoy y qué aprendí?', done: false },
+                { text: 'Dejar lista la primera tarea del día siguiente.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 1,
+            title: 'Orden y Constancia Diaria',
+            colorBg: '#E6EFE6',      // Verde salvia
+            colorHeader: '#D3E3D4',
+            colorBorder: '#BDD2BE',
+            colorAccent: '#5C7B5E',
+            actions: [
+              { id: '1-0', text: 'Respetar horario fijo de cuatro horas', stage: 'M1-3', done: false, steps: [
+                { text: 'Bloquear las mismas 4 horas de lunes a viernes en calendario.', done: false },
+                { text: 'Comunicar disponibilidad de citas dentro de ese horario.', done: false }
+              ]},
+              { id: '1-1', text: 'Dividir la tarde en bloques claros', stage: 'M1-3', done: false, steps: [
+                { text: 'Asignar 90m trabajo profundo, 45m inglés y 90m trámites/red.', done: false },
+                { text: 'Incluir descansos breves de 10 minutos sin redes sociales.', done: false }
+              ]},
+              { id: '1-2', text: 'Usar temporizador visual por cada bloque', stage: 'M1-3', done: false, steps: [
+                { text: 'Iniciar el Pomodoro superior al comenzar cada bloque.', done: false },
+                { text: 'Detener la tarea al sonar la campana suave y descansar.', done: false }
+              ]},
+              { id: '1-3', text: 'Planificar la semana cada viernes tarde', stage: 'M1-3', done: false, steps: [
+                { text: 'Revisar vencimientos, audiencias y trámites de la próxima semana.', done: false },
+                { text: 'Fijar las 5 prioridades clave (una por cada tarde).', done: false }
+              ]},
+              { id: '1-4', text: 'Mantener carpetas digitales limpias y nombradas', stage: 'M1-3', done: false, steps: [
+                { text: 'Usar formato estándar: AAAA-MM-DD_Cliente_TipoTramite.', done: false },
+                { text: 'Vaciar la carpeta de Descargas cada viernes por la tarde.', done: false }
+              ]},
+              { id: '1-5', text: 'Registrar avance diario en una línea', stage: 'M1-3', done: false, steps: [
+                { text: 'Anotar fecha, horas enfocadas y logro principal del día.', done: false },
+                { text: 'Celebrar la racha semanal para sostener la constancia.', done: false }
+              ]},
+              { id: '1-6', text: 'Depurar pendientes acumulados cada fin mes', stage: 'M4-6', done: false, steps: [
+                { text: 'Eliminar o reprogramar tareas que llevan más de 30 días quietas.', done: false },
+                { text: 'Archivar expedientes concluidos en carpeta de Histórico.', done: false }
+              ]},
+              { id: '1-7', text: 'Evaluar cumplimiento trimestral y ajustar ritmo', stage: 'M4-6', done: false, steps: [
+                { text: 'Calcular porcentaje de acciones completadas del trimestre.', done: false },
+                { text: 'Ajustar carga de bloques según energía y demanda real.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 2,
+            title: 'Flujo de Caja Inmediato',
+            colorBg: '#F4ECDD',      // Arena dorado
+            colorHeader: '#E9DCC3',
+            colorBorder: '#DCCAB0',
+            colorAccent: '#9A7C4A',
+            actions: [
+              { id: '2-0', text: 'Armar checklist estándar para gestionar idoneidades', stage: 'M1-3', done: false, steps: [
+                { text: 'Listar requisitos actualizados ante la CSJ y entidades.', done: false },
+                { text: 'Crear versión PDF simple para enviar a cada cliente.', done: false }
+              ]},
+              { id: '2-1', text: 'Estandarizar requisitos de trámites municipales frecuentes', stage: 'M1-3', done: false, steps: [
+                { text: 'Documentar pasos para paz y salvo, permisos y avisos.', done: false },
+                { text: 'Guardar tiempos estimados y tasas oficiales en una hoja.', done: false }
+              ]},
+              { id: '2-2', text: 'Definir tarifas claras por paquetes administrativos', stage: 'M1-3', done: false, steps: [
+                { text: 'Fijar precio base, gastos reembolsables y forma de pago.', done: false },
+                { text: 'Preparar cuadro comparativo de 3 paquetes de servicio.', done: false }
+              ]},
+              { id: '2-3', text: 'Crear plantillas base de poderes y solicitudes', stage: 'M1-3', done: false, steps: [
+                { text: 'Redactar modelos limpios en Word con campos resaltados.', done: false },
+                { text: 'Revisar fundamento legal y estilo formal de cada modelo.', done: false }
+              ]},
+              { id: '2-4', text: 'Ofrecer gestión administrativa a recién graduados', stage: 'M1-3', done: false, steps: [
+                { text: 'Preparar mensaje breve y respetuoso para grupos de colegas.', done: false },
+                { text: 'Contactar a 5 recién graduados cada semana con oferta clara.', done: false }
+              ]},
+              { id: '2-5', text: 'Contactar comercios locales para trámites municipales', stage: 'M4-6', done: false, steps: [
+                { text: 'Elaborar lista de 20 comercios pequeños en La Chorrera/área.', done: false },
+                { text: 'Enviar propuesta breve de acompañamiento en renovaciones.', done: false }
+              ]},
+              { id: '2-6', text: 'Establecer seguimiento semanal de expedientes activos', stage: 'M1-3', done: false, steps: [
+                { text: 'Actualizar estado, fecha de última gestión y próximo paso.', done: false },
+                { text: 'Enviar reporte breve de avance al cliente cada viernes.', done: false }
+              ]},
+              { id: '2-7', text: 'Solicitar reseñas tras entregar trámites exitosos', stage: 'M4-6', done: false, steps: [
+                { text: 'Enviar enlace directo de reseña junto con el comprobante final.', done: false },
+                { text: 'Guardar testimonios autorizados para futuras publicaciones.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 3,
+            title: 'Especialización Secuencial',
+            colorBg: '#E3EBF1',      // Azul pizarra suave
+            colorHeader: '#CEDCE7',
+            colorBorder: '#B9CBD8',
+            colorAccent: '#4E6B82',
+            actions: [
+              { id: '3-0', text: 'Completar formación base en Compliance corporativo', stage: 'M1-3', done: false, steps: [
+                { text: 'Elegir un programa serio de Compliance aplicable a Panamá.', done: false },
+                { text: 'Resumir cada módulo en una ficha de 1 página.', done: false }
+              ]},
+              { id: '3-1', text: 'Redactar manual básico de prevención lavado', stage: 'M4-6', done: false, steps: [
+                { text: 'Definir políticas KYC, matriz de riesgo y señales de alerta.', done: false },
+                { text: 'Alinear la estructura con normativa vigente en Panamá.', done: false }
+              ]},
+              { id: '3-2', text: 'Estudiar marco legal de Responsabilidad Civil', stage: 'M7-12', done: false, steps: [
+                { text: 'Revisar artículos clave del Código Civil y jurisprudencia.', done: false },
+                { text: 'Mapear elementos del daño, nexo causal y cuantificación.', done: false }
+              ]},
+              { id: '3-3', text: 'Analizar pólizas y reclamos de seguros', stage: 'M7-12', done: false, steps: [
+                { text: 'Estudiar condiciones generales, exclusiones y deducibles.', done: false },
+                { text: 'Documentar el flujo típico de reclamo y objeción de pago.', done: false }
+              ]},
+              { id: '3-4', text: 'Dominar Ley 81 de Protección Datos', stage: 'M13-36', done: false, steps: [
+                { text: 'Fichar principios, derechos ARCO y obligaciones del responsable.', done: false },
+                { text: 'Revisar el Decreto Ejecutivo reglamentario y criterios ANTAI.', done: false }
+              ]},
+              { id: '3-5', text: 'Diseñar plantillas de políticas de privacidad', stage: 'M13-36', done: false, steps: [
+                { text: 'Crear modelo para sitios web, clínicas y comercios locales.', done: false },
+                { text: 'Incluir cláusula de consentimiento informado y seguridad.', done: false }
+              ]},
+              { id: '3-6', text: 'Cursar especialización en Ciberseguridad para abogados', stage: 'M13-36', done: false, steps: [
+                { text: 'Estudiar respuesta ante incidentes, brechas y evidencia digital.', done: false },
+                { text: 'Conectar conceptos técnicos con deberes legales de notificación.', done: false }
+              ]},
+              { id: '3-7', text: 'Integrar servicios legales de datos y ciberseguridad', stage: 'M13-36', done: false, steps: [
+                { text: 'Empaquetar auditoría básica de privacidad + recomendaciones.', done: false },
+                { text: 'Publicar catálogo claro de servicios para pymes.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 4,
+            title: 'Habilidades Técnicas y Oratoria',
+            colorBg: '#EDE6EE',      // Malva humo
+            colorHeader: '#DED2E0',
+            colorBorder: '#CCBCCF',
+            colorAccent: '#745B78',
+            actions: [
+              { id: '4-0', text: 'Grabar videos educativos cortos dos veces semana', stage: 'M1-3', done: false, steps: [
+                { text: 'Escribir guion de 45-60 segundos con una idea práctica.', done: false },
+                { text: 'Grabar con luz natural, sin perfeccionismo extremo.', done: false }
+              ]},
+              { id: '4-1', text: 'Practicar lectura en voz alta diaria', stage: 'M1-3', done: false, steps: [
+                { text: 'Leer 5 minutos de sentencia o artículo jurídico cuidando dicción.', done: false },
+                { text: 'Controlar pausas y velocidad al final de cada frase.', done: false }
+              ]},
+              { id: '4-2', text: 'Aplicar estructura clara en redacción jurídica', stage: 'M1-3', done: false, steps: [
+                { text: 'Usar esquema: Hechos · Problema · Fundamento · Solicitud.', done: false },
+                { text: 'Eliminar párrafos redundantes para ganar precisión.', done: false }
+              ]},
+              { id: '4-3', text: 'Crear carpeta de cláusulas jurídicas reutilizables', stage: 'M4-6', done: false, steps: [
+                { text: 'Clasificar cláusulas por tema: confidencialidad, mora, datos.', done: false },
+                { text: 'Anotar advertencias prácticas de uso en cada archivo.', done: false }
+              ]},
+              { id: '4-4', text: 'Estructurar casos usando matrices de pensamiento crítico', stage: 'M7-12', done: false, steps: [
+                { text: 'Separar hechos probados, pruebas faltantes y riesgos.', done: false },
+                { text: 'Comparar escenarios favorable, intermedio y adverso.', done: false }
+              ]},
+              { id: '4-5', text: 'Organizar métricas del despacho en hojas cálculo', stage: 'M4-6', done: false, steps: [
+                { text: 'Crear tablero simple con ingresos, consultas y cierres.', done: false },
+                { text: 'Actualizar los datos una vez por semana sin falta.', done: false }
+              ]},
+              { id: '4-6', text: 'Analizar datos de siniestros y sanciones públicas', stage: 'M13-36', done: false, steps: [
+                { text: 'Recopilar resoluciones públicas y detectar patrones comunes.', done: false },
+                { text: 'Convertir hallazgos en casos prácticos para tus contenidos.', done: false }
+              ]},
+              { id: '4-7', text: 'Preparar ponencias prácticas con apoyo visual', stage: 'M13-36', done: false, steps: [
+                { text: 'Diseñar diapositivas limpias con máximo 3 ideas por lámina.', done: false },
+                { text: 'Ensayar la presentación cronometrando 15-20 minutos.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 5,
+            title: 'Reputación y Red Académica',
+            colorBg: '#F4E5DC',      // Terracota tenue
+            colorHeader: '#E9D2C4',
+            colorBorder: '#DABDAE',
+            colorAccent: '#9E6247',
+            actions: [
+              { id: '5-0', text: 'Optimizar perfil profesional en LinkedIn e Instagram', stage: 'M1-3', done: false, steps: [
+                { text: 'Actualizar titular, foto nítida y bio orientada a soluciones.', done: false },
+                { text: 'Añadir enlace claro de contacto o agenda de consultas.', done: false }
+              ]},
+              { id: '5-1', text: 'Publicar carruseles prácticos sobre trámites y derechos', stage: 'M1-3', done: false, steps: [
+                { text: 'Responder una pregunta frecuente de clientes en 5 láminas.', done: false },
+                { text: 'Mantener paleta cálida y tipografía legible en cada post.', done: false }
+              ]},
+              { id: '5-2', text: 'Responder dudas frecuentes con guías descargables', stage: 'M4-6', done: false, steps: [
+                { text: 'Diseñar checklist de 1 página en PDF con tu firma.', done: false },
+                { text: 'Compartir la guía cuando surjan consultas repetidas.', done: false }
+              ]},
+              { id: '5-3', text: 'Conectar con corredores de seguros locales', stage: 'M7-12', done: false, steps: [
+                { text: 'Identificar 10 corredores activos y seguir su contenido.', done: false },
+                { text: 'Proponer un café o llamada breve de colaboración mutua.', done: false }
+              ]},
+              { id: '5-4', text: 'Participar activamente en eventos y congresos jurídicos', stage: 'M7-12', done: false, steps: [
+                { text: 'Asistir con meta de conversar con 3 colegas nuevos.', done: false },
+                { text: 'Enviar saludo de seguimiento por LinkedIn en 48 horas.', done: false }
+              ]},
+              { id: '5-5', text: 'Contactar profesores y centros de investigación', stage: 'M13-36', done: false, steps: [
+                { text: 'Escribir mensaje breve compartiendo tu área de especialidad.', done: false },
+                { text: 'Ofrecer apoyo en revisión o coautoría de estudios.', done: false }
+              ]},
+              { id: '5-6', text: 'Publicar artículos jurídicos en revistas o blogs', stage: 'M13-36', done: false, steps: [
+                { text: 'Elegir tema actual de Ley 81, seguros o responsabilidad civil.', done: false },
+                { text: 'Enviar manuscrito revisado a portales o revistas del sector.', done: false }
+              ]},
+              { id: '5-7', text: 'Postular como ponente o docente invitada', stage: 'M13-36', done: false, steps: [
+                { text: 'Preparar dossier breve con biografía y 3 temas de charla.', done: false },
+                { text: 'Postular a universidades, gremios o cámaras empresariales.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 6,
+            title: 'Salud Financiera del Despacho',
+            colorBg: '#ECE7E2',      // Lino topo
+            colorHeader: '#DED5CD',
+            colorBorder: '#CEC2B8',
+            colorAccent: '#756459',
+            actions: [
+              { id: '6-0', text: 'Separar cuenta bancaria personal de la profesional', stage: 'M1-3', done: false, steps: [
+                { text: 'Abrir o designar una cuenta exclusiva para ingresos del despacho.', done: false },
+                { text: 'Evitar pagar gastos personales directamente desde esa cuenta.', done: false }
+              ]},
+              { id: '6-1', text: 'Separar honorarios propios de gastos de clientes', stage: 'M1-3', done: false, steps: [
+                { text: 'Registrar timbres, tasas y copias como fondos de terceros.', done: false },
+                { text: 'Conservar cada recibo digitalizado en la carpeta del cliente.', done: false }
+              ]},
+              { id: '6-2', text: 'Registrar cada ingreso y gasto el mismo día', stage: 'M1-3', done: false, steps: [
+                { text: 'Dedicar 3 minutos al final de la tarde para anotar movimientos.', done: false },
+                { text: 'Etiquetar categoría: ingreso, tasa, software, formación.', done: false }
+              ]},
+              { id: '6-3', text: 'Calcular punto de equilibrio mensual mínimo', stage: 'M1-3', done: false, steps: [
+                { text: 'Sumar costos fijos mensuales (internet, herramientas, transporte).', done: false },
+                { text: 'Definir cuántos trámites base cubren ese monto mínimo.', done: false }
+              ]},
+              { id: '6-4', text: 'Emitir cotizaciones y recibos formales siempre', stage: 'M1-3', done: false, steps: [
+                { text: 'Detallar alcance, exclusiones y hitos de pago por escrito.', done: false },
+                { text: 'Entregar comprobante numerado al recibir cada abono.', done: false }
+              ]},
+              { id: '6-5', text: 'Destinar porcentaje fijo a fondo de reserva', stage: 'M4-6', done: false, steps: [
+                { text: 'Apartar 10-15% de cada honorario cobrado en cuenta aparte.', done: false },
+                { text: 'Apuntar a cubrir 3 meses de gastos fijos del despacho.', done: false }
+              ]},
+              { id: '6-6', text: 'Reservar presupuesto mensual para formación y equipo', stage: 'M7-12', done: false, steps: [
+                { text: 'Fijar tope mensual para libros, cursos o mejoras técnicas.', done: false },
+                { text: 'Financiar equipo únicamente con el fondo acumulado.', done: false }
+              ]},
+              { id: '6-7', text: 'Revisar rentabilidad por servicio cada trimestre', stage: 'M7-12', done: false, steps: [
+                { text: 'Comparar horas invertidas vs. honorario neto por cada servicio.', done: false },
+                { text: 'Ajustar tarifas o eliminar trámites de bajo margen.', done: false }
+              ]}
+            ]
+          },
+          {
+            id: 7,
+            title: 'Inglés de Cero a B2',
+            colorBg: '#E1ECE9',      // Verde eucalipto
+            colorHeader: '#CDE0DB',
+            colorBorder: '#B7CFC9',
+            colorAccent: '#487368',
+            actions: [
+              { id: '7-0', text: 'Completar cuarenta y cinco minutos diarios estudio', stage: 'M1-3', done: false, steps: [
+                { text: 'Respetar el bloque fijo de 45m con el Pomodoro del tablero.', done: false },
+                { text: 'Combinar gramática breve, vocabulario y escucha activa.', done: false }
+              ]},
+              { id: '7-1', text: 'Dominar vocabulario base y estructuras A1', stage: 'M1-3', done: false, steps: [
+                { text: 'Practicar 10 palabras cotidianas nuevas con frases reales.', done: false },
+                { text: 'Repasar presente simple, pasado básico y preguntas.', done: false }
+              ]},
+              { id: '7-2', text: 'Consolidar gramática funcional y comprensión A2', stage: 'M4-6', done: false, steps: [
+                { text: 'Completar ejercicios de tiempos continuos y comparativos.', done: false },
+                { text: 'Escribir 3 oraciones diarias resumiendo tu tarde en inglés.', done: false }
+              ]},
+              { id: '7-3', text: 'Escuchar audios en inglés quince minutos diarios', stage: 'M4-6', done: false, steps: [
+                { text: 'Usar podcasts lentos o videos con subtítulos en inglés.', done: false },
+                { text: 'Anotar 3 expresiones útiles escuchadas en cada sesión.', done: false }
+              ]},
+              { id: '7-4', text: 'Practicar conversación guiada dos veces semana', stage: 'M7-12', done: false, steps: [
+                { text: 'Agendar 2 sesiones semanales con tutor o compañero de práctica.', done: false },
+                { text: 'Perder el miedo al error priorizando fluidez y claridad.', done: false }
+              ]},
+              { id: '7-5', text: 'Incorporar glosario básico de inglés jurídico', stage: 'M13-36', done: false, steps: [
+                { text: 'Crear ficha de términos de contratos, seguros y privacidad.', done: false },
+                { text: 'Practicar definiciones cortas en inglés de conceptos clave.', done: false }
+              ]},
+              { id: '7-6', text: 'Leer artículos técnicos de privacidad en inglés', stage: 'M13-36', done: false, steps: [
+                { text: 'Leer 1 artículo corto por semana subrayando verbos técnicos.', done: false },
+                { text: 'Resumir la idea principal en 3 líneas en español o inglés.', done: false }
+              ]},
+              { id: '7-7', text: 'Certificar o validar nivel B2 alcanzado', stage: 'M13-36', done: false, steps: [
+                { text: 'Realizar examen simulacro diagnóstico para medir brechas.', done: false },
+                { text: 'Presentar certificación formal B2 al completar preparación.', done: false }
+              ]}
+            ]
           }
-        }, 1000);
-      }
-      updatePomoUI();
+        ]
+      };
     }
 
-    function resetPomodoro() {
-      clearInterval(pomoInterval);
-      pomoRunning = false;
-      pomoRemaining = pomoTotalSeconds;
-      updatePomoUI();
-    }
+    // App State
+    let state = {
+      data: loadState(),
+      viewMode: 'grid',         // 'grid' | 'focus'
+      activeFocusPillar: 0,     // 0..7
+      stageFilter: 'ALL',       // 'ALL' | 'M1-3' | 'M4-6' | 'M7-12' | 'M13-36'
+      editMode: false,
+      todayHighlights: [],      // array of action IDs e.g. ['0-1', '3-2']
+      drawerActionId: null,     // currently open action ID
+      editTarget: null          // { type: 'goal'|'pillar'|'action', id: ... }
+    };
 
-    function playGentleChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(528, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.5);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 1.5);
-      } catch (e) {}
-    }
+    // Timer State
+    let timerSeconds = 25 * 60;
+    let timerInitialSeconds = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.pillars && parsed.pillars.length === 8) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage, usando datos por defecto.', e);
+      }
+      return buildDefaultData();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-      updateGlobalProgress();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage.', e);
+      }
     }
 
-    function updateGlobalProgress() {
-      let total = 64;
-      let completed = 0;
-      state.pillars.forEach(p => {
-        p.actions.forEach(a => { if (a.done) completed++; });
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._timeout);
+      banner._timeout = setTimeout(() => banner.classList.add('hidden'), 2800);
+    }
+
+    // Helper: find action & pillar by ID "pIdx-aIdx"
+    function getActionRef(actionId) {
+      const [pIdx, aIdx] = actionId.split('-').map(Number);
+      const pillar = state.data.pillars[pIdx];
+      const action = pillar ? pillar.actions[aIdx] : null;
+      return { pIdx, aIdx, pillar, action };
+    }
+
+    // Stage badge styles
+    function getStageBadgeClass(stage) {
+      switch (stage) {
+        case 'M1-3':   return 'bg-[#FFFFFF]/85 text-[#4A3B39] border-[#D5C9BE]';
+        case 'M4-6':   return 'bg-[#F8EFE6]/90 text-[#7A5438] border-[#DFCBB5]';
+        case 'M7-12':  return 'bg-[#E9F0F6]/90 text-[#3F5E78] border-[#C1D2E0]';
+        case 'M13-36': return 'bg-[#EFE8F2]/90 text-[#604669] border-[#D0C0D6]';
+        default:       return 'bg-white text-[#4A3B39] border-[#D5C9BE]';
+      }
+    }
+
+    // Progress calculation
+    function updateProgressUI() {
+      let done = 0;
+      let total = 0;
+      state.data.pillars.forEach(p => {
+        p.actions.forEach(a => {
+          total++;
+          if (a.done) done++;
+        });
       });
-      const pct = Math.round((completed / total) * 100);
-      document.getElementById('globalProgressFill').style.width = `${pct}%`;
-      document.getElementById('globalProgressText').textContent = `${completed} / ${total} acciones (${pct}%)`;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${done} / ${total} · ${pct}%`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+      const printProg = document.getElementById('print-progress');
+      if (printProg) printProg.textContent = `Avance global: ${done} / ${total} acciones (${pct}%)`;
     }
 
-    const OUTER_BLOCK_MAP = [0, 1, 2, 3, 'CENTER', 4, 5, 6, 7];
-    const INNER_SLOTS =;
-
-    function renderBoard() {
-      const board = document.getElementById('mandalartBoard');
+    // Render 9x9 Grid
+    function renderGrid() {
+      const board = document.getElementById('mandalart-board');
       board.innerHTML = '';
-      board.className = 'mandalart-board' +
-        (viewMode === 'focus' ? ' focus-mode' : '') +
-        (editMode ? ' edit-mode' : '');
 
-      OUTER_BLOCK_MAP.forEach((blockType) => {
-        const subgrid = document.createElement('div');
-        subgrid.className = 'subgrid-3x3';
+      for (let blockIdx = 0; blockIdx < 9; blockIdx++) {
+        const blockEl = document.createElement('div');
+        blockEl.className = 'mandala-block grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl border-2 border-[#CFC2B6] bg-white/60 shadow-[0_2px_10px_rgba(61,53,48,0.03)]';
 
-        if (blockType === 'CENTER') {
-          for (let slot = 0; slot < 9; slot++) {
+        if (blockIdx === 4) {
+          // CENTER 3x3 BLOCK: Central Goal + 8 Pillar Titles
+          for (let cellPos = 0; cellPos < 9; cellPos++) {
             const cell = document.createElement('div');
-            if (slot === 4) {
-              cell.className = 'cell core-goal';
-              cell.innerHTML = `<div class="cell-text">${escapeHTML(state.coreGoal)}</div>`;
-              cell.onclick = () => { if (editMode) openEditModal('core'); };
-              cell.ondblclick = () => openEditModal('core');
+            if (cellPos === 4) {
+              // Central Objective Cell
+              cell.className = 'mandala-cell rounded-xl bg-[#4A3B39] text-white p-2 flex flex-col items-center justify-center text-center cursor-pointer min-h-[82px] shadow-sm border border-[#3B2E2C]';
+              cell.innerHTML = `
+                <span class="text-[9px] uppercase tracking-widest text-[#E5CFCB] font-semibold mb-1">Objetivo Central</span>
+                <p class="cell-text text-[10.5px] sm:text-[11px] font-serif-display font-medium leading-snug">${escapeHtml(state.data.centralGoal)}</p>
+              `;
+              cell.addEventListener('click', () => {
+                if (state.editMode) openEditModal({ type: 'goal' });
+              });
+              cell.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                openEditModal({ type: 'goal' });
+              });
             } else {
-              const pIdx = INNER_SLOTS.indexOf(slot);
-              const pillar = state.pillars[pIdx];
-              const doneCount = pillar.actions.filter(a => a.done).length;
-              cell.className = `cell pillar-cell ${pillar.styleClass}`;
-              cell.innerHTML = `<div class="cell-text">${escapeHTML(pillar.title)}</div><div class="cell-meta"><span>Pilar ${pIdx + 1}</span><span>${doneCount}/8</span></div>`;
-              cell.onclick = () => {
-                if (editMode) openEditModal('pillar', pIdx);
-                else { setViewMode('focus'); selectFocusPillar(pIdx); }
-              };
-              cell.ondblclick = () => openEditModal('pillar', pIdx);
+              // Mirror of each of the 8 pillars
+              const pIdx = OUTER_BLOCK_FOR_PILLAR.indexOf(cellPos);
+              const pillar = state.data.pillars[pIdx];
+              const pDone = pillar.actions.filter(a => a.done).length;
+              cell.style.backgroundColor = pillar.colorHeader;
+              cell.style.borderColor = pillar.colorBorder;
+              cell.className = 'mandala-cell rounded-xl border p-2 flex flex-col items-center justify-center text-center cursor-pointer min-h-[82px]';
+              cell.innerHTML = `
+                <span class="text-[9px] font-bold uppercase tracking-wider mb-0.5" style="color:${pillar.colorAccent}">Pilar ${pIdx + 1} · ${pDone}/8</span>
+                <p class="cell-text text-[10.5px] font-semibold leading-tight text-[#3D3530]">${escapeHtml(pillar.title)}</p>
+              `;
+              cell.addEventListener('click', () => {
+                if (state.editMode) {
+                  openEditModal({ type: 'pillar', pIdx });
+                } else {
+                  state.activeFocusPillar = pIdx;
+                  setViewMode('focus');
+                }
+              });
+              cell.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                openEditModal({ type: 'pillar', pIdx });
+              });
             }
-            subgrid.appendChild(cell);
+            blockEl.appendChild(cell);
           }
         } else {
-          const pIdx = blockType;
-          const pillar = state.pillars[pIdx];
-          if (viewMode === 'focus' && focusedPillarIdx === pIdx) {
-            subgrid.classList.add('focused-block');
-          }
+          // OUTER 3x3 BLOCK: 1 Pillar Center + 8 Actions
+          const pIdx = OUTER_BLOCK_FOR_PILLAR.indexOf(blockIdx);
+          const pillar = state.data.pillars[pIdx];
+          blockEl.style.borderColor = pillar.colorBorder;
 
-          for (let slot = 0; slot < 9; slot++) {
+          for (let cellPos = 0; cellPos < 9; cellPos++) {
             const cell = document.createElement('div');
-            if (slot === 4) {
-              const doneCount = pillar.actions.filter(a => a.done).length;
-              cell.className = `cell pillar-cell ${pillar.styleClass}`;
-              cell.innerHTML = `<div class="cell-text">${escapeHTML(pillar.title)}</div><div class="cell-meta"><span>Bloque ${pIdx + 1}</span><span>${doneCount}/8</span></div>`;
-              cell.onclick = () => { if (editMode) openEditModal('pillar', pIdx); };
-              cell.ondblclick = () => openEditModal('pillar', pIdx);
+            if (cellPos === 4) {
+              // Pillar Center Cell
+              const pDone = pillar.actions.filter(a => a.done).length;
+              cell.style.backgroundColor = pillar.colorHeader;
+              cell.style.borderColor = pillar.colorBorder;
+              cell.className = 'mandala-cell rounded-xl border-2 p-2 flex flex-col items-center justify-center text-center cursor-pointer min-h-[82px]';
+              cell.innerHTML = `
+                <span class="text-[9px] font-bold uppercase tracking-wider mb-0.5" style="color:${pillar.colorAccent}">Pilar ${pIdx + 1}</span>
+                <p class="cell-text text-[10.5px] font-bold leading-tight text-[#3D3530]">${escapeHtml(pillar.title)}</p>
+                <span class="mt-1 text-[9px] font-semibold px-1.5 py-0.2 rounded-full bg-white/70 text-[#4A3B39]">${pDone}/8</span>
+              `;
+              cell.addEventListener('click', () => {
+                if (state.editMode) {
+                  openEditModal({ type: 'pillar', pIdx });
+                } else {
+                  state.activeFocusPillar = pIdx;
+                  setViewMode('focus');
+                }
+              });
+              cell.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                openEditModal({ type: 'pillar', pIdx });
+              });
             } else {
-              const aIdx = INNER_SLOTS.indexOf(slot);
+              // Action Cell
+              const aIdx = ACTION_CELL_POSITIONS.indexOf(cellPos);
               const action = pillar.actions[aIdx];
-              const stepsDone = action.steps.filter(s => s.done).length;
-              const isHighlighted = todayHighlights.some(h => h.pIdx === pIdx && h.aIdx === aIdx);
-              const isDimmed = horizonFilter !== 'ALL' && action.horizon !== horizonFilter;
+              const isDimmed = state.stageFilter !== 'ALL' && action.stage !== state.stageFilter;
+              const isHighlighted = state.todayHighlights.includes(action.id);
+              const microDone = action.steps.filter(s => s.done).length;
+              const microTotal = action.steps.length;
 
-              cell.className = 'cell action-cell' +
-                (action.done ? ' completed' : '') +
-                (isHighlighted ? ' today-highlight' : '') +
-                (isDimmed ? ' dimmed' : '');
+              cell.style.backgroundColor = pillar.colorBg;
+              cell.style.borderColor = action.done ? pillar.colorAccent : pillar.colorBorder;
+              cell.className = `mandala-cell rounded-xl border p-1.5 flex flex-col justify-between cursor-pointer min-h-[82px] ${isDimmed ? 'dimmed-cell' : ''} ${isHighlighted ? 'today-highlight' : ''}`;
 
-              cell.innerHTML = `<div class="cell-text">${escapeHTML(action.text)}</div><div class="cell-meta"><span class="horizon-badge">${action.horizon}</span><span class="exec-count">${action.done ? '✓' : `${stepsDone}/${action.steps.length}`}</span></div>`;
+              cell.innerHTML = `
+                <div class="flex items-start justify-between gap-1">
+                  <span class="stage-badge text-[8.5px] font-bold px-1.5 py-[1px] rounded border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
+                  ${action.done
+                    ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-white text-[9px] font-bold" style="background-color:${pillar.colorAccent}">✓</span>`
+                    : `<span class="text-[8.5px] font-semibold text-[#786B63]">${microDone}/${microTotal}</span>`
+                  }
+                </div>
+                <p class="cell-text text-[10px] leading-snug font-medium text-[#3D3530] my-1 ${action.done ? 'line-through opacity-70' : ''}">
+                  ${escapeHtml(action.text)}
+                </p>
+              `;
 
-              cell.onclick = () => {
-                if (editMode) openEditModal('action', pIdx, aIdx);
-                else openDrawer(pIdx, aIdx);
-              };
-              cell.ondblclick = () => openEditModal('action', pIdx, aIdx);
+              cell.addEventListener('click', () => {
+                if (state.editMode) {
+                  openEditModal({ type: 'action', actionId: action.id });
+                } else {
+                  openDrawer(action.id);
+                }
+              });
+              cell.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                openEditModal({ type: 'action', actionId: action.id });
+              });
             }
-            subgrid.appendChild(cell);
+            blockEl.appendChild(cell);
           }
         }
-        board.appendChild(subgrid);
-      });
-
-      syncPillarDropdown();
-      updateGlobalProgress();
+        board.appendChild(blockEl);
+      }
     }
 
-    function syncPillarDropdown() {
-      const sel = document.getElementById('pillarSelector');
-      state.pillars.forEach((p, idx) => {
-        if (sel.options[idx]) sel.options[idx].text = p.title;
+    // Render Focus Mode (1 Pillar at a time)
+    function renderFocusMode() {
+      const tabs = document.getElementById('focus-pillar-tabs');
+      const container = document.getElementById('focus-view-container');
+
+      tabs.innerHTML = '';
+      state.data.pillars.forEach((p, idx) => {
+        const isActive = idx === state.activeFocusPillar;
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isActive ? 'shadow-sm scale-[1.02]' : 'opacity-75 hover:opacity-100'}`;
+        btn.style.backgroundColor = isActive ? p.colorHeader : p.colorBg;
+        btn.style.borderColor = isActive ? p.colorAccent : p.colorBorder;
+        btn.style.color = '#3D3530';
+        btn.textContent = `${idx + 1}. ${p.title}`;
+        btn.onclick = () => {
+          state.activeFocusPillar = idx;
+          renderFocusMode();
+        };
+        tabs.appendChild(btn);
       });
-      sel.value = focusedPillarIdx;
+
+      const pillar = state.data.pillars[state.activeFocusPillar];
+      const doneCount = pillar.actions.filter(a => a.done).length;
+
+      container.innerHTML = `
+        <div class="rounded-3xl border-2 p-5 sm:p-7 shadow-sm" style="background-color:${pillar.colorBg}; border-color:${pillar.colorBorder}">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b" style="border-color:${pillar.colorBorder}">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest" style="color:${pillar.colorAccent}">Pilar ${state.activeFocusPillar + 1} de 8</span>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#3D3530] mt-0.5">${escapeHtml(pillar.title)}</h2>
+            </div>
+            <div class="bg-white/80 border border-[#D9CEC3] rounded-2xl px-4 py-2 text-center">
+              <div class="text-[11px] font-semibold text-[#786B63]">Completadas</div>
+              <div class="text-xl font-bold text-[#4A3B39]">${doneCount} / 8</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${pillar.actions.map((action, aIdx) => {
+              const isDimmed = state.stageFilter !== 'ALL' && action.stage !== state.stageFilter;
+              const isHighlighted = state.todayHighlights.includes(action.id);
+              const microDone = action.steps.filter(s => s.done).length;
+              return `
+                <div onclick="${state.editMode ? `openEditModal({type:'action', actionId:'${action.id}'})` : `openDrawer('${action.id}')`}"
+                     ondblclick="event.stopPropagation(); openEditModal({type:'action', actionId:'${action.id}'})"
+                     class="mandala-cell bg-white/90 rounded-2xl border p-4 cursor-pointer flex flex-col justify-between gap-2 ${isDimmed ? 'dimmed-cell' : ''} ${isHighlighted ? 'today-highlight' : ''}"
+                     style="border-color:${action.done ? pillar.colorAccent : pillar.colorBorder}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
+                    <span class="text-xs font-semibold" style="color:${action.done ? pillar.colorAccent : '#786B63'}">
+                      ${action.done ? '✓ Completada' : `${microDone}/${action.steps.length} micro-pasos`}
+                    </span>
+                  </div>
+                  <h3 class="text-sm sm:text-[15px] font-semibold text-[#3D3530] leading-snug ${action.done ? 'line-through opacity-70' : ''}">
+                    ${aIdx + 1}. ${escapeHtml(action.text)}
+                  </h3>
+                  <ul class="space-y-1 mt-1">
+                    ${action.steps.map(s => `
+                      <li class="text-xs text-[#5B4F47] flex items-start gap-1.5">
+                        <span class="mt-0.5 ${s.done ? 'text-emerald-700 font-bold' : 'text-[#A8988B]'}">${s.done ? '✓' : '•'}</span>
+                        <span class="${s.done ? 'line-through opacity-60' : ''}">${escapeHtml(s.text)}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
     }
 
+    function renderAll() {
+      updateProgressUI();
+      if (state.viewMode === 'grid') {
+        document.getElementById('mandalart-scroll-wrapper').classList.remove('hidden');
+        document.getElementById('focus-view-container').classList.add('hidden');
+        document.getElementById('focus-pillar-bar').classList.add('hidden');
+        renderGrid();
+      } else {
+        document.getElementById('mandalart-scroll-wrapper').classList.add('hidden');
+        document.getElementById('focus-view-container').classList.remove('hidden');
+        document.getElementById('focus-pillar-bar').classList.remove('hidden');
+        renderFocusMode();
+      }
+      if (state.drawerActionId) {
+        populateDrawer(state.drawerActionId);
+      }
+    }
+
+    // View Switcher
     function setViewMode(mode) {
-      viewMode = mode;
-      document.getElementById('btnViewFull').classList.toggle('active', mode === 'full');
-      document.getElementById('btnViewFocus').classList.toggle('active', mode === 'focus');
-      document.getElementById('pillarSelector').style.display = mode === 'focus' ? 'inline-block' : 'none';
-      renderBoard();
+      state.viewMode = mode;
+      const btnGrid = document.getElementById('btn-view-grid');
+      const btnFocus = document.getElementById('btn-view-focus');
+      if (mode === 'grid') {
+        btnGrid.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] bg-white text-[#4A3B39] shadow-sm transition';
+        btnFocus.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] text-[#786B63] hover:text-[#3D3530] transition';
+      } else {
+        btnFocus.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] bg-white text-[#4A3B39] shadow-sm transition';
+        btnGrid.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] text-[#786B63] hover:text-[#3D3530] transition';
+      }
+      renderAll();
     }
 
-    function selectFocusPillar(idx) {
-      focusedPillarIdx = parseInt(idx, 10);
-      renderBoard();
+    // Stage Filter
+    function setStageFilter(stage) {
+      state.stageFilter = stage;
+      state.todayHighlights = [];
+      document.querySelectorAll('.stage-filter-btn').forEach(btn => {
+        if (btn.dataset.stage === stage) {
+          btn.className = 'stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition';
+        } else {
+          btn.className = 'stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition';
+        }
+      });
+      renderAll();
     }
 
-    function setHorizonFilter(h, btnEl) {
-      horizonFilter = h;
-      document.querySelectorAll('.horizon-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderBoard();
-    }
-
-    function toggleEditMode() {
-      editMode = !editMode;
-      const btn = document.getElementById('btnEditToggle');
-      btn.classList.toggle('btn-edit-active', editMode);
-      btn.textContent = editMode ? '✓ Terminar Edición' : '✎ Modo Edición';
-      renderBoard();
-    }
-
+    // "¿Qué hago hoy?" — picks 2 random pending actions in current stage filter
     function pickTodayActions() {
-      let candidates = [];
-      state.pillars.forEach((p, pIdx) => {
-        p.actions.forEach((a, aIdx) => {
-          if (!a.done && (horizonFilter === 'ALL' || a.horizon === horizonFilter)) {
-            candidates.push({ pIdx, aIdx, title: a.text, pillar: p.title });
+      const candidates = [];
+      state.data.pillars.forEach(p => {
+        p.actions.forEach(a => {
+          const matchesStage = state.stageFilter === 'ALL' || a.stage === state.stageFilter;
+          if (!a.done && matchesStage) {
+            candidates.push(a.id);
           }
         });
       });
 
       if (candidates.length === 0) {
-        alert("¡Felicidades! Todas las acciones de esta etapa están completadas.");
+        showToast('¡No quedan acciones pendientes en esta etapa!');
+        state.todayHighlights = [];
+        renderAll();
         return;
       }
 
+      // Shuffle and pick up to 2
       candidates.sort(() => Math.random() - 0.5);
-      todayHighlights = candidates.slice(0, 2);
+      state.todayHighlights = candidates.slice(0, 2);
 
-      const banner = document.getElementById('todayBanner');
-      const container = document.getElementById('todayItemsContainer');
-      container.innerHTML = `<span style="font-size:0.78rem; font-weight:700; color:#6E3F37;">Enfoque sugerido para hoy:</span>`;
+      // If in focus mode, jump to the first highlighted action's pillar
+      if (state.viewMode === 'focus') {
+        const firstPillarIdx = Number(state.todayHighlights[0].split('-')[0]);
+        state.activeFocusPillar = firstPillarIdx;
+      }
 
-      todayHighlights.forEach(item => {
-        const chip = document.createElement('span');
-        chip.className = 'today-chip';
-        chip.textContent = `• ${item.title}`;
-        chip.onclick = () => openDrawer(item.pIdx, item.aIdx);
-        container.appendChild(chip);
+      renderAll();
+      const firstRef = getActionRef(state.todayHighlights[0]);
+      showToast(`✨ Resaltadas ${state.todayHighlights.length} acciones para hoy (ej: "${firstRef.action.text}")`);
+    }
+
+    // Edit Mode Toggle
+    function toggleEditMode() {
+      state.editMode = !state.editMode;
+      const btn = document.getElementById('btn-edit-mode');
+      if (state.editMode) {
+        btn.textContent = 'Modo Edición: ON';
+        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#4A3B39] text-white shadow-sm transition';
+        showToast('Modo Edición activado: haz clic en cualquier celda para editar.');
+      } else {
+        btn.textContent = 'Modo Edición: OFF';
+        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition';
+      }
+    }
+
+    // SIDE DRAWER
+    function openDrawer(actionId) {
+      state.drawerActionId = actionId;
+      populateDrawer(actionId);
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      document.getElementById('action-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      state.drawerActionId = null;
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+      document.getElementById('action-drawer').classList.add('translate-x-full');
+    }
+
+    function populateDrawer(actionId) {
+      const { pillar, action } = getActionRef(actionId);
+      if (!action) return;
+
+      const header = document.getElementById('drawer-header');
+      header.style.backgroundColor = pillar.colorBg;
+
+      const pBadge = document.getElementById('drawer-pillar-badge');
+      pBadge.textContent = pillar.title;
+      pBadge.style.backgroundColor = pillar.colorHeader;
+      pBadge.style.color = '#3D3530';
+
+      document.getElementById('drawer-stage-badge').textContent = action.stage;
+      document.getElementById('drawer-title').textContent = action.text;
+      document.getElementById('drawer-stage-select').value = action.stage;
+
+      const compBtn = document.getElementById('drawer-complete-btn');
+      const statusSub = document.getElementById('drawer-status-sub');
+      if (action.done) {
+        statusSub.textContent = '¡Acción completada!';
+        compBtn.textContent = 'Marcar pendiente';
+        compBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#EFE8DF] text-[#3D3530] hover:bg-[#E3D8CC] transition';
+      } else {
+        statusSub.textContent = 'Pendiente de completar';
+        compBtn.textContent = '✓ Completar acción';
+        compBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm';
+      }
+
+      const microDone = action.steps.filter(s => s.done).length;
+      document.getElementById('drawer-micro-count').textContent = `${microDone}/${action.steps.length}`;
+
+      const list = document.getElementById('drawer-micro-list');
+      list.innerHTML = '';
+      action.steps.forEach((step, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2.5 bg-white border border-[#E5DCD3] rounded-xl p-3 group';
+        row.innerHTML = `
+          <input type="checkbox" ${step.done ? 'checked' : ''} onchange="toggleMicroStep(${idx})" class="mt-0.5 w-4 h-4 rounded accent-[#4A3B39] cursor-pointer" />
+          <span class="flex-1 text-xs leading-relaxed text-[#3D3530] ${step.done ? 'line-through opacity-55' : ''}">${escapeHtml(step.text)}</span>
+          <button onclick="deleteMicroStep(${idx})" class="opacity-0 group-hover:opacity-100 text-[#A8988B] hover:text-rose-700 text-xs px-1 transition" title="Eliminar paso">✕</button>
+        `;
+        list.appendChild(row);
       });
-
-      banner.classList.add('visible');
-      renderBoard();
     }
 
-    function clearTodayHighlight() {
-      todayHighlights = [];
-      document.getElementById('todayBanner').classList.remove('visible');
-      renderBoard();
+    function toggleDrawerActionComplete() {
+      if (!state.drawerActionId) return;
+      const { action } = getActionRef(state.drawerActionId);
+      action.done = !action.done;
+      if (action.done) {
+        state.todayHighlights = state.todayHighlights.filter(id => id !== action.id);
+      }
+      saveState();
+      renderAll();
     }
 
-    function openDrawer(pIdx, aIdx) {
-      activeDrawerTarget = { pIdx, aIdx };
-const pillar = state.pillars[pIdx];
-const action = pillar.actions[aIdx];
-const tag = document.getElementById('drawerPillarTag');
-tag.className = drawer-pillar-tag ${pillar.styleClass};
-tag.textContent = pillar.title;
-document.getElementById('drawerActionTitle').textContent = action.text;
-document.getElementById('drawerHorizonBadge').textContent = Etapa: ${action.horizon};
-const stepsDone = action.steps.filter(s => s.done).length;
-document.getElementById('drawerExecProgress').textContent = ${stepsDone}/${action.steps.length} micro-ejecuciones;
-const listEl = document.getElementById('drawerExecList');
-listEl.innerHTML = '';
-action.steps.forEach((step, sIdx) => {
-const li = document.createElement('li');
-li.className = 'exec-item' + (step.done ? ' checked' : '');
-li.innerHTML = `
-<input type="checkbox" id="step_${sIdx}" ${step.done ? 'checked' : ''} onchange="toggleExecutionStep(${sIdx})" />
-${escapeHTML(step.text)}
-✎
-×
-`;
-listEl.appendChild(li);
-});
-const doneBtn = document.getElementById('btnToggleActionDone');
-if (action.done) {
-doneBtn.className = 'btn-complete-action is-done';
-doneBtn.textContent = '✓ Acción Completada (Clic para reabrir)';
-} else {
-doneBtn.className = 'btn-complete-action';
-doneBtn.textContent = '✓ Marcar Acción como Completada';
-}
-document.getElementById('drawerBackdrop').classList.add('open');
-document.getElementById('execDrawer').classList.add('open');
-}
-function closeDrawer() {
-document.getElementById('drawerBackdrop').classList.remove('open');
-document.getElementById('execDrawer').classList.remove('open');
-activeDrawerTarget = null;
-}
-function toggleExecutionStep(sIdx) {
-if (!activeDrawerTarget) return;
-const { pIdx, aIdx } = activeDrawerTarget;
-const action = state.pillars[pIdx].actions[aIdx];
-action.steps[sIdx].done = !action.steps[sIdx].done;
-if (action.steps.length > 0 && action.steps.every(s => s.done)) {
-action.done = true;
-} else if (action.steps.some(s => !s.done)) {
-action.done = false;
-}
-saveState();
-renderBoard();
-openDrawer(pIdx, aIdx);
-}
-function editExecutionStep(sIdx) {
-if (!activeDrawerTarget) return;
-const { pIdx, aIdx } = activeDrawerTarget;
-const currentText = state.pillars[pIdx].actions[aIdx].steps[sIdx].text;
-const updated = prompt("Editar micro-ejecución:", currentText);
-if (updated && updated.trim()) {
-state.pillars[pIdx].actions[aIdx].steps[sIdx].text = updated.trim();
-saveState();
-openDrawer(pIdx, aIdx);
-}
-}
-function addExecutionStep(event) {
-event.preventDefault();
-if (!activeDrawerTarget) return;
-const input = document.getElementById('newExecInput');
-const val = input.value.trim();
-if (!val) return;
-const { pIdx, aIdx } = activeDrawerTarget;
-state.pillars[pIdx].actions[aIdx].steps.push({ text: val, done: false });
-input.value = '';
-saveState();
-renderBoard();
-openDrawer(pIdx, aIdx);
-}
-function deleteExecutionStep(sIdx) {
-if (!activeDrawerTarget) return;
-const { pIdx, aIdx } = activeDrawerTarget;
-state.pillars[pIdx].actions[aIdx].steps.splice(sIdx, 1);
-saveState();
-renderBoard();
-openDrawer(pIdx, aIdx);
-}
-function toggleCurrentActionDone() {
-if (!activeDrawerTarget) return;
-const { pIdx, aIdx } = activeDrawerTarget;
-const action = state.pillars[pIdx].actions[aIdx];
-action.done = !action.done;
-if (action.done) {
-action.steps.forEach(s => s.done = true);
-}
-saveState();
-renderBoard();
-openDrawer(pIdx, aIdx);
-}
-function openEditModal(type, pIdx = null, aIdx = null) {
-activeEditTarget = { type, pIdx, aIdx };
-const titleEl = document.getElementById('editModalTitle');
-const textEl = document.getElementById('editModalText');
-const horizonWrap = document.getElementById('editHorizonWrap');
-const horizonSel = document.getElementById('editModalHorizon');
-if (type === 'core') {
-titleEl.textContent = 'Editar Objetivo Principal (36 Meses)';
-textEl.value = state.coreGoal;
-horizonWrap.style.display = 'none';
-} else if (type === 'pillar') {
-titleEl.textContent = Editar Pilar ${pIdx + 1};
-textEl.value = state.pillars[pIdx].title;
-horizonWrap.style.display = 'none';
-} else if (type === 'action') {
-titleEl.textContent = 'Editar Micro-Acción';
-textEl.value = state.pillars[pIdx].actions[aIdx].text;
-horizonWrap.style.display = 'block';
-horizonSel.value = state.pillars[pIdx].actions[aIdx].horizon;
-}
-document.getElementById('editModal').classList.add('open');
-textEl.focus();
-}
-function openEditModalFromDrawer() {
-if (!activeDrawerTarget) return;
-const { pIdx, aIdx } = activeDrawerTarget;
-openEditModal('action', pIdx, aIdx);
-}
-function closeEditModal() {
-document.getElementById('editModal').classList.remove('open');
-activeEditTarget = null;
-}
-function saveEditModal() {
-if (!activeEditTarget) return;
-const val = document.getElementById('editModalText').value.trim();
-if (!val) return;
-const { type, pIdx, aIdx } = activeEditTarget;
-if (type === 'core') {
-state.coreGoal = val;
-} else if (type === 'pillar') {
-state.pillars[pIdx].title = val;
-} else if (type === 'action') {
-state.pillars[pIdx].actions[aIdx].text = val;
-state.pillars[pIdx].actions[aIdx].horizon = document.getElementById('editModalHorizon').value;
-}
-saveState();
-renderBoard();
-if (activeDrawerTarget && type === 'action') {
-openDrawer(activeDrawerTarget.pIdx, activeDrawerTarget.aIdx);
-}
-closeEditModal();
-}
-function exportJSON() {
-const dataStr = JSON.stringify(state, null, 2);
-const blob = new Blob([dataStr], { type: 'application/json' });
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-const dateTag = new Date().toISOString().slice(0, 10);
-a.href = url;
-a.download = Mandalart_Juridico_36M_${dateTag}.json;
-a.click();
-URL.revokeObjectURL(url);
-}
-function importJSON(event) {
-const file = event.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-try {
-const parsed = JSON.parse(e.target.result);
-if (parsed && parsed.coreGoal && Array.isArray(parsed.pillars) && parsed.pillars.length === 8) {
-state = parsed;
-saveState();
-renderBoard();
-alert("Respaldo cargado correctamente.");
-} else {
-alert("El archivo JSON no tiene el formato válido del Mandalart.");
-}
-} catch (err) {
-alert("Error al leer el archivo JSON.");
-}
-};
-reader.readAsText(file);
-event.target.value = '';
-}
-function escapeHTML(str) {
-return str.replace(/[&<>"']/g, function(m) {
-return ({
-'&': '&',
-'<': '<',
-'>': '>',
-'"': '"',
-"'": '''
-})[m];
-});
-}
-renderBoard();
+    function updateDrawerStage(newStage) {
+      if (!state.drawerActionId) return;
+      const { action } = getActionRef(state.drawerActionId);
+      action.stage = newStage;
+      saveState();
+      renderAll();
+    }
+
+    function toggleMicroStep(stepIdx) {
+      if (!state.drawerActionId) return;
+      const { action } = getActionRef(state.drawerActionId);
+      action.steps[stepIdx].done = !action.steps[stepIdx].done;
+      saveState();
+      renderAll();
+    }
+
+    function addMicroStep(e) {
+      e.preventDefault();
+      if (!state.drawerActionId) return;
+      const input = document.getElementById('new-micro-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const { action } = getActionRef(state.drawerActionId);
+      action.steps.push({ text: val, done: false });
+      input.value = '';
+      saveState();
+      renderAll();
+    }
+
+    function deleteMicroStep(stepIdx) {
+      if (!state.drawerActionId) return;
+      const { action } = getActionRef(state.drawerActionId);
+      action.steps.splice(stepIdx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function openEditModalFromDrawer() {
+      if (state.drawerActionId) {
+        openEditModal({ type: 'action', actionId: state.drawerActionId });
+      }
+    }
+
+    // EDIT MODAL
+    function openEditModal(target) {
+      state.editTarget = target;
+      const modal = document.getElementById('edit-modal-backdrop');
+      const titleEl = document.getElementById('edit-modal-title');
+      const textEl = document.getElementById('edit-modal-text');
+      const stageWrap = document.getElementById('edit-modal-stage-wrap');
+      const stageEl = document.getElementById('edit-modal-stage');
+
+      if (target.type === 'goal') {
+        titleEl.textContent = 'Editar Objetivo Central';
+        textEl.value = state.data.centralGoal;
+        stageWrap.classList.add('hidden');
+      } else if (target.type === 'pillar') {
+        const p = state.data.pillars[target.pIdx];
+        titleEl.textContent = `Editar Pilar ${target.pIdx + 1}`;
+        textEl.value = p.title;
+        stageWrap.classList.add('hidden');
+      } else if (target.type === 'action') {
+        const { action } = getActionRef(target.actionId);
+        titleEl.textContent = 'Editar Acción';
+        textEl.value = action.text;
+        stageEl.value = action.stage;
+        stageWrap.classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      textEl.focus();
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('edit-modal-backdrop');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.editTarget = null;
+    }
+
+    function saveEditModal() {
+      if (!state.editTarget) return;
+      const newText = document.getElementById('edit-modal-text').value.trim();
+      if (!newText) return;
+
+      if (state.editTarget.type === 'goal') {
+        state.data.centralGoal = newText;
+      } else if (state.editTarget.type === 'pillar') {
+        state.data.pillars[state.editTarget.pIdx].title = newText;
+      } else if (state.editTarget.type === 'action') {
+        const { action } = getActionRef(state.editTarget.actionId);
+        action.text = newText;
+        action.stage = document.getElementById('edit-modal-stage').value;
+      }
+
+      saveState();
+      closeEditModal();
+      renderAll();
+      showToast('Cambios guardados correctamente.');
+    }
+
+    // POMODORO TIMER + SOFT WEB AUDIO CHIME
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timer-display').textContent = formatTime(timerSeconds);
+    }
+
+    function setTimerMinutes(mins) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerInitialSeconds = mins * 60;
+      timerSeconds = timerInitialSeconds;
+      document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
+      updateTimerDisplay();
+
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        if (btn.textContent.trim() === `${mins}m`) {
+          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition';
+        } else {
+          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition';
+        }
+      });
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = 'Iniciar';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerInitialSeconds;
+        timerRunning = true;
+        btn.textContent = 'Pausar';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            btn.textContent = 'Iniciar';
+            playSoftChime();
+            showToast('⏰ Bloque finalizado. Respira y toma un breve descanso.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = timerInitialSeconds;
+      document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
+      updateTimerDisplay();
+    }
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 soft chord
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + i * 0.14 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 1.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 1.5);
+        });
+      } catch (e) {
+        console.warn('Audio no disponible en este entorno.', e);
+      }
+    }
+
+    // EXPORT / IMPORT JSON
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mandalart_plan_36m_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON exportado.');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('import-file-input').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.pillars) || parsed.pillars.length !== 8) {
+            throw new Error('Estructura inválida');
+          }
+          state.data = parsed;
+          saveState();
+          renderAll();
+          showToast('Plan importado correctamente.');
+        } catch (err) {
+          showToast('Error: el archivo JSON no tiene un formato válido.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Utility: Escape HTML
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTimerDisplay();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
