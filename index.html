@@ -3,175 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mandalart 36M · Plan Maestro Abogada Independiente</title>
+  <title>Mandalart Plan Maestro 36 Meses - Abogada Independiente</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display (serif elegance) & Plus Jakarta Sans (clean readability) -->
+  <!-- Google Fonts: Inter & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-linen: #FAF7F2;
-      --text-espresso: #3D3530;
-      --text-muted: #786B63;
-      --center-burgundy: #4A3B39;
-      --border-soft: #E5DCD3;
-      --border-block: #C9BBAF;
-    }
-
     body {
-      background-color: var(--bg-linen);
-      color: var(--text-espresso);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF7F2;
+      color: #3D3530;
     }
-
     .font-serif-display {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
-
     /* Highlight pulse for "¿Qué hago hoy?" */
-    @keyframes gentlePulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(74, 59, 57, 0.45), 0 0 0 3px #4A3B39;
-        transform: scale(1.015);
-      }
-      50% {
-        box-shadow: 0 0 0 8px rgba(74, 59, 57, 0), 0 0 0 3px #9B5F58;
-        transform: scale(1.03);
-      }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 59, 57, 0.35), 0 4px 12px rgba(74, 59, 57, 0.15); }
+      50% { box-shadow: 0 0 0 6px rgba(74, 59, 57, 0.12), 0 6px 16px rgba(74, 59, 57, 0.25); }
     }
-
     .today-highlight {
-      animation: gentlePulse 2s infinite ease-in-out;
-      z-index: 20 !important;
-      position: relative;
-      border-color: #4A3B39 !important;
-    }
-
-    /* Subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F2ECE4;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C9BBAF;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #A8988B;
-    }
-
-    /* Smooth cell transitions */
-    .mandala-cell {
-      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, border-color 0.2s ease;
-    }
-    .mandala-cell:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(61, 53, 48, 0.08);
+      animation: softPulse 2.2s infinite ease-in-out;
+      outline: 2.5px solid #4A3B39 !important;
+      outline-offset: -1px;
       z-index: 10;
+      position: relative;
     }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D9CEC3; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C2B4A6; }
 
-    .dimmed-cell {
-      opacity: 0.24 !important;
-      filter: grayscale(35%);
-    }
-
-    /* Drawer transition */
-    #action-drawer {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Print optimization: 1 landscape sheet */
-    @page {
-      size: landscape;
-      margin: 6mm;
-    }
+    /* Print / PDF Landscape Optimization (1 page) */
     @media print {
+      @page {
+        size: landscape;
+        margin: 6mm;
+      }
       body {
-        background: #FFFFFF !important;
+        background: #FAF7F2 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .no-print {
-        display: none !important;
-      }
-      #print-header {
-        display: flex !important;
-      }
-      #mandalart-scroll-wrapper {
-        overflow: visible !important;
+      .no-print { display: none !important; }
+      #print-header { display: flex !important; }
+      #mandalart-wrapper {
         padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
       }
-      #mandalart-board {
-        min-width: 100% !important;
-        width: 100% !important;
-        gap: 4px !important;
+      #grid-9x9 {
+        gap: 3px !important;
+        min-width: 0 !important;
       }
-      .mandala-block {
-        gap: 2px !important;
+      .subgrid-3x3 {
+        gap: 1.5px !important;
         padding: 2px !important;
         border-width: 1.5px !important;
-        border-color: #B5A598 !important;
       }
-      .mandala-cell {
+      .mandalart-cell {
         min-height: 46px !important;
-        padding: 3px !important;
-        box-shadow: none !important;
-      }
-      .cell-text {
-        font-size: 7.2px !important;
+        padding: 2.5px 3px !important;
+        font-size: 6.5px !important;
         line-height: 1.15 !important;
       }
-      .stage-badge {
-        font-size: 5.8px !important;
-        padding: 1px 3px !important;
+      .mandalart-cell .cell-text {
+        font-size: 6.5px !important;
+        line-height: 1.15 !important;
+        margin: 1px 0 !important;
       }
-      .dimmed-cell {
-        opacity: 1 !important;
-        filter: none !important;
+      .mandalart-cell .stage-badge {
+        font-size: 5.5px !important;
+        padding: 0 2px !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen antialiased selection:bg-[#E7D8D1] selection:text-[#3D3530]">
 
-  <!-- Print-only header -->
-  <div id="print-header" class="hidden items-center justify-between border-b border-[#C9BBAF] pb-2 mb-2 px-1">
+  <!-- Print-only Header -->
+  <div id="print-header" class="hidden items-center justify-between border-b border-[#D9CEC3] pb-1.5 mb-2">
     <div>
-      <h1 class="font-serif-display text-lg font-bold text-[#3D3530]">Mandalart · Plan Maestro a 36 Meses</h1>
-      <p class="text-[10px] text-[#786B63]">Abogada Independiente en Panamá · 4 h/tarde (20 h/semana)</p>
+      <h1 class="font-serif-display text-base font-bold text-[#4A3B39]">Plan Maestro a 36 Meses · Abogada Independiente en Panamá</h1>
+      <p class="text-[9px] text-[#786B63]">Dedicación: 4 horas cada tarde (20 h/semana) · Mandalart 9×9 (81 celdas)</p>
     </div>
-    <div id="print-progress" class="text-[11px] font-semibold text-[#4A3B39]"></div>
+    <p id="print-progress" class="text-[9px] font-semibold text-[#4A3B39]"></p>
   </div>
 
-  <!-- TOP HEADER & CONTROLS -->
-  <header class="no-print sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DCD3] shadow-[0_2px_12px_rgba(61,53,48,0.03)]">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-col gap-2.5">
-      
-      <!-- Row 1: Brand Title + Pomodoro Timer -->
+  <!-- STICKY TOP HEADER -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DCD3]">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 space-y-2.5">
+
+      <!-- Row 1: Title + Global Progress + Pomodoro -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Title & Progress -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <!-- Brand / Title -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#4A3B39]"></span>
-              <h1 class="font-serif-display text-xl sm:text-2xl font-semibold tracking-tight text-[#3D3530] leading-tight">
-                Plan Maestro 36 Meses
-              </h1>
-            </div>
-            <p class="text-xs text-[#786B63] mt-0.5">
-              Mandalart 9×9 · Abogada Independiente en Panamá · 4 h/tarde (20 h/sem)
+            <h1 class="font-serif-display text-2xl sm:text-[26px] font-bold leading-tight text-[#4A3B39]">
+              Plan Maestro 36 Meses
+            </h1>
+            <p class="text-xs text-[#786B63]">
+              Abogada Independiente en Panamá · 4h cada tarde (20 h/semana)
             </p>
           </div>
 
           <!-- Global Progress Bar -->
-          <div class="flex flex-col justify-center bg-white/80 border border-[#E5DCD3] rounded-xl px-3.5 py-2 min-w-[210px] shadow-sm">
+          <div class="flex flex-col justify-center bg-white/85 border border-[#E5DCD3] rounded-xl px-3.5 py-2 min-w-[240px] shadow-sm">
             <div class="flex items-center justify-between text-[11px] font-semibold text-[#3D3530] mb-1">
               <span>Progreso Global</span>
               <span id="progress-label" class="text-[#4A3B39]">0 / 64 · 0%</span>
@@ -179,6 +119,7 @@
             <div class="w-full h-2 rounded-full bg-[#EFE8DF] overflow-hidden">
               <div id="progress-bar-fill" class="h-full rounded-full bg-[#4A3B39] transition-all duration-300" style="width: 0%;"></div>
             </div>
+            <div id="stage-progress-mini" class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-1.5 text-[9.5px] font-medium text-[#786B63]"></div>
           </div>
         </div>
 
@@ -187,12 +128,13 @@
           <div class="flex items-center gap-2 pr-2 border-r border-[#E5DCD3]">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#786B63]">Pomodoro</span>
             <span id="timer-display" class="font-mono text-lg sm:text-xl font-bold text-[#4A3B39] min-w-[62px] text-center">25:00</span>
+            <span id="today-blocks-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F5EFE8] text-[#5B4F47] border border-[#E5DCD3]" title="Bloques finalizados hoy">Hoy: 0</span>
           </div>
           <div class="flex items-center gap-1">
-            <button onclick="setTimerMinutes(5)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition">5m</button>
-            <button onclick="setTimerMinutes(25)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition" data-active="true">25m</button>
-            <button onclick="setTimerMinutes(45)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition">45m</button>
-            <button onclick="setTimerMinutes(90)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition">90m</button>
+            <button onclick="setTimerMinutes(5)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition">5m</button>
+            <button onclick="setTimerMinutes(25)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#4A3B39] bg-[#4A3B39] text-white transition">25m</button>
+            <button onclick="setTimerMinutes(45)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition">45m</button>
+            <button onclick="setTimerMinutes(90)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition">90m</button>
           </div>
           <div class="flex items-center gap-1.5 pl-1 border-l border-[#E5DCD3]">
             <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm">
@@ -205,38 +147,49 @@
         </div>
       </div>
 
+      <!-- Active Focus Action Banner (shown when timer is linked to an action) -->
+      <div id="active-focus-banner" class="hidden items-center justify-between gap-2 bg-[#F3E9E4] border border-[#DEC9C0] rounded-xl px-3.5 py-1.5 text-xs text-[#4A3B39]">
+        <div class="flex items-center gap-2 truncate">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#9B5F58] animate-pulse shrink-0"></span>
+          <span class="font-semibold shrink-0">Enfocando en:</span>
+          <span id="active-focus-text" class="truncate"></span>
+        </div>
+        <button onclick="clearActiveFocus()" class="text-[11px] font-semibold text-[#786B63] hover:text-[#3D3530] shrink-0">Quitar</button>
+      </div>
+
       <!-- Row 2: View Switcher + Stage Filters + Utility Actions -->
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div class="flex flex-wrap items-center gap-2">
-          <!-- View Mode -->
-          <div class="inline-flex bg-[#EFE8DF] p-0.5 rounded-xl border border-[#E5DCD3]">
-            <button id="btn-view-grid" onclick="setViewMode('grid')" class="px-3 py-1 text-xs font-semibold rounded-[10px] bg-white text-[#4A3B39] shadow-sm transition">
+          <!-- View Switcher -->
+          <div class="inline-flex rounded-xl bg-[#EFE8DF] p-0.5 border border-[#E5DCD3]">
+            <button id="btn-view-grid" onclick="setViewMode('grid')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-white text-[#4A3B39] shadow-sm transition">
               Cuadrícula 9×9
             </button>
-            <button id="btn-view-focus" onclick="setViewMode('focus')" class="px-3 py-1 text-xs font-semibold rounded-[10px] text-[#786B63] hover:text-[#3D3530] transition">
+            <button id="btn-view-focus" onclick="setViewMode('focus')" class="px-3 py-1 text-xs font-semibold rounded-lg text-[#786B63] hover:text-[#3D3530] transition">
               Modo Enfoque
             </button>
           </div>
 
-          <!-- Stage Filter -->
-          <div class="flex flex-wrap items-center gap-1 bg-white/75 px-2 py-1 rounded-xl border border-[#E5DCD3]">
-            <span class="text-[11px] font-semibold text-[#786B63] mr-1">Etapa:</span>
-            <button onclick="setStageFilter('ALL')" data-stage="ALL" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition">Todos (36M)</button>
-            <button onclick="setStageFilter('M1-3')" data-stage="M1-3" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M1-3</button>
-            <button onclick="setStageFilter('M4-6')" data-stage="M4-6" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M4-6</button>
-            <button onclick="setStageFilter('M7-12')" data-stage="M7-12" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M7-12</button>
-            <button onclick="setStageFilter('M13-36')" data-stage="M13-36" class="stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition">M13-36</button>
+          <!-- Stage Filters -->
+          <div class="flex flex-wrap items-center gap-1" id="stage-filter-group">
+            <button onclick="setStageFilter('ALL')" data-stage="ALL" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-[#4A3B39] text-white transition">Todos (36M)</button>
+            <button onclick="setStageFilter('M1-3')" data-stage="M1-3" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M1-3</button>
+            <button onclick="setStageFilter('M4-6')" data-stage="M4-6" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M4-6</button>
+            <button onclick="setStageFilter('M7-12')" data-stage="M7-12" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M7-12</button>
+            <button onclick="setStageFilter('M13-36')" data-stage="M13-36" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M13-36</button>
           </div>
 
-          <!-- What to do today -->
-          <button onclick="pickTodayActions()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EEDFDA] hover:bg-[#E4CFC8] text-[#4A3B39] border border-[#D9BEB6] transition shadow-sm">
-            <span>✨</span>
-            <span>¿Qué hago hoy?</span>
+          <!-- What should I do today? -->
+          <button onclick="pickTodayActions()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EEDFDA] hover:bg-[#E5D1CA] text-[#4A3B39] border border-[#D9BEB6] transition shadow-sm flex items-center gap-1.5">
+            <span>✦</span> ¿Qué hago hoy?
           </button>
         </div>
 
         <!-- Utility Buttons -->
         <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="openJournalModal()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9BEB6] bg-[#F8EFEA] hover:bg-[#EFE1DA] text-[#4A3B39] transition">
+            Bitácora
+          </button>
           <button id="btn-edit-mode" onclick="toggleEditMode()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
             Modo Edición: OFF
           </button>
@@ -247,6 +200,9 @@
             Importar JSON
           </button>
           <input id="import-file-input" type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+          <button onclick="openResetConfirmModal()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F9EAEA] hover:text-[#8A3B3B] text-[#786B63] transition" title="Restaurar plan original">
+            Restaurar
+          </button>
           <button onclick="window.print()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#3D3530] hover:bg-[#2B2521] text-white transition shadow-sm">
             Imprimir / PDF
           </button>
@@ -256,116 +212,75 @@
     </div>
   </header>
 
-  <!-- FOCUS MODE PILLAR BAR (visible only in focus view) -->
-  <div id="focus-pillar-bar" class="no-print hidden max-w-[1100px] w-full mx-auto px-4 pt-4">
-    <div id="focus-pillar-tabs" class="flex flex-wrap items-center justify-center gap-2"></div>
+  <!-- Subtle Hint Bar -->
+  <div id="edit-hint-bar" class="no-print hidden bg-[#4A3B39] text-white text-center text-xs py-1.5 px-3">
+    Modo Edición activo: haz clic en cualquier celda (objetivo, pilar o acción) para editar su texto o etapa. También puedes hacer doble clic en cualquier momento.
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="flex-1 w-full max-w-[1600px] mx-auto px-2 sm:px-4 py-3 sm:py-4">
-    <!-- Toast / Status Notification -->
-    <div id="toast-banner" class="no-print hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#4A3B39] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
-      <span id="toast-message"></span>
-    </div>
+  <main id="mandalart-wrapper" class="max-w-[1440px] mx-auto px-2 sm:px-5 py-4 sm:py-6">
 
-    <!-- 9x9 MANDALART GRID VIEW -->
-    <div id="mandalart-scroll-wrapper" class="w-full overflow-x-auto pb-4">
-      <div id="mandalart-board" class="min-w-[1060px] grid grid-cols-3 gap-2.5 sm:gap-3">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </div>
+    <!-- 9x9 GRID VIEW -->
+    <section id="view-grid-container" class="w-full overflow-x-auto pb-2">
+      <div id="grid-9x9" class="grid grid-cols-3 gap-2.5 sm:gap-3.5 min-w-[960px] lg:min-w-0"></div>
+    </section>
 
     <!-- FOCUS MODE VIEW (1 Pillar at a time) -->
-    <div id="focus-view-container" class="hidden max-w-[980px] mx-auto pt-2 pb-10">
-      <!-- Rendered dynamically by JS -->
-    </div>
+    <section id="view-focus-container" class="hidden max-w-5xl mx-auto space-y-4">
+      <div id="focus-pillar-tabs" class="flex flex-wrap gap-2 justify-center"></div>
+      <div id="focus-pillar-card" class="rounded-3xl border border-[#D9CEC3] shadow-sm p-5 sm:p-7"></div>
+    </section>
+
   </main>
 
-  <!-- LEGEND FOOTER (no-print) -->
-  <footer class="no-print border-t border-[#E5DCD3] bg-[#F5EFE8]/60 py-2.5 px-4 text-center text-[11px] text-[#786B63]">
-    Haz clic en cualquier acción para abrir sus micro-ejecuciones · Doble clic en una celda (o activa <strong>Modo Edición</strong>) para editar texto y etapa · Guardado automático en tu navegador.
-  </footer>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-300 bg-[#4A3B39] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
 
-  <!-- ACTION DETAIL SIDE DRAWER -->
-  <div id="drawer-backdrop" onclick="closeDrawer()" class="no-print fixed inset-0 bg-[#3D3530]/25 backdrop-blur-[1px] z-40 hidden"></div>
-  <aside id="action-drawer" class="no-print fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF7F2] border-l border-[#D9CEC3] shadow-2xl z-50 translate-x-full flex flex-col">
+  <!-- SIDE DRAWER (Action Micro-Executions) -->
+  <div id="drawer-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/35 backdrop-blur-[1px] z-40 hidden transition-opacity" onclick="closeDrawer()"></div>
+  <aside id="action-drawer" class="no-print fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF7F2] border-l border-[#D9CEC3] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
     <!-- Drawer Header -->
-    <div id="drawer-header" class="p-5 border-b border-[#E5DCD3] flex items-start justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2 mb-1.5">
-          <span id="drawer-pillar-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
-          <span id="drawer-stage-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/80 border border-[#D9CEC3] text-[#4A3B39]"></span>
+    <div id="drawer-header" class="p-5 border-b border-[#E5DCD3]">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="drawer-pillar-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"></span>
+            <span id="drawer-stage-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full border"></span>
+          </div>
+          <h2 id="drawer-action-title" class="font-serif-display text-2xl font-bold text-[#3D3530] leading-snug"></h2>
         </div>
-        <h2 id="drawer-title" class="font-serif-display text-lg font-semibold text-[#3D3530] leading-snug"></h2>
+        <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-black/5 text-[#5B4F47] transition" aria-label="Cerrar panel">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
-      <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-black/5 text-[#5B4F47] transition" aria-label="Cerrar panel">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
     </div>
 
     <!-- Drawer Body -->
     <div class="flex-1 overflow-y-auto p-5 space-y-5">
-      <!-- Complete Toggle Card -->
-      <div class="bg-white border border-[#E5DCD3] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-        <div>
-          <p class="text-sm font-semibold text-[#3D3530]">Estado de la acción</p>
-          <p id="drawer-status-sub" class="text-xs text-[#786B63]">Pendiente de completar</p>
+      <!-- Complete / Status Card -->
+      <div class="bg-white border border-[#E5DCD3] rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-semibold text-[#3D3530]">Estado de la acción</p>
+            <p id="drawer-status-sub" class="text-xs text-[#786B63]">Pendiente de completar</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="drawer-progress-btn" onclick="toggleDrawerActionInProgress()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition"></button>
+            <button id="drawer-complete-btn" onclick="toggleDrawerActionComplete()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition shadow-sm"></button>
+          </div>
         </div>
-        <button id="drawer-complete-btn" onclick="toggleDrawerActionComplete()" class="px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm"></button>
+        <!-- Quick Focus Buttons -->
+        <div class="pt-2.5 border-t border-[#EFE8DF] flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold text-[#786B63]">Arrancar aquí:</span>
+          <button onclick="startFocusOnDrawerAction(25)" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#4A3B39] border border-[#E5DCD3] transition">Enfocar 25m</button>
+          <button onclick="startFocusOnDrawerAction(45)" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#4A3B39] border border-[#E5DCD3] transition">Enfocar 45m</button>
+        </div>
       </div>
 
       <!-- Stage Selector inside Drawer -->
-      <div class="flex items-center justify-between bg-white/70 border border-[#E5DCD3] rounded-xl px-3.5 py-2.5">
+      <div class="flex items-center justify-between bg-white border border-[#E5DCD3] rounded-2xl px-4 py-3">
         <span class="text-xs font-semibold text-[#5B4F47]">Etapa asignada</span>
-        <select id="drawer-stage-select" onchange="updateDrawerStage(this.value)" class="text-xs font-semibold bg-[#FAF7F2] border border-[#D9CEC3] rounded-lg px-2.5 py-1 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
-          <option value="M1-3">Meses 1-3 (M1-3)</option>
-          <option value="M4-6">Meses 4-6 (M4-6)</option>
-          <option value="M7-12">Meses 7-12 (M7-12)</option>
-          <option value="M13-36">Meses 13-36 (M13-36)</option>
-        </select>
-      </div>
-
-      <!-- Micro-executions List -->
-      <div>
-        <div class="flex items-center justify-between mb-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[#786B63]">Micro-ejecuciones paso a paso</h3>
-          <span id="drawer-micro-count" class="text-[11px] font-semibold text-[#4A3B39]">0/0</span>
-        </div>
-        <div id="drawer-micro-list" class="space-y-2"></div>
-
-        <!-- Add Micro-execution -->
-        <form onsubmit="addMicroStep(event)" class="mt-3 flex gap-2">
-          <input id="new-micro-input" type="text" placeholder="Añadir micro-paso..." class="flex-1 text-xs bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] placeholder-[#A3958B] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30" />
-          <button type="submit" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">
-            Añadir
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Drawer Footer -->
-    <div class="p-4 border-t border-[#E5DCD3] bg-[#F5EFE8]/60 flex items-center justify-between">
-      <button onclick="openEditModalFromDrawer()" class="text-xs font-semibold text-[#4A3B39] hover:underline">
-        Editar texto de la acción
-      </button>
-      <button onclick="closeDrawer()" class="px-4 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
-        Listo
-      </button>
-    </div>
-  </aside>
-
-  <!-- CELL EDIT MODAL (no alert/prompt) -->
-  <div id="edit-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4">
-    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-md p-5">
-      <h3 id="edit-modal-title" class="font-serif-display text-lg font-semibold text-[#3D3530] mb-3">Editar celda</h3>
-      <label class="block text-xs font-semibold text-[#786B63] mb-1">Texto</label>
-      <textarea id="edit-modal-text" rows="3" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl p-3 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30"></textarea>
-
-      <div id="edit-modal-stage-wrap" class="mt-3 hidden">
-        <label class="block text-xs font-semibold text-[#786B63] mb-1">Etapa</label>
-        <select id="edit-modal-stage" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
+        <select id="drawer-stage-select" onchange="updateDrawerStage(this.value)" class="text-xs font-semibold bg-[#FAF7F2] border border-[#D9CEC3] rounded-lg px-2.5 py-1.5 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
           <option value="M1-3">M1-3 (Meses 1-3)</option>
           <option value="M4-6">M4-6 (Meses 4-6)</option>
           <option value="M7-12">M7-12 (Meses 7-12)</option>
@@ -373,6 +288,52 @@
         </select>
       </div>
 
+      <!-- Micro-Executions List -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#786B63]">Micro-ejecuciones paso a paso</h3>
+          <span id="drawer-steps-count" class="text-[11px] font-semibold text-[#4A3B39]">0 / 0</span>
+        </div>
+        <div id="drawer-steps-list" class="space-y-2"></div>
+
+        <!-- Add New Step -->
+        <form onsubmit="addDrawerStep(event)" class="flex gap-2 pt-2">
+          <input id="new-step-input" type="text" placeholder="Añadir un nuevo micro-paso..." class="flex-1 text-xs bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] placeholder-[#A3958B] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30" />
+          <button type="submit" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">Añadir</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-4 border-t border-[#E5DCD3] bg-white/70 flex justify-between items-center">
+      <button onclick="openEditFromDrawer()" class="text-xs font-semibold text-[#4A3B39] hover:underline">
+        ✎ Editar título de acción
+      </button>
+      <button onclick="closeDrawer()" class="px-4 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
+        Listo
+      </button>
+    </div>
+  </aside>
+
+  <!-- EDIT MODAL -->
+  <div id="edit-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeEditModal()">
+    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-md p-5">
+      <h3 id="edit-modal-title" class="font-serif-display text-xl font-bold text-[#3D3530] mb-3">Editar celda</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-[#5B4F47] mb-1">Texto</label>
+          <textarea id="edit-modal-text" rows="3" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30"></textarea>
+        </div>
+        <div id="edit-modal-stage-wrap">
+          <label class="block text-xs font-semibold text-[#5B4F47] mb-1">Etapa</label>
+          <select id="edit-modal-stage" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
+            <option value="M1-3">M1-3 (Meses 1-3)</option>
+            <option value="M4-6">M4-6 (Meses 4-6)</option>
+            <option value="M7-12">M7-12 (Meses 7-12)</option>
+            <option value="M13-36">M13-36 (Meses 13-36)</option>
+          </select>
+        </div>
+      </div>
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">Cancelar</button>
         <button onclick="saveEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">Guardar cambios</button>
@@ -380,354 +341,402 @@
     </div>
   </div>
 
+  <!-- DAILY JOURNAL MODAL (Bitácora de 1 línea) -->
+  <div id="journal-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeJournalModal()">
+    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-lg p-5 flex flex-col max-h-[85vh]">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-serif-display text-lg font-bold text-[#3D3530]">Bitácora diaria en 1 línea</h3>
+          <p class="text-xs text-[#786B63]">Registra tu logro principal de cada tarde sin saturarte.</p>
+        </div>
+        <button onclick="closeJournalModal()" class="p-1 rounded-lg hover:bg-black/5 text-[#5B4F47]" aria-label="Cerrar bitácora">✕</button>
+      </div>
+
+      <form onsubmit="addJournalEntry(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+        <input id="journal-entry-input" type="text" maxlength="160" placeholder="Ej: Completé la checklist de idoneidades y estudié 45m de inglés..." class="flex-1 text-xs bg-white border border-[#D9CEC3] rounded-xl px-3 py-2.5 text-[#3D3530] placeholder-[#A3958B] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30" />
+        <button type="submit" class="px-4 py-2.5 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shrink-0">Guardar hoy</button>
+      </form>
+
+      <div id="journal-entries-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- RESTORE ORIGINAL CONFIRM MODAL -->
+  <div id="reset-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeResetConfirmModal()">
+    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-sm p-5">
+      <h3 class="font-serif-display text-lg font-bold text-[#3D3530] mb-2">¿Restaurar plan original?</h3>
+      <p class="text-xs text-[#786B63] leading-relaxed">
+        Se restablecerán los textos, etapas y el estado de las 64 acciones a la versión inicial. Tus notas de bitácora no se borrarán.
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeResetConfirmModal()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">Cancelar</button>
+        <button onclick="confirmResetPlan()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#8A3B3B] hover:bg-[#702F2F] text-white transition">Sí, restaurar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'mandalart_abogada_panama_36m_v1';
+    const JOURNAL_KEY = 'mandalart_abogada_panama_journal_v1';
+    const BLOCKS_KEY  = 'mandalart_abogada_panama_blocks_v1';
 
-    // 9x9 Block Positions:
-    // Block indices 0..8 map to 3x3 outer grid (4 is center block).
-    // Pillars 0..7 occupy outer blocks [0, 1, 2, 3, 5, 6, 7, 8].
-    const OUTER_BLOCK_FOR_PILLAR = [0, 1, 2, 3, 5, 6, 7, 8];
-    const ACTION_CELL_POSITIONS = [0, 1, 2, 3, 5, 6, 7, 8]; // inside each 3x3 block (4 is center)
-
-    // Default structured dataset with EXACT requested content
+    // Default structured Mandalart data with exact texts & earthy pastel palette
     function buildDefaultData() {
       return {
         centralGoal: 'Abogada Independiente Especialista: Resp. Civil, Seguros, Datos y Ciberseguridad · Inglés B2 · Reputación y Solidez',
         pillars: [
           {
             id: 0,
-            title: 'Ancla de Calma y Temperamento',
-            colorBg: '#F3E5E3',      // Rosa empolvado
-            colorHeader: '#E8D2CE',
-            colorBorder: '#DEC1BC',
-            colorAccent: '#9A6B66',
+            name: 'Ancla de Calma y Temperamento',
+            toneName: 'Rosa empolvado',
+            colorBg: '#F6E8E7',
+            colorSoft: '#FBF3F2',
+            colorHeader: '#E9CECC',
+            colorBorder: '#DEC1BF',
+            colorAccent: '#8F5B58',
             actions: [
-              { id: '0-0', text: 'Iniciar la tarde con silencio breve', stage: 'M1-3', done: false, steps: [
-                { text: 'Dejar el teléfono en otra habitación durante 3 minutos.', done: false },
-                { text: 'Realizar 5 respiraciones profundas antes de abrir la laptop.', done: false },
-                { text: 'Definir la intención de la tarde en una frase corta.', done: false }
+              { id: '0-0', text: 'Iniciar la tarde con silencio breve', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Sentarme frente al escritorio y silenciar el teléfono por 2 minutos.', done: false },
+                { text: 'Hacer 5 respiraciones profundas antes de abrir la computadora.', done: false },
+                { text: 'Recordar mi intención tranquila para las 4 horas de trabajo.', done: false }
               ]},
-              { id: '0-1', text: 'Elegir una sola tarea prioritaria diaria', stage: 'M1-3', done: false, steps: [
-                { text: 'Escribir la tarea #1 en un post-it visible junto al monitor.', done: false },
-                { text: 'Bloquear el primer tramo de la tarde exclusivamente para ella.', done: false }
+              { id: '0-1', text: 'Elegir una sola tarea prioritaria diaria', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Escribir en un post-it la única tarea clave de la tarde.', done: false },
+                { text: 'Bloquear el primer intervalo para completarla antes de mirar correos.', done: false }
               ]},
-              { id: '0-2', text: 'Aplicar regla de cinco minutos iniciales', stage: 'M1-3', done: false, steps: [
-                { text: 'Activar el temporizador en 5m para vencer la fricción inicial.', done: false },
-                { text: 'Avanzar solo el primer párrafo, paso o carpeta sin juzgar.', done: false }
+              { id: '0-2', text: 'Aplicar regla de cinco minutos iniciales', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Abrir el documento o tarea aunque no sienta ganas todavía.', done: false },
+                { text: 'Activar el temporizador en 5m y comprometerme solo a empezar.', done: false },
+                { text: 'Evaluar al sonar si continúo el bloque completo.', done: false }
               ]},
-              { id: '0-3', text: 'Publicar borradores al ochenta por ciento', stage: 'M4-6', done: false, steps: [
-                { text: 'Revisar ortografía, claridad y dato clave una sola vez.', done: false },
-                { text: 'Publicar o enviar sin caer en retoques infinitos.', done: false }
+              { id: '0-3', text: 'Publicar borradores al ochenta por ciento', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Hacer una sola revisión de claridad y ortografía.', done: false },
+                { text: 'Publicar o enviar el borrador sin caer en parálisis por perfección.', done: false }
               ]},
-              { id: '0-4', text: 'Anotar ideas sueltas en libreta aparte', stage: 'M1-3', done: false, steps: [
-                { text: 'Mantener un cuaderno físico de "Ideas para después" cerrado.', done: false },
-                { text: 'Revisar la libreta únicamente los viernes al cierre.', done: false }
+              { id: '0-4', text: 'Anotar ideas sueltas en libreta aparte', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Tener una libreta física abierta al lado del teclado.', done: false },
+                { text: 'Anotar cualquier ocurrencia en 5 segundos y volver al bloque.', done: false },
+                { text: 'Revisar esa lista solo el viernes por la tarde.', done: false }
               ]},
-              { id: '0-5', text: 'Frenar impulsos de comprar cursos nuevos', stage: 'M1-3', done: false, steps: [
-                { text: 'Aplicar pausa obligatoria de 72 horas antes de cualquier pago.', done: false },
-                { text: 'Verificar si ya terminaste la formación activa de tu etapa.', done: false }
+              { id: '0-5', text: 'Frenar impulsos de comprar cursos nuevos', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Anotar el curso en una lista de espera por 14 días.', done: false },
+                { text: 'Confirmar que ya terminé la formación actual antes de adquirir otra.', done: false }
               ]},
-              { id: '0-6', text: 'Cerrar el escritorio al terminar bloques', stage: 'M1-3', done: false, steps: [
-                { text: 'Cerrar todas las pestañas y guardar archivos en su carpeta.', done: false },
-                { text: 'Apagar o cerrar físicamente la laptop a la hora pactada.', done: false }
+              { id: '0-6', text: 'Cerrar el escritorio al terminar bloques', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Guardar archivos abiertos y cerrar todas las pestañas del navegador.', done: false },
+                { text: 'Recoger papeles, despejar la mesa y apagar la luz de trabajo.', done: false }
               ]},
-              { id: '0-7', text: 'Practicar examen breve de cierre diario', stage: 'M1-3', done: false, steps: [
-                { text: 'Responder: ¿qué completé hoy y qué aprendí?', done: false },
-                { text: 'Dejar lista la primera tarea del día siguiente.', done: false }
+              { id: '0-7', text: 'Practicar examen breve de cierre diario', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Anotar 1 logro concreto obtenido en la tarde.', done: false },
+                { text: 'Escribir la primera tarea que abriré mañana al sentarme.', done: false }
               ]}
             ]
           },
           {
             id: 1,
-            title: 'Orden y Constancia Diaria',
-            colorBg: '#E6EFE6',      // Verde salvia
-            colorHeader: '#D3E3D4',
-            colorBorder: '#BDD2BE',
-            colorAccent: '#5C7B5E',
+            name: 'Orden y Constancia Diaria',
+            toneName: 'Verde salvia',
+            colorBg: '#EAF0E8',
+            colorSoft: '#F4F7F3',
+            colorHeader: '#D4E0D1',
+            colorBorder: '#C1D1BC',
+            colorAccent: '#566E51',
             actions: [
-              { id: '1-0', text: 'Respetar horario fijo de cuatro horas', stage: 'M1-3', done: false, steps: [
-                { text: 'Bloquear las mismas 4 horas de lunes a viernes en calendario.', done: false },
-                { text: 'Comunicar disponibilidad de citas dentro de ese horario.', done: false }
+              { id: '1-0', text: 'Respetar horario fijo de cuatro horas', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Definir la hora exacta de inicio y cierre de lunes a viernes.', done: false },
+                { text: 'Comunicar ese bloque como horario protegido a familia y contactos.', done: false }
               ]},
-              { id: '1-1', text: 'Dividir la tarde en bloques claros', stage: 'M1-3', done: false, steps: [
-                { text: 'Asignar 90m trabajo profundo, 45m inglés y 90m trámites/red.', done: false },
-                { text: 'Incluir descansos breves de 10 minutos sin redes sociales.', done: false }
+              { id: '1-1', text: 'Dividir la tarde en bloques claros', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Asignar bloque 1 a producción jurídica, bloque 2 a clientes/gestión y bloque 3 a inglés.', done: false },
+                { text: 'Incluir descansos breves de 5-10 minutos entre cada bloque.', done: false }
               ]},
-              { id: '1-2', text: 'Usar temporizador visual por cada bloque', stage: 'M1-3', done: false, steps: [
-                { text: 'Iniciar el Pomodoro superior al comenzar cada bloque.', done: false },
-                { text: 'Detener la tarea al sonar la campana suave y descansar.', done: false }
+              { id: '1-2', text: 'Usar temporizador visual por cada bloque', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Seleccionar 25m o 45m en el temporizador superior antes de empezar.', done: false },
+                { text: 'Respetar la pausa al escuchar la campana suave.', done: false }
               ]},
-              { id: '1-3', text: 'Planificar la semana cada viernes tarde', stage: 'M1-3', done: false, steps: [
-                { text: 'Revisar vencimientos, audiencias y trámites de la próxima semana.', done: false },
-                { text: 'Fijar las 5 prioridades clave (una por cada tarde).', done: false }
+              { id: '1-3', text: 'Planificar la semana cada viernes tarde', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Reservar los últimos 30 minutos del viernes.', done: false },
+                { text: 'Elegir los 5 objetivos prioritarios (uno por tarde) para la próxima semana.', done: false }
               ]},
-              { id: '1-4', text: 'Mantener carpetas digitales limpias y nombradas', stage: 'M1-3', done: false, steps: [
-                { text: 'Usar formato estándar: AAAA-MM-DD_Cliente_TipoTramite.', done: false },
-                { text: 'Vaciar la carpeta de Descargas cada viernes por la tarde.', done: false }
+              { id: '1-4', text: 'Mantener carpetas digitales limpias y nombradas', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Crear estructura raíz: 01_Clientes, 02_Plantillas, 03_Estudio, 04_Finanzas.', done: false },
+                { text: 'Nombrar cada archivo con formato AAAA-MM-DD_Cliente_Tema.', done: false }
               ]},
-              { id: '1-5', text: 'Registrar avance diario en una línea', stage: 'M1-3', done: false, steps: [
-                { text: 'Anotar fecha, horas enfocadas y logro principal del día.', done: false },
-                { text: 'Celebrar la racha semanal para sostener la constancia.', done: false }
+              { id: '1-5', text: 'Registrar avance diario en una línea', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Abrir la Bitácora al cerrar el último bloque.', done: false },
+                { text: 'Escribir fecha + una sola frase con el avance real del día.', done: false }
               ]},
-              { id: '1-6', text: 'Depurar pendientes acumulados cada fin mes', stage: 'M4-6', done: false, steps: [
-                { text: 'Eliminar o reprogramar tareas que llevan más de 30 días quietas.', done: false },
-                { text: 'Archivar expedientes concluidos en carpeta de Histórico.', done: false }
+              { id: '1-6', text: 'Depurar pendientes acumulados cada fin mes', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Revisar tareas abiertas con más de 30 días sin movimiento.', done: false },
+                { text: 'Archivar, reprogramar o descartar sin culpa lo no esencial.', done: false }
               ]},
-              { id: '1-7', text: 'Evaluar cumplimiento trimestral y ajustar ritmo', stage: 'M4-6', done: false, steps: [
-                { text: 'Calcular porcentaje de acciones completadas del trimestre.', done: false },
-                { text: 'Ajustar carga de bloques según energía y demanda real.', done: false }
+              { id: '1-7', text: 'Evaluar cumplimiento trimestral y ajustar ritmo', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Revisar el % de avance global en este Mandalart.', done: false },
+                { text: 'Ajustar carga semanal de las próximas 12 semanas según energía real.', done: false }
               ]}
             ]
           },
           {
             id: 2,
-            title: 'Flujo de Caja Inmediato',
-            colorBg: '#F4ECDD',      // Arena dorado
-            colorHeader: '#E9DCC3',
-            colorBorder: '#DCCAB0',
-            colorAccent: '#9A7C4A',
+            name: 'Flujo de Caja Inmediato',
+            toneName: 'Arena dorado',
+            colorBg: '#F6F0E4',
+            colorSoft: '#FBF8F1',
+            colorHeader: '#E9DEC8',
+            colorBorder: '#DDD0B4',
+            colorAccent: '#826A3E',
             actions: [
-              { id: '2-0', text: 'Armar checklist estándar para gestionar idoneidades', stage: 'M1-3', done: false, steps: [
-                { text: 'Listar requisitos actualizados ante la CSJ y entidades.', done: false },
-                { text: 'Crear versión PDF simple para enviar a cada cliente.', done: false }
+              { id: '2-0', text: 'Armar checklist estándar para gestionar idoneidades', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Listar requisitos vigentes, copias, timbres y tasas de tramitación.', done: false },
+                { text: 'Pasar la checklist a un PDF limpio listo para enviar a clientes.', done: false }
               ]},
-              { id: '2-1', text: 'Estandarizar requisitos de trámites municipales frecuentes', stage: 'M1-3', done: false, steps: [
-                { text: 'Documentar pasos para paz y salvo, permisos y avisos.', done: false },
-                { text: 'Guardar tiempos estimados y tasas oficiales en una hoja.', done: false }
+              { id: '2-1', text: 'Estandarizar requisitos de trámites municipales frecuentes', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Documentar pasos para avisos, permisos, paz y salvo y certificaciones.', done: false },
+                { text: 'Anotar tiempos estimados y oficinas exactas de presentación.', done: false }
               ]},
-              { id: '2-2', text: 'Definir tarifas claras por paquetes administrativos', stage: 'M1-3', done: false, steps: [
-                { text: 'Fijar precio base, gastos reembolsables y forma de pago.', done: false },
-                { text: 'Preparar cuadro comparativo de 3 paquetes de servicio.', done: false }
+              { id: '2-2', text: 'Definir tarifas claras por paquetes administrativos', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Calcular costos operativos + valor de mi hora por cada trámite.', done: false },
+                { text: 'Armar tabla sencilla con precio base y qué incluye/no incluye.', done: false }
               ]},
-              { id: '2-3', text: 'Crear plantillas base de poderes y solicitudes', stage: 'M1-3', done: false, steps: [
-                { text: 'Redactar modelos limpios en Word con campos resaltados.', done: false },
-                { text: 'Revisar fundamento legal y estilo formal de cada modelo.', done: false }
+              { id: '2-3', text: 'Crear plantillas base de poderes y solicitudes', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Redactar modelos editables de poder especial, autorización y memorial.', done: false },
+                { text: 'Guardarlas en la carpeta 02_Plantillas con campos resaltados.', done: false }
               ]},
-              { id: '2-4', text: 'Ofrecer gestión administrativa a recién graduados', stage: 'M1-3', done: false, steps: [
-                { text: 'Preparar mensaje breve y respetuoso para grupos de colegas.', done: false },
-                { text: 'Contactar a 5 recién graduados cada semana con oferta clara.', done: false }
+              { id: '2-4', text: 'Ofrecer gestión administrativa a recién graduados', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Preparar mensaje breve y respetuoso ofreciendo el servicio de idoneidad.', done: false },
+                { text: 'Compartirlo en grupos universitarios y contactos de facultad.', done: false }
               ]},
-              { id: '2-5', text: 'Contactar comercios locales para trámites municipales', stage: 'M4-6', done: false, steps: [
-                { text: 'Elaborar lista de 20 comercios pequeños en La Chorrera/área.', done: false },
-                { text: 'Enviar propuesta breve de acompañamiento en renovaciones.', done: false }
+              { id: '2-5', text: 'Contactar comercios locales para trámites municipales', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Hacer lista de 10 comercios o emprendedores cercanos.', done: false },
+                { text: 'Enviar propuesta breve ofreciendo apoyo ágil en permisos y trámites.', done: false }
               ]},
-              { id: '2-6', text: 'Establecer seguimiento semanal de expedientes activos', stage: 'M1-3', done: false, steps: [
-                { text: 'Actualizar estado, fecha de última gestión y próximo paso.', done: false },
-                { text: 'Enviar reporte breve de avance al cliente cada viernes.', done: false }
+              { id: '2-6', text: 'Establecer seguimiento semanal de expedientes activos', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Llevar tabla simple con columnas: Cliente, Trámite, Estado, Próximo paso.', done: false },
+                { text: 'Enviar actualización breve cada jueves o viernes a cada cliente activo.', done: false }
               ]},
-              { id: '2-7', text: 'Solicitar reseñas tras entregar trámites exitosos', stage: 'M4-6', done: false, steps: [
-                { text: 'Enviar enlace directo de reseña junto con el comprobante final.', done: false },
-                { text: 'Guardar testimonios autorizados para futuras publicaciones.', done: false }
+              { id: '2-7', text: 'Solicitar reseñas tras entregar trámites exitosos', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Enviar mensaje de agradecimiento junto con el entregable final.', done: false },
+                { text: 'Pedir un testimonio breve para usar en LinkedIn o Instagram.', done: false }
               ]}
             ]
           },
           {
             id: 3,
-            title: 'Especialización Secuencial',
-            colorBg: '#E3EBF1',      // Azul pizarra suave
-            colorHeader: '#CEDCE7',
-            colorBorder: '#B9CBD8',
-            colorAccent: '#4E6B82',
+            name: 'Especialización Secuencial',
+            toneName: 'Azul pizarra suave',
+            colorBg: '#E9EEF2',
+            colorSoft: '#F3F6F9',
+            colorHeader: '#D3DEE7',
+            colorBorder: '#BCCAD6',
+            colorAccent: '#486075',
             actions: [
-              { id: '3-0', text: 'Completar formación base en Compliance corporativo', stage: 'M1-3', done: false, steps: [
-                { text: 'Elegir un programa serio de Compliance aplicable a Panamá.', done: false },
-                { text: 'Resumir cada módulo en una ficha de 1 página.', done: false }
+              { id: '3-0', text: 'Completar formación base en Compliance corporativo', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Avanzar un módulo por semana dedicando 2 bloques fijos.', done: false },
+                { text: 'Tomar notas resumidas aplicables a pymes en Panamá.', done: false }
               ]},
-              { id: '3-1', text: 'Redactar manual básico de prevención lavado', stage: 'M4-6', done: false, steps: [
-                { text: 'Definir políticas KYC, matriz de riesgo y señales de alerta.', done: false },
-                { text: 'Alinear la estructura con normativa vigente en Panamá.', done: false }
+              { id: '3-1', text: 'Redactar manual básico de prevención lavado', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Definir índice: debida diligencia, señales de alerta y reportes.', done: false },
+                { text: 'Completar el borrador base y revisarlo con normativa local vigente.', done: false }
               ]},
-              { id: '3-2', text: 'Estudiar marco legal de Responsabilidad Civil', stage: 'M7-12', done: false, steps: [
-                { text: 'Revisar artículos clave del Código Civil y jurisprudencia.', done: false },
-                { text: 'Mapear elementos del daño, nexo causal y cuantificación.', done: false }
+              { id: '3-2', text: 'Estudiar marco legal de Responsabilidad Civil', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Repasar artículos clave del Código Civil sobre daño y nexo causal.', done: false },
+                { text: 'Fichar 5 sentencias relevantes sobre indemnización de perjuicios.', done: false }
               ]},
-              { id: '3-3', text: 'Analizar pólizas y reclamos de seguros', stage: 'M7-12', done: false, steps: [
-                { text: 'Estudiar condiciones generales, exclusiones y deducibles.', done: false },
-                { text: 'Documentar el flujo típico de reclamo y objeción de pago.', done: false }
+              { id: '3-3', text: 'Analizar pólizas y reclamos de seguros', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Comparar coberturas, exclusiones y deducibles en pólizas reales.', done: false },
+                { text: 'Elaborar guía práctica de pasos ante un siniestro o rechazo.', done: false }
               ]},
-              { id: '3-4', text: 'Dominar Ley 81 de Protección Datos', stage: 'M13-36', done: false, steps: [
-                { text: 'Fichar principios, derechos ARCO y obligaciones del responsable.', done: false },
-                { text: 'Revisar el Decreto Ejecutivo reglamentario y criterios ANTAI.', done: false }
+              { id: '3-4', text: 'Dominar Ley 81 de Protección Datos', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Leer y subrayar la Ley 81 y su decreto reglamentario.', done: false },
+                { text: 'Resumir principios, derechos ARCO y obligaciones del responsable.', done: false }
               ]},
-              { id: '3-5', text: 'Diseñar plantillas de políticas de privacidad', stage: 'M13-36', done: false, steps: [
-                { text: 'Crear modelo para sitios web, clínicas y comercios locales.', done: false },
-                { text: 'Incluir cláusula de consentimiento informado y seguridad.', done: false }
+              { id: '3-5', text: 'Diseñar plantillas de políticas de privacidad', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Crear modelo base para sitios web, clínicas y comercios.', done: false },
+                { text: 'Incluir cláusula de consentimiento informado y contacto de derechos.', done: false }
               ]},
-              { id: '3-6', text: 'Cursar especialización en Ciberseguridad para abogados', stage: 'M13-36', done: false, steps: [
-                { text: 'Estudiar respuesta ante incidentes, brechas y evidencia digital.', done: false },
-                { text: 'Conectar conceptos técnicos con deberes legales de notificación.', done: false }
+              { id: '3-6', text: 'Cursar especialización en Ciberseguridad para abogados', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Seleccionar un programa práctico enfocado en incidentes y cumplimiento.', done: false },
+                { text: 'Elaborar protocolo legal básico de respuesta ante brechas de datos.', done: false }
               ]},
-              { id: '3-7', text: 'Integrar servicios legales de datos y ciberseguridad', stage: 'M13-36', done: false, steps: [
-                { text: 'Empaquetar auditoría básica de privacidad + recomendaciones.', done: false },
-                { text: 'Publicar catálogo claro de servicios para pymes.', done: false }
+              { id: '3-7', text: 'Integrar servicios legales de datos y ciberseguridad', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Estructurar paquete de auditoría básica + adecuación a Ley 81.', done: false },
+                { text: 'Publicar la nueva línea de servicios en mi portafolio profesional.', done: false }
               ]}
             ]
           },
           {
             id: 4,
-            title: 'Habilidades Técnicas y Oratoria',
-            colorBg: '#EDE6EE',      // Malva humo
-            colorHeader: '#DED2E0',
-            colorBorder: '#CCBCCF',
-            colorAccent: '#745B78',
+            name: 'Habilidades Técnicas y Oratoria',
+            toneName: 'Malva humo',
+            colorBg: '#F0EBF0',
+            colorSoft: '#F8F5F8',
+            colorHeader: '#DED4DE',
+            colorBorder: '#CEC0CE',
+            colorAccent: '#6B546B',
             actions: [
-              { id: '4-0', text: 'Grabar videos educativos cortos dos veces semana', stage: 'M1-3', done: false, steps: [
-                { text: 'Escribir guion de 45-60 segundos con una idea práctica.', done: false },
-                { text: 'Grabar con luz natural, sin perfeccionismo extremo.', done: false }
+              { id: '4-0', text: 'Grabar videos educativos cortos dos veces semana', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Escribir guion de 45-60 segundos con un consejo jurídico útil.', done: false },
+                { text: 'Grabar con luz natural en máximo 2 tomas sin sobre-editar.', done: false }
               ]},
-              { id: '4-1', text: 'Practicar lectura en voz alta diaria', stage: 'M1-3', done: false, steps: [
-                { text: 'Leer 5 minutos de sentencia o artículo jurídico cuidando dicción.', done: false },
-                { text: 'Controlar pausas y velocidad al final de cada frase.', done: false }
+              { id: '4-1', text: 'Practicar lectura en voz alta diaria', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Leer 5 minutos de un artículo jurídico cuidando ritmo y dicción.', done: false },
+                { text: 'Hacer pausas conscientes al final de cada idea.', done: false }
               ]},
-              { id: '4-2', text: 'Aplicar estructura clara en redacción jurídica', stage: 'M1-3', done: false, steps: [
-                { text: 'Usar esquema: Hechos · Problema · Fundamento · Solicitud.', done: false },
-                { text: 'Eliminar párrafos redundantes para ganar precisión.', done: false }
+              { id: '4-2', text: 'Aplicar estructura clara en redacción jurídica', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Usar párrafos cortos: Hecho, Norma, Análisis, Conclusión.', done: false },
+                { text: 'Eliminar frases innecesarias en cada escrito antes de enviarlo.', done: false }
               ]},
-              { id: '4-3', text: 'Crear carpeta de cláusulas jurídicas reutilizables', stage: 'M4-6', done: false, steps: [
-                { text: 'Clasificar cláusulas por tema: confidencialidad, mora, datos.', done: false },
-                { text: 'Anotar advertencias prácticas de uso en cada archivo.', done: false }
+              { id: '4-3', text: 'Crear carpeta de cláusulas jurídicas reutilizables', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Clasificar cláusulas de confidencialidad, honorarios y terminación.', done: false },
+                { text: 'Añadir una nota breve indicando cuándo conviene usar cada una.', done: false }
               ]},
-              { id: '4-4', text: 'Estructurar casos usando matrices de pensamiento crítico', stage: 'M7-12', done: false, steps: [
-                { text: 'Separar hechos probados, pruebas faltantes y riesgos.', done: false },
-                { text: 'Comparar escenarios favorable, intermedio y adverso.', done: false }
+              { id: '4-4', text: 'Estructurar casos usando matrices de pensamiento crítico', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Separar hechos probados, argumentos contrarios y riesgos reales.', done: false },
+                { text: 'Evaluar 2 posibles estrategias antes de recomendar acción.', done: false }
               ]},
-              { id: '4-5', text: 'Organizar métricas del despacho en hojas cálculo', stage: 'M4-6', done: false, steps: [
-                { text: 'Crear tablero simple con ingresos, consultas y cierres.', done: false },
-                { text: 'Actualizar los datos una vez por semana sin falta.', done: false }
+              { id: '4-5', text: 'Organizar métricas del despacho en hojas cálculo', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Registrar consultas recibidas, casos cerrados y tiempo invertido.', done: false },
+                { text: 'Revisar el resumen mensual para detectar qué servicio rinde mejor.', done: false }
               ]},
-              { id: '4-6', text: 'Analizar datos de siniestros y sanciones públicas', stage: 'M13-36', done: false, steps: [
-                { text: 'Recopilar resoluciones públicas y detectar patrones comunes.', done: false },
-                { text: 'Convertir hallazgos en casos prácticos para tus contenidos.', done: false }
+              { id: '4-6', text: 'Analizar datos de siniestros y sanciones públicas', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Recopilar casos públicos recientes de multas o siniestros en Panamá.', done: false },
+                { text: 'Extraer 3 aprendizajes preventivos para compartir con clientes.', done: false }
               ]},
-              { id: '4-7', text: 'Preparar ponencias prácticas con apoyo visual', stage: 'M13-36', done: false, steps: [
-                { text: 'Diseñar diapositivas limpias con máximo 3 ideas por lámina.', done: false },
-                { text: 'Ensayar la presentación cronometrando 15-20 minutos.', done: false }
+              { id: '4-7', text: 'Preparar ponencias prácticas con apoyo visual', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Diseñar presentación limpia de máximo 12 diapositivas.', done: false },
+                { text: 'Ensayar la exposición en voz alta midiendo el tiempo total.', done: false }
               ]}
             ]
           },
           {
             id: 5,
-            title: 'Reputación y Red Académica',
-            colorBg: '#F4E5DC',      // Terracota tenue
-            colorHeader: '#E9D2C4',
-            colorBorder: '#DABDAE',
-            colorAccent: '#9E6247',
+            name: 'Reputación y Red Académica',
+            toneName: 'Terracota tenue',
+            colorBg: '#F4EAE4',
+            colorSoft: '#FAF4F0',
+            colorHeader: '#E6D4C9',
+            colorBorder: '#D8C1B3',
+            colorAccent: '#8C5B42',
             actions: [
-              { id: '5-0', text: 'Optimizar perfil profesional en LinkedIn e Instagram', stage: 'M1-3', done: false, steps: [
-                { text: 'Actualizar titular, foto nítida y bio orientada a soluciones.', done: false },
-                { text: 'Añadir enlace claro de contacto o agenda de consultas.', done: false }
+              { id: '5-0', text: 'Optimizar perfil profesional en LinkedIn e Instagram', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Definir titular claro con especialidad en construcción y ubicación.', done: false },
+                { text: 'Subir foto profesional cálida y enlace directo de contacto.', done: false }
               ]},
-              { id: '5-1', text: 'Publicar carruseles prácticos sobre trámites y derechos', stage: 'M1-3', done: false, steps: [
-                { text: 'Responder una pregunta frecuente de clientes en 5 láminas.', done: false },
-                { text: 'Mantener paleta cálida y tipografía legible en cada post.', done: false }
+              { id: '5-1', text: 'Publicar carruseles prácticos sobre trámites y derechos', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Elegir una pregunta frecuente de clientes o ciudadanos.', done: false },
+                { text: 'Resumir la respuesta en 5 láminas legibles y serenas.', done: false }
               ]},
-              { id: '5-2', text: 'Responder dudas frecuentes con guías descargables', stage: 'M4-6', done: false, steps: [
-                { text: 'Diseñar checklist de 1 página en PDF con tu firma.', done: false },
-                { text: 'Compartir la guía cuando surjan consultas repetidas.', done: false }
+              { id: '5-2', text: 'Responder dudas frecuentes con guías descargables', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Crear una guía PDF de 1-2 páginas sobre un trámite clave.', done: false },
+                { text: 'Ofrecerla al final de mis publicaciones para generar confianza.', done: false }
               ]},
-              { id: '5-3', text: 'Conectar con corredores de seguros locales', stage: 'M7-12', done: false, steps: [
-                { text: 'Identificar 10 corredores activos y seguir su contenido.', done: false },
-                { text: 'Proponer un café o llamada breve de colaboración mutua.', done: false }
+              { id: '5-3', text: 'Conectar con corredores de seguros locales', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Identificar 10 corredores o asesores activos en LinkedIn.', done: false },
+                { text: 'Interactuar con valor en sus publicaciones y presentarme cordialmente.', done: false }
               ]},
-              { id: '5-4', text: 'Participar activamente en eventos y congresos jurídicos', stage: 'M7-12', done: false, steps: [
-                { text: 'Asistir con meta de conversar con 3 colegas nuevos.', done: false },
-                { text: 'Enviar saludo de seguimiento por LinkedIn en 48 horas.', done: false }
+              { id: '5-4', text: 'Participar activamente en eventos y congresos jurídicos', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Asistir al menos a un evento o webinar relevante por mes.', done: false },
+                { text: 'Escribir un resumen corto de aprendizajes y compartirlo en redes.', done: false }
               ]},
-              { id: '5-5', text: 'Contactar profesores y centros de investigación', stage: 'M13-36', done: false, steps: [
-                { text: 'Escribir mensaje breve compartiendo tu área de especialidad.', done: false },
-                { text: 'Ofrecer apoyo en revisión o coautoría de estudios.', done: false }
+              { id: '5-5', text: 'Contactar profesores y centros de investigación', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Enviar correo breve mostrando interés en sus líneas de estudio.', done: false },
+                { text: 'Proponer colaboración en artículos o revisión de casos prácticos.', done: false }
               ]},
-              { id: '5-6', text: 'Publicar artículos jurídicos en revistas o blogs', stage: 'M13-36', done: false, steps: [
-                { text: 'Elegir tema actual de Ley 81, seguros o responsabilidad civil.', done: false },
-                { text: 'Enviar manuscrito revisado a portales o revistas del sector.', done: false }
+              { id: '5-6', text: 'Publicar artículos jurídicos en revistas o blogs', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Redactar un artículo al trimestre sobre datos, seguros o responsabilidad civil.', done: false },
+                { text: 'Postularlo a revistas jurídicas locales o plataformas especializadas.', done: false }
               ]},
-              { id: '5-7', text: 'Postular como ponente o docente invitada', stage: 'M13-36', done: false, steps: [
-                { text: 'Preparar dossier breve con biografía y 3 temas de charla.', done: false },
-                { text: 'Postular a universidades, gremios o cámaras empresariales.', done: false }
+              { id: '5-7', text: 'Postular como ponente o docente invitada', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Preparar dos temas de charla con objetivos de aprendizaje claros.', done: false },
+                { text: 'Enviar propuesta formal a universidades, gremios o cámaras.', done: false }
               ]}
             ]
           },
           {
             id: 6,
-            title: 'Salud Financiera del Despacho',
-            colorBg: '#ECE7E2',      // Lino topo
-            colorHeader: '#DED5CD',
-            colorBorder: '#CEC2B8',
-            colorAccent: '#756459',
+            name: 'Salud Financiera del Despacho',
+            toneName: 'Lino topo',
+            colorBg: '#EFEBE7',
+            colorSoft: '#F8F6F4',
+            colorHeader: '#DED7D0',
+            colorBorder: '#CEC5BC',
+            colorAccent: '#695E54',
             actions: [
-              { id: '6-0', text: 'Separar cuenta bancaria personal de la profesional', stage: 'M1-3', done: false, steps: [
-                { text: 'Abrir o designar una cuenta exclusiva para ingresos del despacho.', done: false },
-                { text: 'Evitar pagar gastos personales directamente desde esa cuenta.', done: false }
+              { id: '6-0', text: 'Separar cuenta bancaria personal de la profesional', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Designar una cuenta exclusiva para cobros y gastos del despacho.', done: false },
+                { text: 'Asignarme una transferencia fija mensual para gastos personales.', done: false }
               ]},
-              { id: '6-1', text: 'Separar honorarios propios de gastos de clientes', stage: 'M1-3', done: false, steps: [
-                { text: 'Registrar timbres, tasas y copias como fondos de terceros.', done: false },
-                { text: 'Conservar cada recibo digitalizado en la carpeta del cliente.', done: false }
+              { id: '6-1', text: 'Separar honorarios propios de gastos de clientes', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Anotar por separado tasas, timbres y notarías reembolsables.', done: false },
+                { text: 'Nunca contar el dinero de trámites ajenos como ingreso propio.', done: false }
               ]},
-              { id: '6-2', text: 'Registrar cada ingreso y gasto el mismo día', stage: 'M1-3', done: false, steps: [
-                { text: 'Dedicar 3 minutos al final de la tarde para anotar movimientos.', done: false },
-                { text: 'Etiquetar categoría: ingreso, tasa, software, formación.', done: false }
+              { id: '6-2', text: 'Registrar cada ingreso y gasto el mismo día', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Dedicar 2 minutos al final de la tarde para anotar movimientos.', done: false },
+                { text: 'Guardar foto o PDF del comprobante en la carpeta del mes.', done: false }
               ]},
-              { id: '6-3', text: 'Calcular punto de equilibrio mensual mínimo', stage: 'M1-3', done: false, steps: [
-                { text: 'Sumar costos fijos mensuales (internet, herramientas, transporte).', done: false },
-                { text: 'Definir cuántos trámites base cubren ese monto mínimo.', done: false }
+              { id: '6-3', text: 'Calcular punto de equilibrio mensual mínimo', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Sumar costos fijos básicos del despacho + meta personal mínima.', done: false },
+                { text: 'Traducir ese monto a número de trámites o consultas al mes.', done: false }
               ]},
-              { id: '6-4', text: 'Emitir cotizaciones y recibos formales siempre', stage: 'M1-3', done: false, steps: [
-                { text: 'Detallar alcance, exclusiones y hitos de pago por escrito.', done: false },
-                { text: 'Entregar comprobante numerado al recibir cada abono.', done: false }
+              { id: '6-4', text: 'Emitir cotizaciones y recibos formales siempre', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Usar plantilla limpia con alcance, monto y fecha de vigencia.', done: false },
+                { text: 'Emitir comprobante de pago por cada abono recibido.', done: false }
               ]},
-              { id: '6-5', text: 'Destinar porcentaje fijo a fondo de reserva', stage: 'M4-6', done: false, steps: [
-                { text: 'Apartar 10-15% de cada honorario cobrado en cuenta aparte.', done: false },
-                { text: 'Apuntar a cubrir 3 meses de gastos fijos del despacho.', done: false }
+              { id: '6-5', text: 'Destinar porcentaje fijo a fondo de reserva', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Definir porcentaje realista (ej. 10% a 20% de cada honorario neto).', done: false },
+                { text: 'Transferirlo a una cuenta o ahorro separado apenas se cobra.', done: false }
               ]},
-              { id: '6-6', text: 'Reservar presupuesto mensual para formación y equipo', stage: 'M7-12', done: false, steps: [
-                { text: 'Fijar tope mensual para libros, cursos o mejoras técnicas.', done: false },
-                { text: 'Financiar equipo únicamente con el fondo acumulado.', done: false }
+              { id: '6-6', text: 'Reservar presupuesto mensual para formación y equipo', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Asignar un tope mensual para libros, software o cursos planificados.', done: false },
+                { text: 'Evitar compras impulsivas fuera de ese presupuesto.', done: false }
               ]},
-              { id: '6-7', text: 'Revisar rentabilidad por servicio cada trimestre', stage: 'M7-12', done: false, steps: [
-                { text: 'Comparar horas invertidas vs. honorario neto por cada servicio.', done: false },
-                { text: 'Ajustar tarifas o eliminar trámites de bajo margen.', done: false }
+              { id: '6-7', text: 'Revisar rentabilidad por servicio cada trimestre', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Comparar horas invertidas vs. ingreso neto por cada tipo de trámite.', done: false },
+                { text: 'Ajustar precios o enfocar promoción en los servicios más sostenibles.', done: false }
               ]}
             ]
           },
           {
             id: 7,
-            title: 'Inglés de Cero a B2',
-            colorBg: '#E1ECE9',      // Verde eucalipto
-            colorHeader: '#CDE0DB',
-            colorBorder: '#B7CFC9',
-            colorAccent: '#487368',
+            name: 'Inglés de Cero a B2',
+            toneName: 'Verde eucalipto',
+            colorBg: '#E8F0ED',
+            colorSoft: '#F3F7F5',
+            colorHeader: '#CFE0D9',
+            colorBorder: '#BAD0C7',
+            colorAccent: '#466B5E',
             actions: [
-              { id: '7-0', text: 'Completar cuarenta y cinco minutos diarios estudio', stage: 'M1-3', done: false, steps: [
-                { text: 'Respetar el bloque fijo de 45m con el Pomodoro del tablero.', done: false },
-                { text: 'Combinar gramática breve, vocabulario y escucha activa.', done: false }
+              { id: '7-0', text: 'Completar cuarenta y cinco minutos diarios estudio', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Reservar un bloque fijo cada tarde usando el temporizador de 45m.', done: false },
+                { text: 'Marcar la racha en mi registro diario al terminar.', done: false }
               ]},
-              { id: '7-1', text: 'Dominar vocabulario base y estructuras A1', stage: 'M1-3', done: false, steps: [
-                { text: 'Practicar 10 palabras cotidianas nuevas con frases reales.', done: false },
-                { text: 'Repasar presente simple, pasado básico y preguntas.', done: false }
+              { id: '7-1', text: 'Dominar vocabulario base y estructuras A1', stage: 'M1-3', done: false, inProgress: false, steps: [
+                { text: 'Aprender 10 palabras frecuentes al día con ejemplos en oración.', done: false },
+                { text: 'Practicar presente simple, preguntas y presentaciones básicas.', done: false }
               ]},
-              { id: '7-2', text: 'Consolidar gramática funcional y comprensión A2', stage: 'M4-6', done: false, steps: [
-                { text: 'Completar ejercicios de tiempos continuos y comparativos.', done: false },
-                { text: 'Escribir 3 oraciones diarias resumiendo tu tarde en inglés.', done: false }
+              { id: '7-2', text: 'Consolidar gramática funcional y comprensión A2', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Dominar pasado simple, futuro básico y conectores comunes.', done: false },
+                { text: 'Completar lecturas cortas graduadas respondiendo 3 preguntas.', done: false }
               ]},
-              { id: '7-3', text: 'Escuchar audios en inglés quince minutos diarios', stage: 'M4-6', done: false, steps: [
-                { text: 'Usar podcasts lentos o videos con subtítulos en inglés.', done: false },
-                { text: 'Anotar 3 expresiones útiles escuchadas en cada sesión.', done: false }
+              { id: '7-3', text: 'Escuchar audios en inglés quince minutos diarios', stage: 'M4-6', done: false, inProgress: false, steps: [
+                { text: 'Elegir podcasts lentos o videos con subtítulos en inglés.', done: false },
+                { text: 'Repetir en voz alta 3 frases útiles del audio.', done: false }
               ]},
-              { id: '7-4', text: 'Practicar conversación guiada dos veces semana', stage: 'M7-12', done: false, steps: [
-                { text: 'Agendar 2 sesiones semanales con tutor o compañero de práctica.', done: false },
-                { text: 'Perder el miedo al error priorizando fluidez y claridad.', done: false }
+              { id: '7-4', text: 'Practicar conversación guiada dos veces semana', stage: 'M7-12', done: false, inProgress: false, steps: [
+                { text: 'Agendar sesiones con tutor o compañero de intercambio.', done: false },
+                { text: 'Anotar 5 correcciones clave después de cada conversación.', done: false }
               ]},
-              { id: '7-5', text: 'Incorporar glosario básico de inglés jurídico', stage: 'M13-36', done: false, steps: [
-                { text: 'Crear ficha de términos de contratos, seguros y privacidad.', done: false },
-                { text: 'Practicar definiciones cortas en inglés de conceptos clave.', done: false }
+              { id: '7-5', text: 'Incorporar glosario básico de inglés jurídico', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Recopilar términos esenciales de contratos, seguros y privacidad.', done: false },
+                { text: 'Crear tarjetas digitales (flashcards) para repaso semanal.', done: false }
               ]},
-              { id: '7-6', text: 'Leer artículos técnicos de privacidad en inglés', stage: 'M13-36', done: false, steps: [
-                { text: 'Leer 1 artículo corto por semana subrayando verbos técnicos.', done: false },
-                { text: 'Resumir la idea principal en 3 líneas en español o inglés.', done: false }
+              { id: '7-6', text: 'Leer artículos técnicos de privacidad en inglés', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Leer 1 artículo corto por semana sobre GDPR o ciberseguridad.', done: false },
+                { text: 'Resumir la idea principal en 3 líneas en español e inglés.', done: false }
               ]},
-              { id: '7-7', text: 'Certificar o validar nivel B2 alcanzado', stage: 'M13-36', done: false, steps: [
-                { text: 'Realizar examen simulacro diagnóstico para medir brechas.', done: false },
-                { text: 'Presentar certificación formal B2 al completar preparación.', done: false }
+              { id: '7-7', text: 'Certificar o validar nivel B2 alcanzado', stage: 'M13-36', done: false, inProgress: false, steps: [
+                { text: 'Hacer un examen simulacro para confirmar puntaje B2.', done: false },
+                { text: 'Presentar la prueba oficial y añadir el certificado a LinkedIn.', done: false }
               ]}
             ]
           }
@@ -735,38 +744,79 @@
       };
     }
 
-    // App State
-    let state = {
-      data: loadState(),
-      viewMode: 'grid',         // 'grid' | 'focus'
-      activeFocusPillar: 0,     // 0..7
-      stageFilter: 'ALL',       // 'ALL' | 'M1-3' | 'M4-6' | 'M7-12' | 'M13-36'
-      editMode: false,
-      todayHighlights: [],      // array of action IDs e.g. ['0-1', '3-2']
-      drawerActionId: null,     // currently open action ID
-      editTarget: null          // { type: 'goal'|'pillar'|'action', id: ... }
-    };
-
-    // Timer State
-    let timerSeconds = 25 * 60;
-    let timerInitialSeconds = 25 * 60;
-    let timerInterval = null;
-    let timerRunning = false;
-
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && parsed.pillars && parsed.pillars.length === 8) {
+          if (parsed && Array.isArray(parsed.pillars) && parsed.pillars.length === 8) {
             return parsed;
           }
         }
       } catch (e) {
-        console.warn('No se pudo leer localStorage, usando datos por defecto.', e);
+        console.warn('No se pudo leer localStorage, usando datos iniciales.', e);
       }
       return buildDefaultData();
     }
+
+    function loadJournal() {
+      try {
+        const saved = localStorage.getItem(JOURNAL_KEY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveJournal() {
+      try {
+        localStorage.setItem(JOURNAL_KEY, JSON.stringify(state.journal));
+      } catch (e) {
+        console.warn('No se pudo guardar la bitácora.', e);
+      }
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function loadBlocksToday() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(BLOCKS_KEY) || '{}');
+        if (saved.date === todayISO() && typeof saved.count === 'number') {
+          return saved.count;
+        }
+      } catch (e) {}
+      return 0;
+    }
+
+    function incrementBlocksToday() {
+      state.blocksToday++;
+      try {
+        localStorage.setItem(BLOCKS_KEY, JSON.stringify({ date: todayISO(), count: state.blocksToday }));
+      } catch (e) {}
+      updateBlocksUI();
+    }
+
+    function updateBlocksUI() {
+      const badge = document.getElementById('today-blocks-badge');
+      if (badge) badge.textContent = `Hoy: ${state.blocksToday}`;
+    }
+
+    // App State
+    let state = {
+      data: loadState(),
+      journal: loadJournal(),
+      blocksToday: loadBlocksToday(),
+      activeFocusActionId: null,
+      viewMode: 'grid',         // 'grid' | 'focus'
+      activeFocusPillar: 0,     // 0..7
+      stageFilter: 'ALL',       // 'ALL' | 'M1-3' | 'M4-6' | 'M7-12' | 'M13-36'
+      editMode: false,
+      todayHighlights: [],
+      drawerActionId: null,
+      editTarget: null
+    };
 
     function saveState() {
       try {
@@ -777,154 +827,185 @@
     }
 
     function showToast(msg) {
-      const banner = document.getElementById('toast-banner');
-      const text = document.getElementById('toast-message');
-      text.textContent = msg;
-      banner.classList.remove('hidden');
-      clearTimeout(banner._timeout);
-      banner._timeout = setTimeout(() => banner.classList.add('hidden'), 2800);
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2800);
     }
 
-    // Helper: find action & pillar by ID "pIdx-aIdx"
-    function getActionRef(actionId) {
-      const [pIdx, aIdx] = actionId.split('-').map(Number);
-      const pillar = state.data.pillars[pIdx];
-      const action = pillar ? pillar.actions[aIdx] : null;
-      return { pIdx, aIdx, pillar, action };
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     // Stage badge styles
     function getStageBadgeClass(stage) {
       switch (stage) {
-        case 'M1-3':   return 'bg-[#FFFFFF]/85 text-[#4A3B39] border-[#D5C9BE]';
-        case 'M4-6':   return 'bg-[#F8EFE6]/90 text-[#7A5438] border-[#DFCBB5]';
-        case 'M7-12':  return 'bg-[#E9F0F6]/90 text-[#3F5E78] border-[#C1D2E0]';
-        case 'M13-36': return 'bg-[#EFE8F2]/90 text-[#604669] border-[#D0C0D6]';
-        default:       return 'bg-white text-[#4A3B39] border-[#D5C9BE]';
+        case 'M1-3':   return 'bg-[#FFFFFF]/80 text-[#6F4E4B] border-[#DEC5C2]';
+        case 'M4-6':   return 'bg-[#FFFFFF]/80 text-[#4E634A] border-[#C6D4C2]';
+        case 'M7-12':  return 'bg-[#FFFFFF]/80 text-[#735D36] border-[#DDD0B6]';
+        case 'M13-36': return 'bg-[#FFFFFF]/80 text-[#43566B] border-[#C2CFD9]';
+        default:       return 'bg-white text-[#5B4F47] border-[#D9CEC3]';
       }
+    }
+
+    // Find action reference by ID
+    function getActionRef(actionId) {
+      for (const pillar of state.data.pillars) {
+        const action = pillar.actions.find(a => a.id === actionId);
+        if (action) return { pillar, action };
+      }
+      return null;
     }
 
     // Progress calculation
     function updateProgressUI() {
       let done = 0;
       let total = 0;
+      const stages = {
+        'M1-3':   { done: 0, total: 0 },
+        'M4-6':   { done: 0, total: 0 },
+        'M7-12':  { done: 0, total: 0 },
+        'M13-36': { done: 0, total: 0 }
+      };
       state.data.pillars.forEach(p => {
         p.actions.forEach(a => {
           total++;
           if (a.done) done++;
+          if (stages[a.stage]) {
+            stages[a.stage].total++;
+            if (a.done) stages[a.stage].done++;
+          }
         });
       });
       const pct = total ? Math.round((done / total) * 100) : 0;
       document.getElementById('progress-label').textContent = `${done} / ${total} · ${pct}%`;
       document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+      const mini = document.getElementById('stage-progress-mini');
+      if (mini) {
+        mini.innerHTML = Object.entries(stages)
+          .map(([k, v]) => `<span>${k}: <strong class="text-[#4A3B39]">${v.done}/${v.total}</strong></span>`)
+          .join('');
+      }
       const printProg = document.getElementById('print-progress');
       if (printProg) printProg.textContent = `Avance global: ${done} / ${total} acciones (${pct}%)`;
     }
 
-    // Render 9x9 Grid
-    function renderGrid() {
-      const board = document.getElementById('mandalart-board');
-      board.innerHTML = '';
+    // Outer 3x3 grid layout mapping
+    const OUTER_SLOTS = [0, 1, 2, 3, 'CENTER', 4, 5, 6, 7];
 
-      for (let blockIdx = 0; blockIdx < 9; blockIdx++) {
-        const blockEl = document.createElement('div');
-        blockEl.className = 'mandala-block grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl border-2 border-[#CFC2B6] bg-white/60 shadow-[0_2px_10px_rgba(61,53,48,0.03)]';
+    function renderGrid9x9() {
+      const container = document.getElementById('grid-9x9');
+      container.innerHTML = '';
 
-        if (blockIdx === 4) {
-          // CENTER 3x3 BLOCK: Central Goal + 8 Pillar Titles
-          for (let cellPos = 0; cellPos < 9; cellPos++) {
+      OUTER_SLOTS.forEach(slot => {
+        const subgrid = document.createElement('div');
+        subgrid.className = 'subgrid-3x3 grid grid-cols-3 gap-1.5 p-2 rounded-2xl border-2 shadow-sm';
+
+        if (slot === 'CENTER') {
+          subgrid.style.backgroundColor = '#F3ECE5';
+          subgrid.style.borderColor = '#CBBFB3';
+
+          OUTER_SLOTS.forEach(innerSlot => {
             const cell = document.createElement('div');
-            if (cellPos === 4) {
-              // Central Objective Cell
-              cell.className = 'mandala-cell rounded-xl bg-[#4A3B39] text-white p-2 flex flex-col items-center justify-center text-center cursor-pointer min-h-[82px] shadow-sm border border-[#3B2E2C]';
+            if (innerSlot === 'CENTER') {
+              cell.className = 'mandalart-cell rounded-xl p-2 flex flex-col items-center justify-center text-center cursor-pointer transition hover:brightness-110 min-h-[96px] shadow-md';
+              cell.style.backgroundColor = '#4A3B39';
+              cell.style.color = '#FFFFFF';
               cell.innerHTML = `
-                <span class="text-[9px] uppercase tracking-widest text-[#E5CFCB] font-semibold mb-1">Objetivo Central</span>
-                <p class="cell-text text-[10.5px] sm:text-[11px] font-serif-display font-medium leading-snug">${escapeHtml(state.data.centralGoal)}</p>
+                <span class="text-[8.5px] uppercase tracking-widest opacity-80 font-semibold mb-1">Objetivo Central</span>
+                <p class="cell-text text-[10px] sm:text-[10.5px] font-semibold leading-snug">${escapeHtml(state.data.centralGoal)}</p>
               `;
               cell.addEventListener('click', () => {
-                if (state.editMode) openEditModal({ type: 'goal' });
+                if (state.editMode) openEditModal('goal', null);
               });
               cell.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
-                openEditModal({ type: 'goal' });
+                openEditModal('goal', null);
               });
             } else {
-              // Mirror of each of the 8 pillars
-              const pIdx = OUTER_BLOCK_FOR_PILLAR.indexOf(cellPos);
-              const pillar = state.data.pillars[pIdx];
-              const pDone = pillar.actions.filter(a => a.done).length;
-              cell.style.backgroundColor = pillar.colorHeader;
-              cell.style.borderColor = pillar.colorBorder;
-              cell.className = 'mandala-cell rounded-xl border p-2 flex flex-col items-center justify-center text-center cursor-pointer min-h-[82px]';
+              const p = state.data.pillars[innerSlot];
+              const pDone = p.actions.filter(a => a.done).length;
+              cell.className = 'mandalart-cell rounded-xl p-2 flex flex-col items-center justify-center text-center cursor-pointer transition hover:shadow-md min-h-[96px] border';
+              cell.style.backgroundColor = p.colorHeader;
+              cell.style.borderColor = p.colorBorder;
               cell.innerHTML = `
-                <span class="text-[9px] font-bold uppercase tracking-wider mb-0.5" style="color:${pillar.colorAccent}">Pilar ${pIdx + 1} · ${pDone}/8</span>
-                <p class="cell-text text-[10.5px] font-semibold leading-tight text-[#3D3530]">${escapeHtml(pillar.title)}</p>
+                <span class="text-[8.5px] font-bold uppercase tracking-wider mb-0.5" style="color:${p.colorAccent}">Pilar ${p.id + 1}</span>
+                <p class="cell-text text-[10px] sm:text-[10.5px] font-bold leading-tight text-[#3D3530]">${escapeHtml(p.name)}</p>
+                <span class="mt-1 text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-white/70" style="color:${p.colorAccent}">${pDone}/8</span>
               `;
               cell.addEventListener('click', () => {
                 if (state.editMode) {
-                  openEditModal({ type: 'pillar', pIdx });
+                  openEditModal('pillar', p.id);
                 } else {
-                  state.activeFocusPillar = pIdx;
+                  state.activeFocusPillar = p.id;
                   setViewMode('focus');
                 }
               });
               cell.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
-                openEditModal({ type: 'pillar', pIdx });
+                openEditModal('pillar', p.id);
               });
             }
-            blockEl.appendChild(cell);
-          }
+            subgrid.appendChild(cell);
+          });
         } else {
-          // OUTER 3x3 BLOCK: 1 Pillar Center + 8 Actions
-          const pIdx = OUTER_BLOCK_FOR_PILLAR.indexOf(blockIdx);
-          const pillar = state.data.pillars[pIdx];
-          blockEl.style.borderColor = pillar.colorBorder;
+          const pillar = state.data.pillars[slot];
+          subgrid.style.backgroundColor = pillar.colorSoft;
+          subgrid.style.borderColor = pillar.colorBorder;
 
-          for (let cellPos = 0; cellPos < 9; cellPos++) {
+          const actionSlotMap = [0, 1, 2, 3, 'PILLAR', 4, 5, 6, 7];
+          actionSlotMap.forEach(aSlot => {
             const cell = document.createElement('div');
-            if (cellPos === 4) {
-              // Pillar Center Cell
+            if (aSlot === 'PILLAR') {
               const pDone = pillar.actions.filter(a => a.done).length;
+              cell.className = 'mandalart-cell rounded-xl p-2 flex flex-col items-center justify-center text-center cursor-pointer transition hover:brightness-95 min-h-[96px] border';
               cell.style.backgroundColor = pillar.colorHeader;
               cell.style.borderColor = pillar.colorBorder;
-              cell.className = 'mandala-cell rounded-xl border-2 p-2 flex flex-col items-center justify-center text-center cursor-pointer min-h-[82px]';
               cell.innerHTML = `
-                <span class="text-[9px] font-bold uppercase tracking-wider mb-0.5" style="color:${pillar.colorAccent}">Pilar ${pIdx + 1}</span>
-                <p class="cell-text text-[10.5px] font-bold leading-tight text-[#3D3530]">${escapeHtml(pillar.title)}</p>
-                <span class="mt-1 text-[9px] font-semibold px-1.5 py-0.2 rounded-full bg-white/70 text-[#4A3B39]">${pDone}/8</span>
+                <span class="text-[8.5px] font-bold uppercase tracking-wider mb-0.5" style="color:${pillar.colorAccent}">Pilar ${pillar.id + 1}</span>
+                <p class="cell-text text-[10px] sm:text-[10.5px] font-bold leading-tight text-[#3D3530]">${escapeHtml(pillar.name)}</p>
+                <span class="mt-1 text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-white/75" style="color:${pillar.colorAccent}">${pDone}/8</span>
               `;
               cell.addEventListener('click', () => {
                 if (state.editMode) {
-                  openEditModal({ type: 'pillar', pIdx });
+                  openEditModal('pillar', pillar.id);
                 } else {
-                  state.activeFocusPillar = pIdx;
+                  state.activeFocusPillar = pillar.id;
                   setViewMode('focus');
                 }
               });
               cell.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
-                openEditModal({ type: 'pillar', pIdx });
+                openEditModal('pillar', pillar.id);
               });
             } else {
-              // Action Cell
-              const aIdx = ACTION_CELL_POSITIONS.indexOf(cellPos);
-              const action = pillar.actions[aIdx];
-              const isDimmed = state.stageFilter !== 'ALL' && action.stage !== state.stageFilter;
-              const isHighlighted = state.todayHighlights.includes(action.id);
+              const action = pillar.actions[aSlot];
+              const isStageMatch = state.stageFilter === 'ALL' || action.stage === state.stageFilter;
+              const isToday = state.todayHighlights.includes(action.id);
               const microDone = action.steps.filter(s => s.done).length;
               const microTotal = action.steps.length;
 
-              cell.style.backgroundColor = pillar.colorBg;
-              cell.style.borderColor = action.done ? pillar.colorAccent : pillar.colorBorder;
-              cell.className = `mandala-cell rounded-xl border p-1.5 flex flex-col justify-between cursor-pointer min-h-[82px] ${isDimmed ? 'dimmed-cell' : ''} ${isHighlighted ? 'today-highlight' : ''}`;
+              cell.className = `mandalart-cell rounded-xl p-2 flex flex-col justify-between cursor-pointer transition hover:shadow-md min-h-[96px] border ${isToday ? 'today-highlight' : ''} ${!isStageMatch ? 'opacity-25 grayscale-[30%]' : ''}`;
+              cell.style.backgroundColor = action.done ? pillar.colorHeader : pillar.colorBg;
+              cell.style.borderColor = pillar.colorBorder;
 
               cell.innerHTML = `
                 <div class="flex items-start justify-between gap-1">
                   <span class="stage-badge text-[8.5px] font-bold px-1.5 py-[1px] rounded border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
                   ${action.done
                     ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-white text-[9px] font-bold" style="background-color:${pillar.colorAccent}">✓</span>`
-                    : `<span class="text-[8.5px] font-semibold text-[#786B63]">${microDone}/${microTotal}</span>`
+                    : action.inProgress
+                      ? `<span class="inline-flex items-center gap-0.5 text-[8px] font-bold px-1.5 py-[1px] rounded-full bg-white/90 border" style="color:${pillar.colorAccent}; border-color:${pillar.colorAccent}">● En curso</span>`
+                      : `<span class="text-[8.5px] font-semibold text-[#786B63]">${microDone}/${microTotal}</span>`
                   }
                 </div>
                 <p class="cell-text text-[10px] leading-snug font-medium text-[#3D3530] my-1 ${action.done ? 'line-through opacity-70' : ''}">
@@ -934,106 +1015,113 @@
 
               cell.addEventListener('click', () => {
                 if (state.editMode) {
-                  openEditModal({ type: 'action', actionId: action.id });
+                  openEditModal('action', action.id);
                 } else {
                   openDrawer(action.id);
                 }
               });
               cell.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
-                openEditModal({ type: 'action', actionId: action.id });
+                openEditModal('action', action.id);
               });
             }
-            blockEl.appendChild(cell);
-          }
+            subgrid.appendChild(cell);
+          });
         }
-        board.appendChild(blockEl);
-      }
+
+        container.appendChild(subgrid);
+      });
     }
 
-    // Render Focus Mode (1 Pillar at a time)
     function renderFocusMode() {
       const tabs = document.getElementById('focus-pillar-tabs');
-      const container = document.getElementById('focus-view-container');
-
+      const card = document.getElementById('focus-pillar-card');
       tabs.innerHTML = '';
-      state.data.pillars.forEach((p, idx) => {
-        const isActive = idx === state.activeFocusPillar;
+
+      state.data.pillars.forEach(p => {
+        const active = p.id === state.activeFocusPillar;
+        const doneCount = p.actions.filter(a => a.done).length;
         const btn = document.createElement('button');
-        btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isActive ? 'shadow-sm scale-[1.02]' : 'opacity-75 hover:opacity-100'}`;
-        btn.style.backgroundColor = isActive ? p.colorHeader : p.colorBg;
-        btn.style.borderColor = isActive ? p.colorAccent : p.colorBorder;
+        btn.className = `px-3 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${active ? 'shadow-sm ring-2 ring-[#4A3B39]/25' : 'opacity-80 hover:opacity-100'}`;
+        btn.style.backgroundColor = active ? p.colorHeader : p.colorSoft;
+        btn.style.borderColor = p.colorBorder;
         btn.style.color = '#3D3530';
-        btn.textContent = `${idx + 1}. ${p.title}`;
+        btn.innerHTML = `<span>${p.id + 1}. ${escapeHtml(p.name)}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/75" style="color:${p.colorAccent}">${doneCount}/8</span>`;
         btn.onclick = () => {
-          state.activeFocusPillar = idx;
+          state.activeFocusPillar = p.id;
           renderFocusMode();
         };
         tabs.appendChild(btn);
       });
 
       const pillar = state.data.pillars[state.activeFocusPillar];
-      const doneCount = pillar.actions.filter(a => a.done).length;
+      const pDone = pillar.actions.filter(a => a.done).length;
+      card.style.backgroundColor = pillar.colorSoft;
+      card.style.borderColor = pillar.colorBorder;
 
-      container.innerHTML = `
-        <div class="rounded-3xl border-2 p-5 sm:p-7 shadow-sm" style="background-color:${pillar.colorBg}; border-color:${pillar.colorBorder}">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b" style="border-color:${pillar.colorBorder}">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest" style="color:${pillar.colorAccent}">Pilar ${state.activeFocusPillar + 1} de 8</span>
-              <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#3D3530] mt-0.5">${escapeHtml(pillar.title)}</h2>
-            </div>
-            <div class="bg-white/80 border border-[#D9CEC3] rounded-2xl px-4 py-2 text-center">
-              <div class="text-[11px] font-semibold text-[#786B63]">Completadas</div>
-              <div class="text-xl font-bold text-[#4A3B39]">${doneCount} / 8</div>
-            </div>
+      card.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b" style="border-color:${pillar.colorBorder}">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider" style="color:${pillar.colorAccent}">Pilar ${pillar.id + 1} · ${pillar.toneName}</span>
+            <h2 class="font-serif-display text-3xl font-bold text-[#3D3530] mt-0.5">${escapeHtml(pillar.name)}</h2>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${pillar.actions.map((action, aIdx) => {
-              const isDimmed = state.stageFilter !== 'ALL' && action.stage !== state.stageFilter;
-              const isHighlighted = state.todayHighlights.includes(action.id);
-              const microDone = action.steps.filter(s => s.done).length;
-              return `
-                <div onclick="${state.editMode ? `openEditModal({type:'action', actionId:'${action.id}'})` : `openDrawer('${action.id}')`}"
-                     ondblclick="event.stopPropagation(); openEditModal({type:'action', actionId:'${action.id}'})"
-                     class="mandala-cell bg-white/90 rounded-2xl border p-4 cursor-pointer flex flex-col justify-between gap-2 ${isDimmed ? 'dimmed-cell' : ''} ${isHighlighted ? 'today-highlight' : ''}"
-                     style="border-color:${action.done ? pillar.colorAccent : pillar.colorBorder}">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
-                    <span class="text-xs font-semibold" style="color:${action.done ? pillar.colorAccent : '#786B63'}">
-                      ${action.done ? '✓ Completada' : `${microDone}/${action.steps.length} micro-pasos`}
-                    </span>
-                  </div>
-                  <h3 class="text-sm sm:text-[15px] font-semibold text-[#3D3530] leading-snug ${action.done ? 'line-through opacity-70' : ''}">
-                    ${aIdx + 1}. ${escapeHtml(action.text)}
-                  </h3>
-                  <ul class="space-y-1 mt-1">
-                    ${action.steps.map(s => `
-                      <li class="text-xs text-[#5B4F47] flex items-start gap-1.5">
-                        <span class="mt-0.5 ${s.done ? 'text-emerald-700 font-bold' : 'text-[#A8988B]'}">${s.done ? '✓' : '•'}</span>
-                        <span class="${s.done ? 'line-through opacity-60' : ''}">${escapeHtml(s.text)}</span>
-                      </li>
-                    `).join('')}
-                  </ul>
-                </div>
-              `;
-            }).join('')}
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/80 border" style="border-color:${pillar.colorBorder}; color:${pillar.colorAccent}">${pDone} de 8 completadas</span>
+            <button onclick="openEditModal('pillar', ${pillar.id})" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/80 hover:bg-white border border-[#D9CEC3] text-[#3D3530] transition">✎ Editar</button>
           </div>
         </div>
+        <div id="focus-actions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       `;
+
+      const actionsGrid = card.querySelector('#focus-actions-grid');
+      pillar.actions.forEach(action => {
+        const isStageMatch = state.stageFilter === 'ALL' || action.stage === state.stageFilter;
+        const isToday = state.todayHighlights.includes(action.id);
+        const microDone = action.steps.filter(s => s.done).length;
+
+        const el = document.createElement('div');
+        el.className = `rounded-2xl p-4 border cursor-pointer transition hover:shadow-md flex flex-col justify-between min-h-[145px] ${isToday ? 'today-highlight' : ''} ${!isStageMatch ? 'opacity-30' : ''}`;
+        el.style.backgroundColor = action.done ? pillar.colorHeader : '#FFFFFF';
+        el.style.borderColor = pillar.colorBorder;
+
+        el.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
+              <span class="text-xs font-semibold" style="color:${action.done || action.inProgress ? pillar.colorAccent : '#786B63'}">
+                ${action.done ? '✓ Completada' : action.inProgress ? '● En curso' : `${microDone}/${action.steps.length} micro-pasos`}
+              </span>
+            </div>
+            <h3 class="text-sm font-semibold text-[#3D3530] mt-2.5 leading-snug ${action.done ? 'line-through opacity-70' : ''}">
+              ${escapeHtml(action.text)}
+            </h3>
+          </div>
+          <div class="mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] text-[#786B63]" style="border-color:${pillar.colorBg}">
+            <span>Ver micro-ejecuciones</span>
+            <span style="color:${pillar.colorAccent}">→</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (state.editMode) openEditModal('action', action.id);
+          else openDrawer(action.id);
+        });
+        el.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          openEditModal('action', action.id);
+        });
+        actionsGrid.appendChild(el);
+      });
     }
 
     function renderAll() {
       updateProgressUI();
       if (state.viewMode === 'grid') {
-        document.getElementById('mandalart-scroll-wrapper').classList.remove('hidden');
-        document.getElementById('focus-view-container').classList.add('hidden');
-        document.getElementById('focus-pillar-bar').classList.add('hidden');
-        renderGrid();
+        document.getElementById('view-grid-container').classList.remove('hidden');
+        document.getElementById('view-focus-container').classList.add('hidden');
+        renderGrid9x9();
       } else {
-        document.getElementById('mandalart-scroll-wrapper').classList.add('hidden');
-        document.getElementById('focus-view-container').classList.remove('hidden');
-        document.getElementById('focus-pillar-bar').classList.remove('hidden');
+        document.getElementById('view-grid-container').classList.add('hidden');
+        document.getElementById('view-focus-container').classList.remove('hidden');
         renderFocusMode();
       }
       if (state.drawerActionId) {
@@ -1041,17 +1129,17 @@
       }
     }
 
-    // View Switcher
+    // View mode switcher
     function setViewMode(mode) {
       state.viewMode = mode;
-      const btnGrid = document.getElementById('btn-view-grid');
-      const btnFocus = document.getElementById('btn-view-focus');
+      const bGrid = document.getElementById('btn-view-grid');
+      const bFocus = document.getElementById('btn-view-focus');
       if (mode === 'grid') {
-        btnGrid.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] bg-white text-[#4A3B39] shadow-sm transition';
-        btnFocus.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] text-[#786B63] hover:text-[#3D3530] transition';
+        bGrid.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-white text-[#4A3B39] shadow-sm transition';
+        bFocus.className = 'px-3 py-1 text-xs font-semibold rounded-lg text-[#786B63] hover:text-[#3D3530] transition';
       } else {
-        btnFocus.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] bg-white text-[#4A3B39] shadow-sm transition';
-        btnGrid.className = 'px-3 py-1 text-xs font-semibold rounded-[10px] text-[#786B63] hover:text-[#3D3530] transition';
+        bFocus.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-white text-[#4A3B39] shadow-sm transition';
+        bGrid.className = 'px-3 py-1 text-xs font-semibold rounded-lg text-[#786B63] hover:text-[#3D3530] transition';
       }
       renderAll();
     }
@@ -1062,63 +1150,51 @@
       state.todayHighlights = [];
       document.querySelectorAll('.stage-filter-btn').forEach(btn => {
         if (btn.dataset.stage === stage) {
-          btn.className = 'stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition';
+          btn.className = 'stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-[#4A3B39] text-white transition';
         } else {
-          btn.className = 'stage-filter-btn px-2 py-0.5 text-[11px] font-semibold rounded-lg text-[#5B4F47] hover:bg-[#EFE8DF] transition';
+          btn.className = 'stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition';
         }
       });
       renderAll();
     }
 
-    // "¿Qué hago hoy?" — picks 2 random pending actions in current stage filter
+    // "¿Qué hago hoy?" random 2 pending actions from selected stage
     function pickTodayActions() {
       const candidates = [];
       state.data.pillars.forEach(p => {
         p.actions.forEach(a => {
-          const matchesStage = state.stageFilter === 'ALL' || a.stage === state.stageFilter;
-          if (!a.done && matchesStage) {
-            candidates.push(a.id);
-          }
+          const match = state.stageFilter === 'ALL' || a.stage === state.stageFilter;
+          if (match && !a.done) candidates.push(a.id);
         });
       });
-
       if (candidates.length === 0) {
         showToast('¡No quedan acciones pendientes en esta etapa!');
-        state.todayHighlights = [];
-        renderAll();
         return;
       }
-
-      // Shuffle and pick up to 2
-      candidates.sort(() => Math.random() - 0.5);
-      state.todayHighlights = candidates.slice(0, 2);
-
-      // If in focus mode, jump to the first highlighted action's pillar
-      if (state.viewMode === 'focus') {
-        const firstPillarIdx = Number(state.todayHighlights[0].split('-')[0]);
-        state.activeFocusPillar = firstPillarIdx;
-      }
-
-      renderAll();
-      const firstRef = getActionRef(state.todayHighlights[0]);
-      showToast(`✨ Resaltadas ${state.todayHighlights.length} acciones para hoy (ej: "${firstRef.action.text}")`);
+      const shuffled = candidates.sort(() => Math.random() - 0.5);
+      state.todayHighlights = shuffled.slice(0, Math.min(2, shuffled.length));
+      if (state.viewMode !== 'grid') setViewMode('grid');
+      else renderAll();
+      showToast(`Resaltadas ${state.todayHighlights.length} acciones sugeridas para tu tarde.`);
     }
 
-    // Edit Mode Toggle
+    // Edit Mode toggle
     function toggleEditMode() {
       state.editMode = !state.editMode;
       const btn = document.getElementById('btn-edit-mode');
+      const bar = document.getElementById('edit-hint-bar');
       if (state.editMode) {
         btn.textContent = 'Modo Edición: ON';
-        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#4A3B39] text-white shadow-sm transition';
-        showToast('Modo Edición activado: haz clic en cualquier celda para editar.');
+        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#4A3B39] bg-[#4A3B39] text-white transition shadow-sm';
+        bar.classList.remove('hidden');
       } else {
         btn.textContent = 'Modo Edición: OFF';
         btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition';
+        bar.classList.add('hidden');
       }
     }
 
-    // SIDE DRAWER
+    // Side Drawer
     function openDrawer(actionId) {
       state.drawerActionId = actionId;
       populateDrawer(actionId);
@@ -1133,46 +1209,85 @@
     }
 
     function populateDrawer(actionId) {
-      const { pillar, action } = getActionRef(actionId);
-      if (!action) return;
+      const ref = getActionRef(actionId);
+      if (!ref) return;
+      const { pillar, action } = ref;
 
       const header = document.getElementById('drawer-header');
-      header.style.backgroundColor = pillar.colorBg;
+      header.style.backgroundColor = pillar.colorSoft;
 
       const pBadge = document.getElementById('drawer-pillar-badge');
-      pBadge.textContent = pillar.title;
+      pBadge.textContent = `Pilar ${pillar.id + 1}: ${pillar.name}`;
       pBadge.style.backgroundColor = pillar.colorHeader;
-      pBadge.style.color = '#3D3530';
+      pBadge.style.color = pillar.colorAccent;
 
-      document.getElementById('drawer-stage-badge').textContent = action.stage;
-      document.getElementById('drawer-title').textContent = action.text;
+      const sBadge = document.getElementById('drawer-stage-badge');
+      sBadge.textContent = action.stage;
+      sBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStageBadgeClass(action.stage)}`;
+
+      document.getElementById('drawer-action-title').textContent = action.text;
       document.getElementById('drawer-stage-select').value = action.stage;
 
       const compBtn = document.getElementById('drawer-complete-btn');
+      const progBtn = document.getElementById('drawer-progress-btn');
       const statusSub = document.getElementById('drawer-status-sub');
       if (action.done) {
         statusSub.textContent = '¡Acción completada!';
         compBtn.textContent = 'Marcar pendiente';
-        compBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#EFE8DF] text-[#3D3530] hover:bg-[#E3D8CC] transition';
+        compBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFE8DF] text-[#3D3530] hover:bg-[#E3D8CC] transition';
+        progBtn.classList.add('hidden');
       } else {
-        statusSub.textContent = 'Pendiente de completar';
-        compBtn.textContent = '✓ Completar acción';
-        compBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm';
+        progBtn.classList.remove('hidden');
+        if (action.inProgress) {
+          statusSub.textContent = 'Actualmente en curso';
+          progBtn.textContent = '● En curso';
+          progBtn.className = 'px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-[#EEDFDA] text-[#4A3B39] border border-[#D9BEB6] transition';
+        } else {
+          statusSub.textContent = 'Pendiente de completar';
+          progBtn.textContent = 'En curso';
+          progBtn.className = 'px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white text-[#786B63] border border-[#D9CEC3] hover:bg-[#F5EFE8] transition';
+        }
+        compBtn.textContent = '✓ Completar';
+        compBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm';
       }
 
-      const microDone = action.steps.filter(s => s.done).length;
-      document.getElementById('drawer-micro-count').textContent = `${microDone}/${action.steps.length}`;
-
-      const list = document.getElementById('drawer-micro-list');
+      const list = document.getElementById('drawer-steps-list');
       list.innerHTML = '';
+      const stepsDone = action.steps.filter(s => s.done).length;
+      document.getElementById('drawer-steps-count').textContent = `${stepsDone} / ${action.steps.length}`;
+
       action.steps.forEach((step, idx) => {
         const row = document.createElement('div');
-        row.className = 'flex items-start gap-2.5 bg-white border border-[#E5DCD3] rounded-xl p-3 group';
+        row.className = 'flex items-start gap-2.5 bg-white border border-[#E5DCD3] rounded-xl p-3 group transition hover:border-[#CBBFB3]';
         row.innerHTML = `
-          <input type="checkbox" ${step.done ? 'checked' : ''} onchange="toggleMicroStep(${idx})" class="mt-0.5 w-4 h-4 rounded accent-[#4A3B39] cursor-pointer" />
-          <span class="flex-1 text-xs leading-relaxed text-[#3D3530] ${step.done ? 'line-through opacity-55' : ''}">${escapeHtml(step.text)}</span>
-          <button onclick="deleteMicroStep(${idx})" class="opacity-0 group-hover:opacity-100 text-[#A8988B] hover:text-rose-700 text-xs px-1 transition" title="Eliminar paso">✕</button>
+          <input type="checkbox" ${step.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-[#4A3B39] cursor-pointer" />
+          <span class="flex-1 text-xs leading-relaxed text-[#3D3530] ${step.done ? 'line-through opacity-60' : ''}" contenteditable="true" spellcheck="false">${escapeHtml(step.text)}</span>
+          <button class="opacity-0 group-hover:opacity-100 text-[#A8988B] hover:text-rose-700 text-xs px-1 transition" title="Eliminar paso">✕</button>
         `;
+        const checkbox = row.querySelector('input');
+        const span = row.querySelector('span');
+        const delBtn = row.querySelector('button');
+
+        checkbox.addEventListener('change', () => {
+          step.done = checkbox.checked;
+          saveState();
+          renderAll();
+        });
+        span.addEventListener('blur', () => {
+          const val = span.textContent.trim();
+          if (val) {
+            step.text = val;
+            saveState();
+          } else {
+            span.textContent = step.text;
+          }
+        });
+        delBtn.addEventListener('click', () => {
+          action.steps.splice(idx, 1);
+          saveState();
+          renderAll();
+        });
+
         list.appendChild(row);
       });
     }
@@ -1182,10 +1297,45 @@
       const { action } = getActionRef(state.drawerActionId);
       action.done = !action.done;
       if (action.done) {
+        action.inProgress = false;
         state.todayHighlights = state.todayHighlights.filter(id => id !== action.id);
       }
       saveState();
       renderAll();
+    }
+
+    function toggleDrawerActionInProgress() {
+      if (!state.drawerActionId) return;
+      const { action } = getActionRef(state.drawerActionId);
+      if (action.done) return;
+      action.inProgress = !action.inProgress;
+      saveState();
+      renderAll();
+    }
+
+    function startFocusOnDrawerAction(mins) {
+      if (!state.drawerActionId) return;
+      const { action } = getActionRef(state.drawerActionId);
+      if (!action.done) {
+        action.inProgress = true;
+        saveState();
+      }
+      state.activeFocusActionId = action.id;
+      const banner = document.getElementById('active-focus-banner');
+      document.getElementById('active-focus-text').textContent = `${action.text} (${mins}m)`;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      setTimerMinutes(mins);
+      toggleTimer();
+      closeDrawer();
+      renderAll();
+    }
+
+    function clearActiveFocus() {
+      state.activeFocusActionId = null;
+      const banner = document.getElementById('active-focus-banner');
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
     }
 
     function updateDrawerStage(newStage) {
@@ -1196,126 +1346,107 @@
       renderAll();
     }
 
-    function toggleMicroStep(stepIdx) {
-      if (!state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      action.steps[stepIdx].done = !action.steps[stepIdx].done;
-      saveState();
-      renderAll();
-    }
-
-    function addMicroStep(e) {
+    function addDrawerStep(e) {
       e.preventDefault();
-      if (!state.drawerActionId) return;
-      const input = document.getElementById('new-micro-input');
-      const val = input.value.trim();
-      if (!val) return;
+      const input = document.getElementById('new-step-input');
+      const text = input.value.trim();
+      if (!text || !state.drawerActionId) return;
       const { action } = getActionRef(state.drawerActionId);
-      action.steps.push({ text: val, done: false });
+      action.steps.push({ text, done: false });
       input.value = '';
       saveState();
       renderAll();
     }
 
-    function deleteMicroStep(stepIdx) {
-      if (!state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      action.steps.splice(stepIdx, 1);
-      saveState();
-      renderAll();
+    function openEditFromDrawer() {
+      if (state.drawerActionId) openEditModal('action', state.drawerActionId);
     }
 
-    function openEditModalFromDrawer() {
-      if (state.drawerActionId) {
-        openEditModal({ type: 'action', actionId: state.drawerActionId });
-      }
-    }
-
-    // EDIT MODAL
-    function openEditModal(target) {
-      state.editTarget = target;
-      const modal = document.getElementById('edit-modal-backdrop');
+    // Edit Modal
+    function openEditModal(type, id) {
+      state.editTarget = { type, id };
       const titleEl = document.getElementById('edit-modal-title');
       const textEl = document.getElementById('edit-modal-text');
       const stageWrap = document.getElementById('edit-modal-stage-wrap');
       const stageEl = document.getElementById('edit-modal-stage');
 
-      if (target.type === 'goal') {
+      if (type === 'goal') {
         titleEl.textContent = 'Editar Objetivo Central';
         textEl.value = state.data.centralGoal;
         stageWrap.classList.add('hidden');
-      } else if (target.type === 'pillar') {
-        const p = state.data.pillars[target.pIdx];
-        titleEl.textContent = `Editar Pilar ${target.pIdx + 1}`;
-        textEl.value = p.title;
+      } else if (type === 'pillar') {
+        const p = state.data.pillars[id];
+        titleEl.textContent = `Editar Pilar ${id + 1}`;
+        textEl.value = p.name;
         stageWrap.classList.add('hidden');
-      } else if (target.type === 'action') {
-        const { action } = getActionRef(target.actionId);
+      } else if (type === 'action') {
+        const { action } = getActionRef(id);
         titleEl.textContent = 'Editar Acción';
         textEl.value = action.text;
         stageEl.value = action.stage;
         stageWrap.classList.remove('hidden');
       }
 
+      const modal = document.getElementById('edit-modal-backdrop');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       textEl.focus();
     }
 
     function closeEditModal() {
+      state.editTarget = null;
       const modal = document.getElementById('edit-modal-backdrop');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      state.editTarget = null;
     }
 
     function saveEditModal() {
       if (!state.editTarget) return;
-      const newText = document.getElementById('edit-modal-text').value.trim();
-      if (!newText) return;
-
-      if (state.editTarget.type === 'goal') {
-        state.data.centralGoal = newText;
-      } else if (state.editTarget.type === 'pillar') {
-        state.data.pillars[state.editTarget.pIdx].title = newText;
-      } else if (state.editTarget.type === 'action') {
-        const { action } = getActionRef(state.editTarget.actionId);
-        action.text = newText;
+      const val = document.getElementById('edit-modal-text').value.trim();
+      if (!val) return;
+      const { type, id } = state.editTarget;
+      if (type === 'goal') {
+        state.data.centralGoal = val;
+      } else if (type === 'pillar') {
+        state.data.pillars[id].name = val;
+      } else if (type === 'action') {
+        const { action } = getActionRef(id);
+        action.text = val;
         action.stage = document.getElementById('edit-modal-stage').value;
       }
-
       saveState();
       closeEditModal();
       renderAll();
-      showToast('Cambios guardados correctamente.');
+      showToast('Cambios guardados automáticamente.');
     }
 
-    // POMODORO TIMER + SOFT WEB AUDIO CHIME
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60).toString().padStart(2, '0');
-      const s = (sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
-    }
+    // POMODORO TIMER with Web Audio soft chime
+    let timerMinutes = 25;
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
 
     function updateTimerDisplay() {
-      document.getElementById('timer-display').textContent = formatTime(timerSeconds);
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timer-display').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function setTimerMinutes(mins) {
       clearInterval(timerInterval);
       timerRunning = false;
-      timerInitialSeconds = mins * 60;
-      timerSeconds = timerInitialSeconds;
+      timerMinutes = mins;
+      timerSeconds = mins * 60;
       document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
-      updateTimerDisplay();
-
       document.querySelectorAll('.timer-preset').forEach(btn => {
-        if (btn.textContent.trim() === `${mins}m`) {
-          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#4A3B39] text-white transition';
+        if (btn.textContent === `${mins}m`) {
+          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#4A3B39] bg-[#4A3B39] text-white transition';
         } else {
-          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#3D3530] transition';
+          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition';
         }
       });
+      updateTimerDisplay();
     }
 
     function toggleTimer() {
@@ -1325,7 +1456,7 @@
         timerRunning = false;
         btn.textContent = 'Iniciar';
       } else {
-        if (timerSeconds <= 0) timerSeconds = timerInitialSeconds;
+        if (timerSeconds <= 0) timerSeconds = timerMinutes * 60;
         timerRunning = true;
         btn.textContent = 'Pausar';
         timerInterval = setInterval(() => {
@@ -1335,8 +1466,9 @@
             clearInterval(timerInterval);
             timerRunning = false;
             btn.textContent = 'Iniciar';
+            incrementBlocksToday();
             playSoftChime();
-            showToast('⏰ Bloque finalizado. Respira y toma un breve descanso.');
+            showToast('⏰ Bloque finalizado y sumado a tu cuenta de hoy. Toma un breve descanso.');
           }
         }, 1000);
       }
@@ -1345,86 +1477,160 @@
     function resetTimer() {
       clearInterval(timerInterval);
       timerRunning = false;
-      timerSeconds = timerInitialSeconds;
+      timerSeconds = timerMinutes * 60;
       document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
       updateTimerDisplay();
     }
 
     function playSoftChime() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 soft chord
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.14);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + i * 0.14 + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 1.4);
+          osc.frequency.setValueAtTime(freq, now + i * 0.25);
+          gain.gain.setValueAtTime(0.001, now + i * 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.25 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.25 + 1.4);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.14);
-          osc.stop(ctx.currentTime + i * 0.14 + 1.5);
+          osc.start(now + i * 0.25);
+          osc.stop(now + i * 0.25 + 1.5);
         });
       } catch (e) {
-        console.warn('Audio no disponible en este entorno.', e);
+        console.warn('No se pudo reproducir el sonido:', e);
       }
     }
 
-    // EXPORT / IMPORT JSON
+    // Export / Import JSON
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mandalart_plan_36m_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
+      a.download = `mandalart_plan_36m_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
-      a.remove();
       URL.revokeObjectURL(url);
-      showToast('Respaldo JSON exportado.');
+      showToast('Respaldo JSON descargado.');
     }
 
     function triggerImportJSON() {
       document.getElementById('import-file-input').click();
     }
 
-    function handleImportJSON(event) {
-      const file = event.target.files[0];
+    function handleImportJSON(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || !Array.isArray(parsed.pillars) || parsed.pillars.length !== 8) {
-            throw new Error('Estructura inválida');
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.centralGoal && Array.isArray(parsed.pillars) && parsed.pillars.length === 8) {
+            state.data = parsed;
+            saveState();
+            renderAll();
+            showToast('Plan importado correctamente.');
+          } else {
+            showToast('El archivo JSON no tiene el formato válido.');
           }
-          state.data = parsed;
-          saveState();
-          renderAll();
-          showToast('Plan importado correctamente.');
         } catch (err) {
-          showToast('Error: el archivo JSON no tiene un formato válido.');
+          showToast('Error al leer el archivo JSON.');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
+      e.target.value = '';
     }
 
-    // Utility: Escape HTML
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    // DAILY JOURNAL (Bitácora)
+    function openJournalModal() {
+      renderJournalList();
+      const modal = document.getElementById('journal-modal-backdrop');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('journal-entry-input').focus();
     }
+
+    function closeJournalModal() {
+      const modal = document.getElementById('journal-modal-backdrop');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderJournalList() {
+      const list = document.getElementById('journal-entries-list');
+      if (!state.journal.length) {
+        list.innerHTML = `<p class="text-xs text-[#A3958B] text-center py-6">Aún no hay entradas. Escribe tu primer logro de la tarde hoy.</p>`;
+        return;
+      }
+      list.innerHTML = state.journal.map((item, idx) => `
+        <div class="bg-white border border-[#E5DCD3] rounded-xl px-3.5 py-2.5 flex items-start justify-between gap-2 group">
+          <div>
+            <span class="text-[10px] font-bold text-[#786B63]">${escapeHtml(item.date)}</span>
+            <p class="text-xs text-[#3D3530] leading-relaxed">${escapeHtml(item.text)}</p>
+          </div>
+          <button onclick="deleteJournalEntry(${idx})" class="opacity-0 group-hover:opacity-100 text-[#A8988B] hover:text-rose-700 text-xs px-1 transition" title="Eliminar entrada">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addJournalEntry(e) {
+      e.preventDefault();
+      const input = document.getElementById('journal-entry-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.journal.unshift({ date: todayISO(), text });
+      saveJournal();
+      input.value = '';
+      renderJournalList();
+      showToast('Logro guardado en tu bitácora.');
+    }
+
+    function deleteJournalEntry(idx) {
+      state.journal.splice(idx, 1);
+      saveJournal();
+      renderJournalList();
+    }
+
+    // RESTORE ORIGINAL PLAN MODAL
+    function openResetConfirmModal() {
+      const modal = document.getElementById('reset-modal-backdrop');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetConfirmModal() {
+      const modal = document.getElementById('reset-modal-backdrop');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetPlan() {
+      state.data = buildDefaultData();
+      state.todayHighlights = [];
+      clearActiveFocus();
+      saveState();
+      closeResetConfirmModal();
+      renderAll();
+      showToast('Plan original restaurado correctamente.');
+    }
+
+    // Keyboard shortcut: Esc closes open drawer or modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEditModal();
+        closeJournalModal();
+        closeResetConfirmModal();
+        closeDrawer();
+      }
+    });
 
     // Initialize
     window.addEventListener('DOMContentLoaded', () => {
       updateTimerDisplay();
+      updateBlocksUI();
       renderAll();
     });
   </script>
