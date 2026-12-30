@@ -3,208 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mandalart Plan Maestro 36 Meses - Abogada Independiente</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Cormorant Garamond -->
+  <title>Mi Día Hoy · Vida 2027 (AMDG) & Carrera 36M</title>
+  <!-- Google Fonts: Inter y Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #FAF7F2;
-      color: #3D3530;
-    }
-    .font-serif-display {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-    /* Highlight pulse for "¿Qué hago hoy?" */
-    @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 59, 57, 0.35), 0 4px 12px rgba(74, 59, 57, 0.15); }
-      50% { box-shadow: 0 0 0 6px rgba(74, 59, 57, 0.12), 0 6px 16px rgba(74, 59, 57, 0.25); }
-    }
-    .today-highlight {
-      animation: softPulse 2.2s infinite ease-in-out;
-      outline: 2.5px solid #4A3B39 !important;
-      outline-offset: -1px;
-      z-index: 10;
-      position: relative;
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #FAF7F2; }
-    ::-webkit-scrollbar-thumb { background: #D9CEC3; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #C2B4A6; }
-
-    /* Print / PDF Landscape Optimization (1 page) */
-    @media print {
-      @page {
-        size: landscape;
-        margin: 6mm;
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF7F2',
+            espresso: '#3D3530',
+            borderWarm: '#E6DFD5',
+            forestDeep: '#2F4538',
+            cocoaDeep: '#4A3B39',
+            ivoryWhite: '#FAF9F5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          }
+        }
       }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-linen: #FAF7F2;
+      --text-espresso: #3D3530;
+      --border-warm: #E6DFD5;
+      --forest-deep: #2F4538;
+      --cocoa-deep: #4A3B39;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--text-espresso);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cuadrícula Mandalart 9x9 */
+    .mandalart-outer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .mandalart-block {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+      padding: 4px;
+      background-color: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid #D5CCC0;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(61, 53, 48, 0.04);
+    }
+
+    .mandalart-block.center-block-vida {
+      border-color: var(--forest-deep);
+      border-width: 2px;
+      background-color: rgba(47, 69, 56, 0.06);
+    }
+
+    .mandalart-block.center-block-carrera {
+      border-color: var(--cocoa-deep);
+      border-width: 2px;
+      background-color: rgba(74, 59, 57, 0.06);
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6px 4px;
+      min-height: 76px;
+      border-radius: 9px;
+      border: 1px solid rgba(61, 53, 48, 0.09);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .cell:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(61, 53, 48, 0.09);
+      border-color: rgba(61, 53, 48, 0.35);
+      z-index: 2;
+    }
+
+    .cell.dimmed {
+      opacity: 0.22;
+      filter: grayscale(45%);
+    }
+
+    .cell.completed {
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(61,53,48,0.08));
+    }
+
+    .cell.completed .cell-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .cell.center-goal-vida {
+      background-color: var(--forest-deep) !important;
+      color: #FAF9F5 !important;
+      border-color: var(--forest-deep) !important;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    .cell.center-goal-carrera {
+      background-color: var(--cocoa-deep) !important;
+      color: #FAF9F5 !important;
+      border-color: var(--cocoa-deep) !important;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    .cell.pillar-header {
+      font-weight: 600;
+      border-color: rgba(61, 53, 48, 0.2);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.65);
+    }
+
+    @keyframes pulseToday {
+      0%, 100% {
+        box-shadow: 0 0 0 2px #3D3530, 0 0 14px rgba(61, 53, 48, 0.35);
+        transform: scale(1.02);
+      }
+      50% {
+        box-shadow: 0 0 0 4px #8C7A70, 0 0 20px rgba(140, 122, 112, 0.45);
+        transform: scale(1.04);
+      }
+    }
+
+    .cell.highlight-today {
+      animation: pulseToday 2.2s infinite ease-in-out;
+      z-index: 10;
+      border-color: #3D3530 !important;
+    }
+
+    .q-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #3D3530;
+      border: 1px solid rgba(61, 53, 48, 0.14);
+      margin-top: 4px;
+    }
+
+    .drawer-backdrop { transition: opacity 0.25s ease; }
+    .drawer-panel { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    body.edit-mode-active .cell {
+      border-style: dashed;
+      border-color: #3D3530;
+    }
+
+    @media (max-width: 1024px) {
+      .mandalart-scroll-wrapper {
+        overflow-x: auto;
+        padding-bottom: 12px;
+      }
+      .mandalart-outer-grid.full-grid-view {
+        min-width: 860px;
+      }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 6mm; }
       body {
-        background: #FAF7F2 !important;
+        background: #FFFFFF !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
       .no-print { display: none !important; }
-      #print-header { display: flex !important; }
-      #mandalart-wrapper {
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: 100% !important;
-      }
-      #grid-9x9 {
-        gap: 3px !important;
-        min-width: 0 !important;
-      }
-      .subgrid-3x3 {
-        gap: 1.5px !important;
-        padding: 2px !important;
-        border-width: 1.5px !important;
-      }
-      .mandalart-cell {
-        min-height: 46px !important;
-        padding: 2.5px 3px !important;
-        font-size: 6.5px !important;
-        line-height: 1.15 !important;
-      }
-      .mandalart-cell .cell-text {
-        font-size: 6.5px !important;
-        line-height: 1.15 !important;
-        margin: 1px 0 !important;
-      }
-      .mandalart-cell .stage-badge {
-        font-size: 5.5px !important;
-        padding: 0 2px !important;
-      }
+      .print-only-header { display: flex !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .mandalart-scroll-wrapper { overflow: visible !important; }
+      .mandalart-outer-grid { gap: 4px !important; min-width: 100% !important; }
+      .mandalart-block { gap: 2px !important; padding: 2px !important; border-radius: 6px !important; box-shadow: none !important; }
+      .cell { min-height: 44px !important; padding: 2px !important; border-radius: 4px !important; font-size: 7.2px !important; line-height: 1.12 !important; }
+      .q-badge { font-size: 5.5px !important; padding: 0 3px !important; margin-top: 1px !important; }
+      .cell-check-dot, .cell-steps-count { display: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-[#E7D8D1] selection:text-[#3D3530]">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Print-only Header -->
-  <div id="print-header" class="hidden items-center justify-between border-b border-[#D9CEC3] pb-1.5 mb-2">
+  <!-- Encabezado exclusivo de Impresión PDF -->
+  <div class="print-only-header hidden justify-between items-center border-b border-gray-300 pb-1.5 mb-2">
     <div>
-      <h1 class="font-serif-display text-base font-bold text-[#4A3B39]">Plan Maestro a 36 Meses · Abogada Independiente en Panamá</h1>
-      <p class="text-[9px] text-[#786B63]">Dedicación: 4 horas cada tarde (20 h/semana) · Mandalart 9×9 (81 celdas)</p>
+      <h1 id="print-title" class="font-serif text-lg font-bold text-[#3D3530]">Plan Integral 2027 &amp; Carrera 36M</h1>
+      <p id="print-subtitle" class="text-[9px] text-gray-600">Ad Maiorem Dei Gloriam · Enfoque y serenidad diaria</p>
     </div>
-    <p id="print-progress" class="text-[9px] font-semibold text-[#4A3B39]"></p>
+    <div id="print-progress" class="text-[10px] font-semibold text-[#3D3530]"></div>
   </div>
 
-  <!-- STICKY TOP HEADER -->
-  <header class="no-print sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DCD3]">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 space-y-2.5">
-
-      <!-- Row 1: Title + Global Progress + Pomodoro -->
+  <!-- Barra Superior Fija -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-col gap-3">
+      
+      <!-- Fila 1: 3 Pestañas Principales + Temporizador Pomodoro -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Brand / Title -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-          <div>
-            <h1 class="font-serif-display text-2xl sm:text-[26px] font-bold leading-tight text-[#4A3B39]">
-              Plan Maestro 36 Meses
-            </h1>
-            <p class="text-xs text-[#786B63]">
-              Abogada Independiente en Panamá · 4h cada tarde (20 h/semana)
-            </p>
-          </div>
+        <!-- Selector de las 3 Pestañas -->
+        <nav class="inline-flex flex-wrap bg-[#EFE9DF] p-1 rounded-2xl border border-[#E2D9CC] gap-1">
+          <button id="tab-today" onclick="switchTab('today')" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#3D3530] shadow-sm transition flex items-center gap-1.5">
+            <span>☀️</span> Mi Día Hoy
+          </button>
+          <button id="tab-vida" onclick="switchTab('vida')" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl text-[#6A5E56] hover:text-[#3D3530] transition flex items-center gap-1.5">
+            <span>🌿</span> Vida 2027 (AMDG)
+          </button>
+          <button id="tab-carrera" onclick="switchTab('carrera')" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl text-[#6A5E56] hover:text-[#3D3530] transition flex items-center gap-1.5">
+            <span>⚖️</span> Carrera 36M
+          </button>
+        </nav>
 
-          <!-- Global Progress Bar -->
-          <div class="flex flex-col justify-center bg-white/85 border border-[#E5DCD3] rounded-xl px-3.5 py-2 min-w-[240px] shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-[#3D3530] mb-1">
-              <span>Progreso Global</span>
-              <span id="progress-label" class="text-[#4A3B39]">0 / 64 · 0%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-[#EFE8DF] overflow-hidden">
-              <div id="progress-bar-fill" class="h-full rounded-full bg-[#4A3B39] transition-all duration-300" style="width: 0%;"></div>
-            </div>
-            <div id="stage-progress-mini" class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-1.5 text-[9.5px] font-medium text-[#786B63]"></div>
-          </div>
-        </div>
-
-        <!-- Pomodoro Timer -->
-        <div class="flex flex-wrap items-center gap-2 bg-white/90 border border-[#E5DCD3] rounded-2xl px-3 py-2 shadow-sm">
-          <div class="flex items-center gap-2 pr-2 border-r border-[#E5DCD3]">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#786B63]">Pomodoro</span>
-            <span id="timer-display" class="font-mono text-lg sm:text-xl font-bold text-[#4A3B39] min-w-[62px] text-center">25:00</span>
-            <span id="today-blocks-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F5EFE8] text-[#5B4F47] border border-[#E5DCD3]" title="Bloques finalizados hoy">Hoy: 0</span>
+        <!-- Temporizador Pomodoro Integrado (5m, 15m, 25m, 45m, 90m) -->
+        <div class="flex flex-wrap items-center gap-2 bg-white border border-[#E6DFD5] rounded-2xl px-3 py-1.5 shadow-sm">
+          <div class="flex items-center gap-2 pr-2 border-r border-[#EAE3D8]">
+            <span class="w-2 h-2 rounded-full bg-[#4A3B39]" id="pomo-status-dot"></span>
+            <span id="pomo-display" class="font-mono text-base sm:text-lg font-semibold text-[#3D3530] w-[54px] text-center">25:00</span>
           </div>
           <div class="flex items-center gap-1">
-            <button onclick="setTimerMinutes(5)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition">5m</button>
-            <button onclick="setTimerMinutes(25)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#4A3B39] bg-[#4A3B39] text-white transition">25m</button>
-            <button onclick="setTimerMinutes(45)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition">45m</button>
-            <button onclick="setTimerMinutes(90)" class="timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition">90m</button>
+            <button onclick="setPomodoro(5)" class="pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#F5F0E8] hover:bg-[#EAE2D5] text-[#3D3530] font-medium transition">5m</button>
+            <button onclick="setPomodoro(15)" class="pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#F5F0E8] hover:bg-[#EAE2D5] text-[#3D3530] font-medium transition">15m</button>
+            <button onclick="setPomodoro(25)" class="pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#3D3530] text-[#FAF9F5] font-medium transition">25m</button>
+            <button onclick="setPomodoro(45)" class="pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#F5F0E8] hover:bg-[#EAE2D5] text-[#3D3530] font-medium transition">45m</button>
+            <button onclick="setPomodoro(90)" class="pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#F5F0E8] hover:bg-[#EAE2D5] text-[#3D3530] font-medium transition">90m</button>
           </div>
-          <div class="flex items-center gap-1.5 pl-1 border-l border-[#E5DCD3]">
-            <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm">
+          <div class="flex items-center gap-1 pl-1 border-l border-[#EAE3D8]">
+            <button id="pomo-toggle-btn" onclick="togglePomodoro()" class="px-3 py-1 text-[11px] font-semibold rounded-lg bg-[#3D3530] hover:bg-[#2A2420] text-[#FAF9F5] transition">
               Iniciar
             </button>
-            <button onclick="resetTimer()" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-[#D9CEC3] hover:bg-[#F5EFE8] text-[#3D3530] transition" title="Reiniciar temporizador">
-              Reiniciar
+            <button onclick="resetPomodoro()" title="Reiniciar" class="p-1.5 rounded-lg text-[#6A5E56] hover:bg-[#F1ECE4] transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Active Focus Action Banner (shown when timer is linked to an action) -->
-      <div id="active-focus-banner" class="hidden items-center justify-between gap-2 bg-[#F3E9E4] border border-[#DEC9C0] rounded-xl px-3.5 py-1.5 text-xs text-[#4A3B39]">
-        <div class="flex items-center gap-2 truncate">
-          <span class="inline-block w-2 h-2 rounded-full bg-[#9B5F58] animate-pulse shrink-0"></span>
-          <span class="font-semibold shrink-0">Enfocando en:</span>
-          <span id="active-focus-text" class="truncate"></span>
+      <!-- Fila 2: Banner de Progreso Dual + Respaldo JSON / PDF -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-3 flex-1">
+          <!-- Progreso Vida 2027 -->
+          <div class="flex items-center gap-2 bg-white border border-[#E6DFD5] rounded-xl px-3 py-1.5 min-w-[210px]">
+            <span class="font-medium text-[#2F4538] whitespace-nowrap">🌿 Vida 2027:</span>
+            <div class="flex-1 h-2 bg-[#E9EFEA] rounded-full overflow-hidden">
+              <div id="vida-progress-bar" class="h-full bg-[#2F4538] rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+            <span id="vida-progress-text" class="font-semibold text-[#2F4538] whitespace-nowrap">0/64</span>
+          </div>
+          <!-- Progreso Carrera 36M -->
+          <div class="flex items-center gap-2 bg-white border border-[#E6DFD5] rounded-xl px-3 py-1.5 min-w-[210px]">
+            <span class="font-medium text-[#4A3B39] whitespace-nowrap">⚖️ Carrera 36M:</span>
+            <div class="flex-1 h-2 bg-[#EFE8E6] rounded-full overflow-hidden">
+              <div id="carrera-progress-bar" class="h-full bg-[#4A3B39] rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+            <span id="carrera-progress-text" class="font-semibold text-[#4A3B39] whitespace-nowrap">0/64</span>
+          </div>
         </div>
-        <button onclick="clearActiveFocus()" class="text-[11px] font-semibold text-[#786B63] hover:text-[#3D3530] shrink-0">Quitar</button>
+
+        <!-- Controles Globales de Respaldo e Impresión -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="exportAllJSON()" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl bg-white hover:bg-[#F3EDE4] text-[#3D3530] border border-[#E2D9CC] transition">
+            Exportar Respaldo JSON
+          </button>
+          <button onclick="document.getElementById('import-file-input').click()" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl bg-white hover:bg-[#F3EDE4] text-[#3D3530] border border-[#E2D9CC] transition">
+            Importar JSON
+          </button>
+          <input type="file" id="import-file-input" accept="application/json" class="hidden" onchange="importAllJSON(event)" />
+          <button onclick="window.print()" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl bg-white hover:bg-[#F3EDE4] text-[#3D3530] border border-[#E2D9CC] transition flex items-center gap-1">
+            🖨️ PDF
+          </button>
+        </div>
       </div>
 
-      <!-- Row 2: View Switcher + Stage Filters + Utility Actions -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <!-- Fila 3: Controles específicos del Mandalart (visible solo en Vida o Carrera) -->
+      <div id="mandalart-toolbar" class="hidden flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#EBE4D9]">
         <div class="flex flex-wrap items-center gap-2">
-          <!-- View Switcher -->
-          <div class="inline-flex rounded-xl bg-[#EFE8DF] p-0.5 border border-[#E5DCD3]">
-            <button id="btn-view-grid" onclick="setViewMode('grid')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-white text-[#4A3B39] shadow-sm transition">
+          <!-- Vista 9x9 vs Enfoque -->
+          <div class="inline-flex bg-[#EFE9DF] p-1 rounded-xl border border-[#E2D9CC]">
+            <button id="view-grid-btn" onclick="setBoardViewMode('grid')" class="px-3 py-1 text-xs font-medium rounded-lg bg-white text-[#3D3530] shadow-sm transition">
               Cuadrícula 9×9
             </button>
-            <button id="btn-view-focus" onclick="setViewMode('focus')" class="px-3 py-1 text-xs font-semibold rounded-lg text-[#786B63] hover:text-[#3D3530] transition">
+            <button id="view-focus-btn" onclick="setBoardViewMode('focus')" class="px-3 py-1 text-xs font-medium rounded-lg text-[#6A5E56] hover:text-[#3D3530] transition">
               Modo Enfoque
             </button>
           </div>
-
-          <!-- Stage Filters -->
-          <div class="flex flex-wrap items-center gap-1" id="stage-filter-group">
-            <button onclick="setStageFilter('ALL')" data-stage="ALL" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-[#4A3B39] text-white transition">Todos (36M)</button>
-            <button onclick="setStageFilter('M1-3')" data-stage="M1-3" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M1-3</button>
-            <button onclick="setStageFilter('M4-6')" data-stage="M4-6" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M4-6</button>
-            <button onclick="setStageFilter('M7-12')" data-stage="M7-12" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M7-12</button>
-            <button onclick="setStageFilter('M13-36')" data-stage="M13-36" class="stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition">M13-36</button>
-          </div>
-
-          <!-- What should I do today? -->
-          <button onclick="pickTodayActions()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EEDFDA] hover:bg-[#E5D1CA] text-[#4A3B39] border border-[#D9BEB6] transition shadow-sm flex items-center gap-1.5">
-            <span>✦</span> ¿Qué hago hoy?
-          </button>
+          <!-- Filtro por trimestre / etapa -->
+          <div id="stage-filter-bar" class="inline-flex flex-wrap bg-[#EFE9DF] p-1 rounded-xl border border-[#E2D9CC] gap-0.5"></div>
         </div>
 
-        <!-- Utility Buttons -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="openJournalModal()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9BEB6] bg-[#F8EFEA] hover:bg-[#EFE1DA] text-[#4A3B39] transition">
-            Bitácora
+        <div class="flex items-center gap-1.5">
+          <button onclick="pickTwoForTodayInBoard()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EFE9DF] hover:bg-[#E4DBCE] text-[#3D3530] border border-[#D8CEBF] transition flex items-center gap-1">
+            ✨ ¿Qué hago hoy?
           </button>
-          <button id="btn-edit-mode" onclick="toggleEditMode()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
-            Modo Edición: OFF
-          </button>
-          <button onclick="exportJSON()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
-            Exportar JSON
-          </button>
-          <button onclick="triggerImportJSON()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
-            Importar JSON
-          </button>
-          <input id="import-file-input" type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
-          <button onclick="openResetConfirmModal()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F9EAEA] hover:text-[#8A3B3B] text-[#786B63] transition" title="Restaurar plan original">
-            Restaurar
-          </button>
-          <button onclick="window.print()" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#3D3530] hover:bg-[#2B2521] text-white transition shadow-sm">
-            Imprimir / PDF
+          <button id="edit-mode-btn" onclick="toggleEditMode()" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-white hover:bg-[#F3EDE4] text-[#3D3530] border border-[#E2D9CC] transition">
+            <span id="edit-mode-label">Modo Edición</span>
           </button>
         </div>
       </div>
@@ -212,1426 +329,1440 @@
     </div>
   </header>
 
-  <!-- Subtle Hint Bar -->
-  <div id="edit-hint-bar" class="no-print hidden bg-[#4A3B39] text-white text-center text-xs py-1.5 px-3">
-    Modo Edición activo: haz clic en cualquier celda (objetivo, pilar o acción) para editar su texto o etapa. También puedes hacer doble clic en cualquier momento.
+  <!-- Banner de Modo Edición -->
+  <div id="edit-mode-banner" class="no-print hidden bg-[#3D3530] text-[#FAF7F2] text-xs py-1.5 px-4 text-center">
+    Modo Edición activo: haz clic en cualquier celda (o doble clic en modo normal) para editar su texto o etapa.
   </div>
 
-  <!-- MAIN CONTENT -->
-  <main id="mandalart-wrapper" class="max-w-[1440px] mx-auto px-2 sm:px-5 py-4 sm:py-6">
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-4 py-5">
 
-    <!-- 9x9 GRID VIEW -->
-    <section id="view-grid-container" class="w-full overflow-x-auto pb-2">
-      <div id="grid-9x9" class="grid grid-cols-3 gap-2.5 sm:gap-3.5 min-w-[960px] lg:min-w-0"></div>
+    <!-- ======================== PESTAÑA 1: MI DÍA HOY ======================== -->
+    <section id="section-today" class="flex flex-col gap-5">
+      <!-- Banner: Cuaderno Personal de Frases de los Santos -->
+      <div id="saints-banner" class="relative bg-[#FDFBF7] border border-[#E6DFD5] border-l-4 border-l-[#8C6D3F] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="quote-category-label" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4EDE1] text-[#8C6D3F]">
+                1. Vida espiritual
+              </span>
+              <span id="quote-diff-label" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#8C6D3F] text-white"></span>
+            </div>
+            <blockquote id="quote-text" class="font-serif italic text-lg sm:text-xl text-[#3D3530] leading-relaxed">
+              «Nada anteponer al amor de Cristo».
+            </blockquote>
+            <p id="quote-source" class="text-xs text-[#6E625A] mt-1 font-medium">
+              — San Benito, Regla, cap. 4, 21.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="rotateQuote()" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl bg-white hover:bg-[#F4EDE1] text-[#3D3530] border border-[#E2D9CC] transition flex items-center gap-1">
+              ↻ Otra frase
+            </button>
+            <div class="relative">
+              <button id="diff-days-btn" onclick="toggleDifficultDaysMenu()" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-[#F4EDE1] hover:bg-[#E9DEC9] text-[#6E532E] border border-[#DBCAA9] transition flex items-center gap-1">
+                🕊️ Días difíciles
+              </button>
+              <div id="diff-days-menu" class="hidden absolute right-0 mt-1.5 w-64 bg-[#FDFBF7] border border-[#E2D9CC] rounded-2xl shadow-xl z-40 p-1.5 flex flex-col gap-0.5">
+                <!-- Se llena dinámicamente con los 8 estados -->
+              </div>
+            </div>
+            <button onclick="openAddQuoteModal()" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl bg-[#8C6D3F] hover:bg-[#755A32] text-[#FAF9F5] transition">
+              + Añadir frase
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector rápido de 5 categorías -->
+        <div id="quote-category-pills" class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#EFE8DC]">
+          <!-- Se llena dinámicamente -->
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-[#3D3530]">☀️ Mi Día Hoy</h1>
+          <p class="text-xs sm:text-sm text-[#6E625A]">Un paso sereno a la vez. Sin saturación mental: solo tus anclas diarias y 4 acciones sugeridas sincronizadas.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <label for="active-career-stage" class="text-[#6E625A] font-medium">Etapa activa Carrera:</label>
+          <select id="active-career-stage" onchange="changeActiveCareerStage(this.value)" class="bg-white border border-[#E2D9CC] rounded-xl px-2.5 py-1.5 font-semibold text-[#4A3B39] focus:outline-none focus:ring-1 focus:ring-[#4A3B39]">
+            <option value="M1-3">M1-3</option>
+            <option value="M4-6">M4-6</option>
+            <option value="M7-12">M7-12</option>
+            <option value="M13-36">M13-36</option>
+            <option value="ALL">Todas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3 Tarjetas Verticales Limpias -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- Tarjeta 1: Mañana -->
+        <article class="bg-white border border-[#E6DFD5] rounded-3xl p-5 shadow-sm flex flex-col gap-4 border-t-4 border-t-[#2F4538]">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#2F4538] bg-[#E3EFE8] px-2.5 py-0.5 rounded-full">Antes de 1:30 p. m.</span>
+              <span class="text-xs text-[#7D7169]">Vida y Cuerpo</span>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-[#3D3530] mt-1">🌅 Mañana</h2>
+          </div>
+
+          <!-- Checklist Fijo Matutino -->
+          <div class="flex flex-col gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7D7169]">Anclas matutinas</p>
+            <div id="morning-anchors-list" class="flex flex-col gap-2"></div>
+          </div>
+
+          <!-- 1 Acción Sugerida de Vida 2027 (Pilares 1, 2 o 4) -->
+          <div class="mt-auto pt-3 border-t border-[#EFE9DF]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#2F4538]">Acción sugerida · Vida 2027</span>
+              <button onclick="rerollSuggestion('morning')" class="text-[11px] font-medium text-[#2F4538] hover:underline px-2 py-0.5 rounded-lg bg-[#E3EFE8]">
+                ↻ Cambiar
+              </button>
+            </div>
+            <div id="today-morning-suggestion"></div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Tarde -->
+        <article class="bg-white border border-[#E6DFD5] rounded-3xl p-5 shadow-sm flex flex-col gap-4 border-t-4 border-t-[#4A3B39]">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4A3B39] bg-[#F2E6E4] px-2.5 py-0.5 rounded-full">2:00 p. m. a 6:00 p. m.</span>
+              <span class="text-xs text-[#7D7169]">Enfoque 4h</span>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-[#3D3530] mt-1">⚖️ Tarde Profesional</h2>
+          </div>
+
+          <!-- Estructura de bloques de la tarde -->
+          <div class="flex flex-col gap-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7D7169]">Bloques de enfoque</p>
+            <div id="afternoon-blocks-list" class="flex flex-col gap-1.5"></div>
+          </div>
+
+          <!-- 2 Acciones Sugeridas de Carrera 36M -->
+          <div class="mt-auto pt-3 border-t border-[#EFE9DF]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4A3B39]">2 Acciones · Carrera 36M</span>
+              <button onclick="rerollSuggestion('afternoon')" class="text-[11px] font-medium text-[#4A3B39] hover:underline px-2 py-0.5 rounded-lg bg-[#F2E6E4]">
+                ↻ Cambiar
+              </button>
+            </div>
+            <div id="today-afternoon-suggestions" class="flex flex-col gap-2"></div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Noche -->
+        <article class="bg-white border border-[#E6DFD5] rounded-3xl p-5 shadow-sm flex flex-col gap-4 border-t-4 border-t-[#7A8499]">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#475569] bg-[#E8EEF4] px-2.5 py-0.5 rounded-full">Desde 6:30 p. m.</span>
+              <span class="text-xs text-[#7D7169]">Calma y Cierre</span>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-[#3D3530] mt-1">🌙 Noche</h2>
+          </div>
+
+          <!-- Checklist Nocturno -->
+          <div class="flex flex-col gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7D7169]">Anclas nocturnas</p>
+            <div id="night-anchors-list" class="flex flex-col gap-2"></div>
+          </div>
+
+          <!-- 1 Acción Sugerida de Vida 2027 (Pilares 3, 5, 6, 7 u 8) -->
+          <div class="mt-auto pt-3 border-t border-[#EFE9DF]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">Acción sugerida · Vida 2027</span>
+              <button onclick="rerollSuggestion('night')" class="text-[11px] font-medium text-[#475569] hover:underline px-2 py-0.5 rounded-lg bg-[#E8EEF4]">
+                ↻ Cambiar
+              </button>
+            </div>
+            <div id="today-night-suggestion"></div>
+          </div>
+        </article>
+
+      </div>
     </section>
 
-    <!-- FOCUS MODE VIEW (1 Pillar at a time) -->
-    <section id="view-focus-container" class="hidden max-w-5xl mx-auto space-y-4">
-      <div id="focus-pillar-tabs" class="flex flex-wrap gap-2 justify-center"></div>
-      <div id="focus-pillar-card" class="rounded-3xl border border-[#D9CEC3] shadow-sm p-5 sm:p-7"></div>
+    <!-- ======================== PESTAÑA 2 & 3: MANDALART (VIDA / CARRERA) ======================== -->
+    <section id="section-mandalart" class="hidden flex-col gap-4">
+      <div id="grid-view-container" class="mandalart-scroll-wrapper">
+        <div id="mandalart-grid" class="mandalart-outer-grid full-grid-view"></div>
+      </div>
+
+      <div id="focus-view-container" class="hidden flex-col gap-5 max-w-4xl mx-auto w-full">
+        <div id="focus-pillar-tabs" class="no-print flex flex-wrap justify-center gap-2"></div>
+        <div id="focus-pillar-content" class="bg-white border border-[#E6DFD5] rounded-3xl p-5 sm:p-7 shadow-sm"></div>
+      </div>
     </section>
 
   </main>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-300 bg-[#4A3B39] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+  <footer class="no-print py-4 text-center text-[11px] text-[#7D7169] border-t border-[#EAE3D8]">
+    Ad Maiorem Dei Gloriam · Guardado automático unificado en localStorage · Sincronización en tiempo real entre tus tableros.
+  </footer>
 
-  <!-- SIDE DRAWER (Action Micro-Executions) -->
-  <div id="drawer-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/35 backdrop-blur-[1px] z-40 hidden transition-opacity" onclick="closeDrawer()"></div>
-  <aside id="action-drawer" class="no-print fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF7F2] border-l border-[#D9CEC3] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- Drawer Header -->
-    <div id="drawer-header" class="p-5 border-b border-[#E5DCD3]">
-      <div class="flex items-start justify-between gap-3">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="drawer-pillar-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"></span>
-            <span id="drawer-stage-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full border"></span>
-          </div>
-          <h2 id="drawer-action-title" class="font-serif-display text-2xl font-bold text-[#3D3530] leading-snug"></h2>
+  <!-- Panel Lateral (Drawer) para Micro-ejecuciones -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="no-print drawer-backdrop fixed inset-0 bg-[#3D3530]/30 backdrop-blur-[2px] z-40 hidden opacity-0"></div>
+  <aside id="drawer-panel" class="no-print drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF7F2] border-l border-[#E6DFD5] shadow-2xl z-50 transform translate-x-full flex flex-col">
+    <div class="p-5 border-b border-[#E6DFD5] flex items-start justify-between gap-3 bg-white">
+      <div class="flex-1">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span id="drawer-board-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#3D3530] text-white">Tablero</span>
+          <span id="drawer-pillar-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full text-[#3D3530]">Pilar</span>
+          <select id="drawer-stage-select" onchange="updateCurrentActionStage(this.value)" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#D8CEBF] text-[#3D3530] focus:outline-none"></select>
         </div>
-        <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-black/5 text-[#5B4F47] transition" aria-label="Cerrar panel">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <h2 id="drawer-action-title" class="font-serif text-xl font-bold text-[#3D3530] leading-snug">Título de la acción</h2>
+      </div>
+      <button onclick="closeDrawer()" class="p-2 rounded-xl text-[#6A5E56] hover:bg-[#F2ECE3] transition" aria-label="Cerrar">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-5">
+      <div class="bg-white border border-[#E6DFD5] rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-[#3D3530]">Estado de esta acción</p>
+          <p class="text-[11px] text-[#7D7169]">Sincronizado con su Mandalart y Mi Día Hoy</p>
+        </div>
+        <button id="drawer-complete-btn" onclick="toggleCurrentActionComplete()" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition">
+          Completar
         </button>
       </div>
-    </div>
 
-    <!-- Drawer Body -->
-    <div class="flex-1 overflow-y-auto p-5 space-y-5">
-      <!-- Complete / Status Card -->
-      <div class="bg-white border border-[#E5DCD3] rounded-2xl p-4 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-sm font-semibold text-[#3D3530]">Estado de la acción</p>
-            <p id="drawer-status-sub" class="text-xs text-[#786B63]">Pendiente de completar</p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="drawer-progress-btn" onclick="toggleDrawerActionInProgress()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition"></button>
-            <button id="drawer-complete-btn" onclick="toggleDrawerActionComplete()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition shadow-sm"></button>
-          </div>
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#6A5E56]">Micro-ejecuciones paso a paso</h3>
+          <span id="drawer-steps-progress" class="text-[11px] font-semibold text-[#3D3530]">0 / 3</span>
         </div>
-        <!-- Quick Focus Buttons -->
-        <div class="pt-2.5 border-t border-[#EFE8DF] flex flex-wrap items-center gap-2">
-          <span class="text-[11px] font-semibold text-[#786B63]">Arrancar aquí:</span>
-          <button onclick="startFocusOnDrawerAction(25)" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#4A3B39] border border-[#E5DCD3] transition">Enfocar 25m</button>
-          <button onclick="startFocusOnDrawerAction(45)" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#F5EFE8] hover:bg-[#E7DDD2] text-[#4A3B39] border border-[#E5DCD3] transition">Enfocar 45m</button>
+        <div id="drawer-steps-list" class="flex flex-col gap-2"></div>
+        <div class="mt-3 flex gap-2">
+          <input id="new-step-input" type="text" placeholder="Añadir nuevo micro-paso..." class="flex-1 text-xs px-3 py-2 rounded-xl bg-white border border-[#DDD4C6] focus:outline-none focus:ring-2 focus:ring-[#3D3530]/20" onkeydown="if(event.key==='Enter') addNewStep()" />
+          <button onclick="addNewStep()" class="px-3.5 py-2 rounded-xl bg-[#3D3530] hover:bg-[#2A2420] text-[#FAF9F5] text-xs font-medium transition">
+            Añadir
+          </button>
         </div>
       </div>
 
-      <!-- Stage Selector inside Drawer -->
-      <div class="flex items-center justify-between bg-white border border-[#E5DCD3] rounded-2xl px-4 py-3">
-        <span class="text-xs font-semibold text-[#5B4F47]">Etapa asignada</span>
-        <select id="drawer-stage-select" onchange="updateDrawerStage(this.value)" class="text-xs font-semibold bg-[#FAF7F2] border border-[#D9CEC3] rounded-lg px-2.5 py-1.5 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
-          <option value="M1-3">M1-3 (Meses 1-3)</option>
-          <option value="M4-6">M4-6 (Meses 4-6)</option>
-          <option value="M7-12">M7-12 (Meses 7-12)</option>
-          <option value="M13-36">M13-36 (Meses 13-36)</option>
-        </select>
+      <div class="pt-3 border-t border-[#E6DFD5]">
+        <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#6A5E56] mb-1.5">Editar texto de la acción</label>
+        <input id="drawer-action-input" type="text" onchange="updateCurrentActionTitle(this.value)" class="w-full text-xs px-3 py-2 rounded-xl bg-white border border-[#DDD4C6] focus:outline-none focus:ring-2 focus:ring-[#3D3530]/20" />
       </div>
-
-      <!-- Micro-Executions List -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[#786B63]">Micro-ejecuciones paso a paso</h3>
-          <span id="drawer-steps-count" class="text-[11px] font-semibold text-[#4A3B39]">0 / 0</span>
-        </div>
-        <div id="drawer-steps-list" class="space-y-2"></div>
-
-        <!-- Add New Step -->
-        <form onsubmit="addDrawerStep(event)" class="flex gap-2 pt-2">
-          <input id="new-step-input" type="text" placeholder="Añadir un nuevo micro-paso..." class="flex-1 text-xs bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] placeholder-[#A3958B] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30" />
-          <button type="submit" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">Añadir</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Drawer Footer -->
-    <div class="p-4 border-t border-[#E5DCD3] bg-white/70 flex justify-between items-center">
-      <button onclick="openEditFromDrawer()" class="text-xs font-semibold text-[#4A3B39] hover:underline">
-        ✎ Editar título de acción
-      </button>
-      <button onclick="closeDrawer()" class="px-4 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">
-        Listo
-      </button>
     </div>
   </aside>
 
-  <!-- EDIT MODAL -->
-  <div id="edit-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeEditModal()">
-    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-md p-5">
-      <h3 id="edit-modal-title" class="font-serif-display text-xl font-bold text-[#3D3530] mb-3">Editar celda</h3>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-[#5B4F47] mb-1">Texto</label>
-          <textarea id="edit-modal-text" rows="3" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30"></textarea>
-        </div>
-        <div id="edit-modal-stage-wrap">
-          <label class="block text-xs font-semibold text-[#5B4F47] mb-1">Etapa</label>
-          <select id="edit-modal-stage" class="w-full text-sm bg-white border border-[#D9CEC3] rounded-xl px-3 py-2 text-[#3D3530] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30">
-            <option value="M1-3">M1-3 (Meses 1-3)</option>
-            <option value="M4-6">M4-6 (Meses 4-6)</option>
-            <option value="M7-12">M7-12 (Meses 7-12)</option>
-            <option value="M13-36">M13-36 (Meses 13-36)</option>
-          </select>
-        </div>
+  <!-- Toast (sin alert()) -->
+  <div id="toast-container" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal para añadir nueva frase -->
+  <div id="add-quote-modal" class="no-print hidden fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeAddQuoteModal()">
+    <div class="bg-[#FDFBF7] border border-[#E2D9CC] rounded-3xl p-5 sm:p-6 w-full max-w-md shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-[#3D3530]">Añadir frase al Cuaderno</h3>
+        <button onclick="closeAddQuoteModal()" class="text-[#6E625A] hover:text-[#3D3530] text-lg leading-none px-1.5">×</button>
       </div>
-      <div class="mt-5 flex justify-end gap-2">
-        <button onclick="closeEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">Cancelar</button>
-        <button onclick="saveEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition">Guardar cambios</button>
+      <div>
+        <label class="block text-[11px] font-semibold text-[#6E625A] uppercase tracking-wider mb-1">Categoría</label>
+        <select id="new-quote-category" class="w-full text-xs px-3 py-2 rounded-xl bg-white border border-[#DDD4C6] text-[#3D3530] focus:outline-none focus:ring-1 focus:ring-[#8C6D3F]">
+          <option value="1. Vida espiritual">1. Vida espiritual</option>
+          <option value="2. Virtudes y carácter">2. Virtudes y carácter</option>
+          <option value="3. Vocación jurídica">3. Vocación jurídica</option>
+          <option value="4. Vida cotidiana">4. Vida cotidiana</option>
+        </select>
       </div>
-    </div>
-  </div>
-
-  <!-- DAILY JOURNAL MODAL (Bitácora de 1 línea) -->
-  <div id="journal-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeJournalModal()">
-    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-lg p-5 flex flex-col max-h-[85vh]">
-      <div class="flex items-start justify-between gap-2 mb-3">
-        <div>
-          <h3 class="font-serif-display text-lg font-bold text-[#3D3530]">Bitácora diaria en 1 línea</h3>
-          <p class="text-xs text-[#786B63]">Registra tu logro principal de cada tarde sin saturarte.</p>
-        </div>
-        <button onclick="closeJournalModal()" class="p-1 rounded-lg hover:bg-black/5 text-[#5B4F47]" aria-label="Cerrar bitácora">✕</button>
+      <div>
+        <label class="block text-[11px] font-semibold text-[#6E625A] uppercase tracking-wider mb-1">Frase o cita</label>
+        <textarea id="new-quote-text" rows="3" placeholder="Ej: «En todo amar y servir»." class="w-full text-xs px-3 py-2 rounded-xl bg-white border border-[#DDD4C6] text-[#3D3530] focus:outline-none focus:ring-1 focus:ring-[#8C6D3F]"></textarea>
       </div>
-
-      <form onsubmit="addJournalEntry(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
-        <input id="journal-entry-input" type="text" maxlength="160" placeholder="Ej: Completé la checklist de idoneidades y estudié 45m de inglés..." class="flex-1 text-xs bg-white border border-[#D9CEC3] rounded-xl px-3 py-2.5 text-[#3D3530] placeholder-[#A3958B] focus:outline-none focus:ring-2 focus:ring-[#4A3B39]/30" />
-        <button type="submit" class="px-4 py-2.5 text-xs font-semibold rounded-xl bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shrink-0">Guardar hoy</button>
-      </form>
-
-      <div id="journal-entries-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-    </div>
-  </div>
-
-  <!-- RESTORE ORIGINAL CONFIRM MODAL -->
-  <div id="reset-modal-backdrop" class="no-print fixed inset-0 bg-[#3D3530]/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4" onclick="if(event.target===this) closeResetConfirmModal()">
-    <div class="bg-[#FAF7F2] border border-[#D9CEC3] rounded-2xl shadow-2xl w-full max-w-sm p-5">
-      <h3 class="font-serif-display text-lg font-bold text-[#3D3530] mb-2">¿Restaurar plan original?</h3>
-      <p class="text-xs text-[#786B63] leading-relaxed">
-        Se restablecerán los textos, etapas y el estado de las 64 acciones a la versión inicial. Tus notas de bitácora no se borrarán.
-      </p>
-      <div class="mt-5 flex justify-end gap-2">
-        <button onclick="closeResetConfirmModal()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition">Cancelar</button>
-        <button onclick="confirmResetPlan()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#8A3B3B] hover:bg-[#702F2F] text-white transition">Sí, restaurar</button>
+      <div>
+        <label class="block text-[11px] font-semibold text-[#6E625A] uppercase tracking-wider mb-1">Autor / Fuente</label>
+        <input id="new-quote-source" type="text" placeholder="Ej: San Ignacio de Loyola" class="w-full text-xs px-3 py-2 rounded-xl bg-white border border-[#DDD4C6] text-[#3D3530] focus:outline-none focus:ring-1 focus:ring-[#8C6D3F]" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAddQuoteModal()" class="px-3.5 py-2 text-xs font-medium rounded-xl bg-[#EFE9DF] text-[#3D3530] hover:bg-[#E4DBCE] transition">Cancelar</button>
+        <button onclick="saveNewQuote()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#8C6D3F] text-white hover:bg-[#755A32] transition">Guardar frase</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'mandalart_abogada_panama_36m_v1';
-    const JOURNAL_KEY = 'mandalart_abogada_panama_journal_v1';
-    const BLOCKS_KEY  = 'mandalart_abogada_panama_blocks_v1';
+    const STORAGE_KEY = 'mandalart_unificado_amdg_2027_v1';
+    const OUTER_BLOCK_MAP = [0, 1, 2, 3, -1, 4, 5, 6, 7];
 
-    // Default structured Mandalart data with exact texts & earthy pastel palette
-    function buildDefaultData() {
+    const VIDA_STAGES = ['ALL', 'T1', 'T2', 'T3', 'T4'];
+    const CARRERA_STAGES = ['ALL', 'M1-3', 'M4-6', 'M7-12', 'M13-36'];
+
+    function makeAction(text, stage, steps) {
       return {
-        centralGoal: 'Abogada Independiente Especialista: Resp. Civil, Seguros, Datos y Ciberseguridad · Inglés B2 · Reputación y Solidez',
+        text,
+        stage,
+        completed: false,
+        steps: steps.map(s => ({ text: s, done: false }))
+      };
+    }
+
+    // Datos iniciales completos: Vida 2027 (AMDG) + Carrera 36M
+    const DEFAULT_STATE = {
+      vida: {
+        title: "Vida 2027 (AMDG)",
+        centralGoal: "Ordenar mi vida en Cristo, servir con excelencia y construir independencia y legado · AMDG 2027",
+        stages: ['T1', 'T2', 'T3', 'T4'],
         pillars: [
           {
-            id: 0,
-            name: 'Ancla de Calma y Temperamento',
-            toneName: 'Rosa empolvado',
-            colorBg: '#F6E8E7',
-            colorSoft: '#FBF3F2',
-            colorHeader: '#E9CECC',
-            colorBorder: '#DEC1BF',
-            colorAccent: '#8F5B58',
+            id: 1, name: "1. Espiritual y Vocacional", color: "#EDE7F3",
             actions: [
-              { id: '0-0', text: 'Iniciar la tarde con silencio breve', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Sentarme frente al escritorio y silenciar el teléfono por 2 minutos.', done: false },
-                { text: 'Hacer 5 respiraciones profundas antes de abrir la computadora.', done: false },
-                { text: 'Recordar mi intención tranquila para las 4 horas de trabajo.', done: false }
-              ]},
-              { id: '0-1', text: 'Elegir una sola tarea prioritaria diaria', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Escribir en un post-it la única tarea clave de la tarde.', done: false },
-                { text: 'Bloquear el primer intervalo para completarla antes de mirar correos.', done: false }
-              ]},
-              { id: '0-2', text: 'Aplicar regla de cinco minutos iniciales', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Abrir el documento o tarea aunque no sienta ganas todavía.', done: false },
-                { text: 'Activar el temporizador en 5m y comprometerme solo a empezar.', done: false },
-                { text: 'Evaluar al sonar si continúo el bloque completo.', done: false }
-              ]},
-              { id: '0-3', text: 'Publicar borradores al ochenta por ciento', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Hacer una sola revisión de claridad y ortografía.', done: false },
-                { text: 'Publicar o enviar el borrador sin caer en parálisis por perfección.', done: false }
-              ]},
-              { id: '0-4', text: 'Anotar ideas sueltas en libreta aparte', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Tener una libreta física abierta al lado del teclado.', done: false },
-                { text: 'Anotar cualquier ocurrencia en 5 segundos y volver al bloque.', done: false },
-                { text: 'Revisar esa lista solo el viernes por la tarde.', done: false }
-              ]},
-              { id: '0-5', text: 'Frenar impulsos de comprar cursos nuevos', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Anotar el curso en una lista de espera por 14 días.', done: false },
-                { text: 'Confirmar que ya terminé la formación actual antes de adquirir otra.', done: false }
-              ]},
-              { id: '0-6', text: 'Cerrar el escritorio al terminar bloques', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Guardar archivos abiertos y cerrar todas las pestañas del navegador.', done: false },
-                { text: 'Recoger papeles, despejar la mesa y apagar la luz de trabajo.', done: false }
-              ]},
-              { id: '0-7', text: 'Practicar examen breve de cierre diario', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Anotar 1 logro concreto obtenido en la tarde.', done: false },
-                { text: 'Escribir la primera tarea que abriré mañana al sentarme.', done: false }
-              ]}
+              makeAction("Orar quince minutos cada mañana", "T1", ["Despertar sin mirar el celular", "Hacer oración de ofrecimiento del día", "Meditar el Evangelio del día"]),
+              makeAction("Asistir a Misa entre semana", "T1", ["Elegir dos días fijos entre semana", "Llegar cinco minutos antes en silencio", "Ofrecer la jornada por intenciones concretas"]),
+              makeAction("Confesarme mensualmente con preparación previa", "T1", ["Agendar fecha fija cada mes", "Hacer examen de conciencia escrito", "Cumplir penitencia con gratitud"]),
+              makeAction("Leer libros de espiritualidad diez minutos", "T1", ["Elegir un solo libro espiritual a la vez", "Leer diez minutos antes de dormir", "Subrayar una frase clave"]),
+              makeAction("Hacer examen de conciencia cada noche", "T1", ["Dedicar cinco minutos antes de acostarme", "Agradecer tres bienes recibidos hoy", "Pedir perdón y propósito para mañana"]),
+              makeAction("Discernir mi vocación en silencio", "T2", ["Reservar una hora mensual de adoración", "Anotar mociones en cuaderno espiritual", "Consultar con director espiritual"]),
+              makeAction("Participar en retiro espiritual anual", "T3", ["Buscar fechas de retiro con anticipación", "Bloquear fin de semana en calendario", "Desconectar redes durante el retiro"]),
+              makeAction("Aplicar regla hacer todo por Cristo", "T1", ["Preguntar si glorifica a Dios antes de aceptar", "Rechazar actividades que dispersan", "Trabajar con excelencia ofrecida"])
             ]
           },
           {
-            id: 1,
-            name: 'Orden y Constancia Diaria',
-            toneName: 'Verde salvia',
-            colorBg: '#EAF0E8',
-            colorSoft: '#F4F7F3',
-            colorHeader: '#D4E0D1',
-            colorBorder: '#C1D1BC',
-            colorAccent: '#566E51',
+            id: 2, name: "2. Salud Física y Bienestar", color: "#E3EFE8",
             actions: [
-              { id: '1-0', text: 'Respetar horario fijo de cuatro horas', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Definir la hora exacta de inicio y cierre de lunes a viernes.', done: false },
-                { text: 'Comunicar ese bloque como horario protegido a familia y contactos.', done: false }
-              ]},
-              { id: '1-1', text: 'Dividir la tarde en bloques claros', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Asignar bloque 1 a producción jurídica, bloque 2 a clientes/gestión y bloque 3 a inglés.', done: false },
-                { text: 'Incluir descansos breves de 5-10 minutos entre cada bloque.', done: false }
-              ]},
-              { id: '1-2', text: 'Usar temporizador visual por cada bloque', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Seleccionar 25m o 45m en el temporizador superior antes de empezar.', done: false },
-                { text: 'Respetar la pausa al escuchar la campana suave.', done: false }
-              ]},
-              { id: '1-3', text: 'Planificar la semana cada viernes tarde', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Reservar los últimos 30 minutos del viernes.', done: false },
-                { text: 'Elegir los 5 objetivos prioritarios (uno por tarde) para la próxima semana.', done: false }
-              ]},
-              { id: '1-4', text: 'Mantener carpetas digitales limpias y nombradas', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Crear estructura raíz: 01_Clientes, 02_Plantillas, 03_Estudio, 04_Finanzas.', done: false },
-                { text: 'Nombrar cada archivo con formato AAAA-MM-DD_Cliente_Tema.', done: false }
-              ]},
-              { id: '1-5', text: 'Registrar avance diario en una línea', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Abrir la Bitácora al cerrar el último bloque.', done: false },
-                { text: 'Escribir fecha + una sola frase con el avance real del día.', done: false }
-              ]},
-              { id: '1-6', text: 'Depurar pendientes acumulados cada fin mes', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Revisar tareas abiertas con más de 30 días sin movimiento.', done: false },
-                { text: 'Archivar, reprogramar o descartar sin culpa lo no esencial.', done: false }
-              ]},
-              { id: '1-7', text: 'Evaluar cumplimiento trimestral y ajustar ritmo', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Revisar el % de avance global en este Mandalart.', done: false },
-                { text: 'Ajustar carga semanal de las próximas 12 semanas según energía real.', done: false }
-              ]}
+              makeAction("Dormir mínimo siete horas cada noche", "T1", ["Fijar hora límite de pantallas 9:30 p. m.", "Preparar habitación oscura y fresca", "Acostarme a la misma hora"]),
+              makeAction("Entrenar fuerza y movilidad cuatro veces", "T1", ["Realizar rutina antes de las 11:00 a. m.", "Combinar fuerza con movilidad articular", "Registrar días entrenados"]),
+              makeAction("Caminar treinta minutos al aire libre", "T1", ["Aprovechar luz solar de la mañana", "Caminar sin prisa ni distracciones", "Respirar profundo con postura erguida"]),
+              makeAction("Comer saludable de forma constante", "T1", ["Planificar menú semanal cada domingo", "Priorizar alimentos reales y proteína", "Evitar comer por ansiedad emocional"]),
+              makeAction("Beber dos litros de agua diarios", "T1", ["Tener botella visible en escritorio", "Tomar un vaso al despertar", "Evitar bebidas azucaradas"]),
+              makeAction("Realizar chequeo médico y dental anual", "T2", ["Agendar cita general y laboratorio", "Realizar limpieza dental preventiva", "Archivar resultados médicos"]),
+              makeAction("Cuidar mi postura durante el trabajo", "T1", ["Ajustar altura de silla y pantalla", "Estirar cada noventa minutos", "Evitar trabajar encorvada"]),
+              makeAction("Mantener rutina nocturna de descanso tranquilo", "T1", ["Tomar infusión o leer en papel", "Dejar ropa lista para la mañana", "Apagar luces intensas"])
             ]
           },
           {
-            id: 2,
-            name: 'Flujo de Caja Inmediato',
-            toneName: 'Arena dorado',
-            colorBg: '#F6F0E4',
-            colorSoft: '#FBF8F1',
-            colorHeader: '#E9DEC8',
-            colorBorder: '#DDD0B4',
-            colorAccent: '#826A3E',
+            id: 3, name: "3. Relaciones Familiares y Comunitarias", color: "#F7E9E1",
             actions: [
-              { id: '2-0', text: 'Armar checklist estándar para gestionar idoneidades', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Listar requisitos vigentes, copias, timbres y tasas de tramitación.', done: false },
-                { text: 'Pasar la checklist a un PDF limpio listo para enviar a clientes.', done: false }
-              ]},
-              { id: '2-1', text: 'Estandarizar requisitos de trámites municipales frecuentes', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Documentar pasos para avisos, permisos, paz y salvo y certificaciones.', done: false },
-                { text: 'Anotar tiempos estimados y oficinas exactas de presentación.', done: false }
-              ]},
-              { id: '2-2', text: 'Definir tarifas claras por paquetes administrativos', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Calcular costos operativos + valor de mi hora por cada trámite.', done: false },
-                { text: 'Armar tabla sencilla con precio base y qué incluye/no incluye.', done: false }
-              ]},
-              { id: '2-3', text: 'Crear plantillas base de poderes y solicitudes', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Redactar modelos editables de poder especial, autorización y memorial.', done: false },
-                { text: 'Guardarlas en la carpeta 02_Plantillas con campos resaltados.', done: false }
-              ]},
-              { id: '2-4', text: 'Ofrecer gestión administrativa a recién graduados', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Preparar mensaje breve y respetuoso ofreciendo el servicio de idoneidad.', done: false },
-                { text: 'Compartirlo en grupos universitarios y contactos de facultad.', done: false }
-              ]},
-              { id: '2-5', text: 'Contactar comercios locales para trámites municipales', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Hacer lista de 10 comercios o emprendedores cercanos.', done: false },
-                { text: 'Enviar propuesta breve ofreciendo apoyo ágil en permisos y trámites.', done: false }
-              ]},
-              { id: '2-6', text: 'Establecer seguimiento semanal de expedientes activos', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Llevar tabla simple con columnas: Cliente, Trámite, Estado, Próximo paso.', done: false },
-                { text: 'Enviar actualización breve cada jueves o viernes a cada cliente activo.', done: false }
-              ]},
-              { id: '2-7', text: 'Solicitar reseñas tras entregar trámites exitosos', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Enviar mensaje de agradecimiento junto con el entregable final.', done: false },
-                { text: 'Pedir un testimonio breve para usar en LinkedIn o Instagram.', done: false }
-              ]}
+              makeAction("Compartir tiempo de calidad con familia", "T1", ["Almorzar o cenar sin teléfonos", "Escuchar con atención plena", "Planear salida mensual tranquila"]),
+              makeAction("Llamar semanalmente a seres queridos cercanos", "T1", ["Elegir viernes o sábado para llamar", "Preguntar cómo están de verdad", "Evitar conversaciones apresuradas"]),
+              makeAction("Cultivar amistades alineadas con mis valores", "T1", ["Identificar amigas que suman paz y fe", "Proponer café o caminata mensual", "Cuidar reciprocidad"]),
+              makeAction("Participar activamente en comunidad parroquial", "T2", ["Integrarme a grupo apostólico o formativo", "Asistir con constancia semanal", "Servir con alegría"]),
+              makeAction("Practicar escucha activa sin interrumpir", "T1", ["Respirar antes de responder", "Validar lo que el otro expresa", "Controlar impulsividad verbal"]),
+              makeAction("Establecer límites sanos con calma firme", "T1", ["Decir no sin culpa ante abusos de tiempo", "Comunicar acuerdos con serenidad", "No ceder por presión emocional"]),
+              makeAction("Expresar gratitud sincera a quienes ayudan", "T1", ["Enviar mensaje de agradecimiento semanal", "Reconocer gestos cotidianos en casa", "Cultivar amabilidad"]),
+              makeAction("Resolver conflictos con caridad y prudencia", "T2", ["Esperar a que baje la emoción", "Dialogar en privado buscando solución", "Perdonar sin guardar rencor"])
             ]
           },
           {
-            id: 3,
-            name: 'Especialización Secuencial',
-            toneName: 'Azul pizarra suave',
-            colorBg: '#E9EEF2',
-            colorSoft: '#F3F6F9',
-            colorHeader: '#D3DEE7',
-            colorBorder: '#BCCAD6',
-            colorAccent: '#486075',
+            id: 4, name: "4. Finanzas Personales y Estabilidad", color: "#F5EEDB",
             actions: [
-              { id: '3-0', text: 'Completar formación base en Compliance corporativo', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Avanzar un módulo por semana dedicando 2 bloques fijos.', done: false },
-                { text: 'Tomar notas resumidas aplicables a pymes en Panamá.', done: false }
-              ]},
-              { id: '3-1', text: 'Redactar manual básico de prevención lavado', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Definir índice: debida diligencia, señales de alerta y reportes.', done: false },
-                { text: 'Completar el borrador base y revisarlo con normativa local vigente.', done: false }
-              ]},
-              { id: '3-2', text: 'Estudiar marco legal de Responsabilidad Civil', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Repasar artículos clave del Código Civil sobre daño y nexo causal.', done: false },
-                { text: 'Fichar 5 sentencias relevantes sobre indemnización de perjuicios.', done: false }
-              ]},
-              { id: '3-3', text: 'Analizar pólizas y reclamos de seguros', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Comparar coberturas, exclusiones y deducibles en pólizas reales.', done: false },
-                { text: 'Elaborar guía práctica de pasos ante un siniestro o rechazo.', done: false }
-              ]},
-              { id: '3-4', text: 'Dominar Ley 81 de Protección Datos', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Leer y subrayar la Ley 81 y su decreto reglamentario.', done: false },
-                { text: 'Resumir principios, derechos ARCO y obligaciones del responsable.', done: false }
-              ]},
-              { id: '3-5', text: 'Diseñar plantillas de políticas de privacidad', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Crear modelo base para sitios web, clínicas y comercios.', done: false },
-                { text: 'Incluir cláusula de consentimiento informado y contacto de derechos.', done: false }
-              ]},
-              { id: '3-6', text: 'Cursar especialización en Ciberseguridad para abogados', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Seleccionar un programa práctico enfocado en incidentes y cumplimiento.', done: false },
-                { text: 'Elaborar protocolo legal básico de respuesta ante brechas de datos.', done: false }
-              ]},
-              { id: '3-7', text: 'Integrar servicios legales de datos y ciberseguridad', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Estructurar paquete de auditoría básica + adecuación a Ley 81.', done: false },
-                { text: 'Publicar la nueva línea de servicios en mi portafolio profesional.', done: false }
-              ]}
+              makeAction("Registrar gastos personales cada semana", "T1", ["Revisar movimientos los viernes 15 min", "Clasificar gastos fijos y variables", "Detectar fugas pequeñas"]),
+              makeAction("Mantener fondo de emergencia en crecimiento", "T1", ["Separar porcentaje fijo de cada ingreso", "Guardar en cuenta intocable", "Definir meta trimestral de ahorro"]),
+              makeAction("Eliminar compras impulsivas con espera previa", "T1", ["Aplicar regla de espera 72 horas", "Preguntar si es necesidad real", "Evitar tiendas online por aburrimiento"]),
+              makeAction("Seguir presupuesto mensual claro y realista", "T1", ["Asignar topes por categoría al mes", "Revisar cumplimiento a mitad de mes", "Ajustar sin culpa"]),
+              makeAction("Evitar deudas de consumo innecesarias", "T1", ["Pagar al contado gastos cotidianos", "No financiar gustos personales", "Mantener tarjetas en cero"]),
+              makeAction("Destinar diezmo y ayuda caritativa mensual", "T1", ["Apartar porcentaje fijo al recibir ingreso", "Entregar con discreción y alegría", "Priorizar necesidades cercanas"]),
+              makeAction("Revisar metas financieras cada cierre trimestre", "T2", ["Comparar ahorro real frente a meta", "Celebrar avances logrados", "Ajustar plan del siguiente trimestre"]),
+              makeAction("Planificar metas económicas a mediano plazo", "T3", ["Definir objetivos de inversión o patrimonio", "Investigar opciones seguras", "Construir colchón de independencia"])
             ]
           },
           {
-            id: 4,
-            name: 'Habilidades Técnicas y Oratoria',
-            toneName: 'Malva humo',
-            colorBg: '#F0EBF0',
-            colorSoft: '#F8F5F8',
-            colorHeader: '#DED4DE',
-            colorBorder: '#CEC0CE',
-            colorAccent: '#6B546B',
+            id: 5, name: "5. Desarrollo Personal y Mentalidad", color: "#E4ECF2",
             actions: [
-              { id: '4-0', text: 'Grabar videos educativos cortos dos veces semana', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Escribir guion de 45-60 segundos con un consejo jurídico útil.', done: false },
-                { text: 'Grabar con luz natural en máximo 2 tomas sin sobre-editar.', done: false }
-              ]},
-              { id: '4-1', text: 'Practicar lectura en voz alta diaria', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Leer 5 minutos de un artículo jurídico cuidando ritmo y dicción.', done: false },
-                { text: 'Hacer pausas conscientes al final de cada idea.', done: false }
-              ]},
-              { id: '4-2', text: 'Aplicar estructura clara en redacción jurídica', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Usar párrafos cortos: Hecho, Norma, Análisis, Conclusión.', done: false },
-                { text: 'Eliminar frases innecesarias en cada escrito antes de enviarlo.', done: false }
-              ]},
-              { id: '4-3', text: 'Crear carpeta de cláusulas jurídicas reutilizables', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Clasificar cláusulas de confidencialidad, honorarios y terminación.', done: false },
-                { text: 'Añadir una nota breve indicando cuándo conviene usar cada una.', done: false }
-              ]},
-              { id: '4-4', text: 'Estructurar casos usando matrices de pensamiento crítico', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Separar hechos probados, argumentos contrarios y riesgos reales.', done: false },
-                { text: 'Evaluar 2 posibles estrategias antes de recomendar acción.', done: false }
-              ]},
-              { id: '4-5', text: 'Organizar métricas del despacho en hojas cálculo', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Registrar consultas recibidas, casos cerrados y tiempo invertido.', done: false },
-                { text: 'Revisar el resumen mensual para detectar qué servicio rinde mejor.', done: false }
-              ]},
-              { id: '4-6', text: 'Analizar datos de siniestros y sanciones públicas', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Recopilar casos públicos recientes de multas o siniestros en Panamá.', done: false },
-                { text: 'Extraer 3 aprendizajes preventivos para compartir con clientes.', done: false }
-              ]},
-              { id: '4-7', text: 'Preparar ponencias prácticas con apoyo visual', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Diseñar presentación limpia de máximo 12 diapositivas.', done: false },
-                { text: 'Ensayar la exposición en voz alta midiendo el tiempo total.', done: false }
-              ]}
+              makeAction("Leer doce libros formativos al año", "T1", ["Leer veinte minutos cada noche", "Elegir un libro por mes", "Anotar tres aprendizajes clave"]),
+              makeAction("Practicar enfoque profundo sin multitarea", "T1", ["Trabajar una sola actividad por bloque", "Cerrar notificaciones", "Usar temporizador Pomodoro"]),
+              makeAction("Gestionar emociones con pausa antes actuar", "T1", ["Detectar señales de saturación", "Respirar profundo diez segundos", "Responder desde la calma"]),
+              makeAction("Escribir diario de claridad mental semanal", "T1", ["Vaciar preocupaciones en papel domingos", "Ordenar prioridades de la semana", "Soltar lo que no controlo"]),
+              makeAction("Reducir consumo de redes sociales pasivas", "T1", ["Limitar uso recreativo a 20 min diarios", "Eliminar cuentas de comparación", "Usar redes solo para crear"]),
+              makeAction("Sustituir perfeccionismo por constancia diaria", "T1", ["Celebrar el avance pequeño diario", "Terminar sin perfección absoluta", "Evitar parálisis por análisis"]),
+              makeAction("Evaluar hábitos mensualmente con honestidad serena", "T2", ["Revisar qué funcionó y qué dispersó", "Corregir rumbo con suavidad", "No abandonar tras un mal día"]),
+              makeAction("Mantener orden físico en habitación y escritorio", "T1", ["Tender cama al despertar", "Dejar escritorio despejado cada tarde", "Donar objetos que no uso"])
             ]
           },
           {
-            id: 5,
-            name: 'Reputación y Red Académica',
-            toneName: 'Terracota tenue',
-            colorBg: '#F4EAE4',
-            colorSoft: '#FAF4F0',
-            colorHeader: '#E6D4C9',
-            colorBorder: '#D8C1B3',
-            colorAccent: '#8C5B42',
+            id: 6, name: "6. Proyectos y Crecimiento Creativo", color: "#F4E4EA",
             actions: [
-              { id: '5-0', text: 'Optimizar perfil profesional en LinkedIn e Instagram', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Definir titular claro con especialidad en construcción y ubicación.', done: false },
-                { text: 'Subir foto profesional cálida y enlace directo de contacto.', done: false }
-              ]},
-              { id: '5-1', text: 'Publicar carruseles prácticos sobre trámites y derechos', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Elegir una pregunta frecuente de clientes o ciudadanos.', done: false },
-                { text: 'Resumir la respuesta en 5 láminas legibles y serenas.', done: false }
-              ]},
-              { id: '5-2', text: 'Responder dudas frecuentes con guías descargables', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Crear una guía PDF de 1-2 páginas sobre un trámite clave.', done: false },
-                { text: 'Ofrecerla al final de mis publicaciones para generar confianza.', done: false }
-              ]},
-              { id: '5-3', text: 'Conectar con corredores de seguros locales', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Identificar 10 corredores o asesores activos en LinkedIn.', done: false },
-                { text: 'Interactuar con valor en sus publicaciones y presentarme cordialmente.', done: false }
-              ]},
-              { id: '5-4', text: 'Participar activamente en eventos y congresos jurídicos', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Asistir al menos a un evento o webinar relevante por mes.', done: false },
-                { text: 'Escribir un resumen corto de aprendizajes y compartirlo en redes.', done: false }
-              ]},
-              { id: '5-5', text: 'Contactar profesores y centros de investigación', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Enviar correo breve mostrando interés en sus líneas de estudio.', done: false },
-                { text: 'Proponer colaboración en artículos o revisión de casos prácticos.', done: false }
-              ]},
-              { id: '5-6', text: 'Publicar artículos jurídicos en revistas o blogs', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Redactar un artículo al trimestre sobre datos, seguros o responsabilidad civil.', done: false },
-                { text: 'Postularlo a revistas jurídicas locales o plataformas especializadas.', done: false }
-              ]},
-              { id: '5-7', text: 'Postular como ponente o docente invitada', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Preparar dos temas de charla con objetivos de aprendizaje claros.', done: false },
-                { text: 'Enviar propuesta formal a universidades, gremios o cámaras.', done: false }
-              ]}
+              makeAction("Diseñar plantillas y recursos útiles Canva", "T1", ["Dedicar bloque creativo los sábados", "Crear plantillas limpias y ordenadas", "Guardar en carpetas por tema"]),
+              makeAction("Desarrollar proyecto digital con propósito claro", "T2", ["Definir problema real que resuelve", "Diseñar estructura mínima viable", "Probar con usuarios cercanos"]),
+              makeAction("Documentar aprendizajes en cuaderno de ideas", "T1", ["Anotar ideas sin ejecutarlas de inmediato", "Revisar libreta una vez al mes", "Elegir solo una idea por trimestre"]),
+              makeAction("Publicar contenido de valor con regularidad", "T1", ["Mantener calendario editorial sencillo", "Compartir reflexiones o guías prácticas", "Priorizar calidad sobre cantidad"]),
+              makeAction("Aprender herramientas digitales que ahorren tiempo", "T2", ["Dominar automatizaciones básicas", "Aplicar lo aprendido a flujos diarios", "Evitar dispersión tecnológica"]),
+              makeAction("Crear portafolio organizado de proyectos realizados", "T3", ["Recopilar mejores diseños y guías", "Presentar resultados visualmente", "Actualizar cada trimestre"]),
+              makeAction("Colaborar en iniciativas creativas con sentido", "T3", ["Unirme a proyectos con fe y servicio", "Aportar talento organizativo", "Cumplir entregas puntualmente"]),
+              makeAction("Evaluar impacto y viabilidad cada trimestre", "T4", ["Medir satisfacción y fruto generado", "Pausar lo que no da retorno", "Escalar lo mejor"])
             ]
           },
           {
-            id: 6,
-            name: 'Salud Financiera del Despacho',
-            toneName: 'Lino topo',
-            colorBg: '#EFEBE7',
-            colorSoft: '#F8F6F4',
-            colorHeader: '#DED7D0',
-            colorBorder: '#CEC5BC',
-            colorAccent: '#695E54',
+            id: 7, name: "7. Descanso, Ocio y Recreación", color: "#E8EFE4",
             actions: [
-              { id: '6-0', text: 'Separar cuenta bancaria personal de la profesional', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Designar una cuenta exclusiva para cobros y gastos del despacho.', done: false },
-                { text: 'Asignarme una transferencia fija mensual para gastos personales.', done: false }
-              ]},
-              { id: '6-1', text: 'Separar honorarios propios de gastos de clientes', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Anotar por separado tasas, timbres y notarías reembolsables.', done: false },
-                { text: 'Nunca contar el dinero de trámites ajenos como ingreso propio.', done: false }
-              ]},
-              { id: '6-2', text: 'Registrar cada ingreso y gasto el mismo día', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Dedicar 2 minutos al final de la tarde para anotar movimientos.', done: false },
-                { text: 'Guardar foto o PDF del comprobante en la carpeta del mes.', done: false }
-              ]},
-              { id: '6-3', text: 'Calcular punto de equilibrio mensual mínimo', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Sumar costos fijos básicos del despacho + meta personal mínima.', done: false },
-                { text: 'Traducir ese monto a número de trámites o consultas al mes.', done: false }
-              ]},
-              { id: '6-4', text: 'Emitir cotizaciones y recibos formales siempre', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Usar plantilla limpia con alcance, monto y fecha de vigencia.', done: false },
-                { text: 'Emitir comprobante de pago por cada abono recibido.', done: false }
-              ]},
-              { id: '6-5', text: 'Destinar porcentaje fijo a fondo de reserva', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Definir porcentaje realista (ej. 10% a 20% de cada honorario neto).', done: false },
-                { text: 'Transferirlo a una cuenta o ahorro separado apenas se cobra.', done: false }
-              ]},
-              { id: '6-6', text: 'Reservar presupuesto mensual para formación y equipo', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Asignar un tope mensual para libros, software o cursos planificados.', done: false },
-                { text: 'Evitar compras impulsivas fuera de ese presupuesto.', done: false }
-              ]},
-              { id: '6-7', text: 'Revisar rentabilidad por servicio cada trimestre', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Comparar horas invertidas vs. ingreso neto por cada tipo de trámite.', done: false },
-                { text: 'Ajustar precios o enfocar promoción en los servicios más sostenibles.', done: false }
-              ]}
+              makeAction("Guardar domingo como día verdadero descanso", "T1", ["No trabajar los domingos", "Priorizar Misa, familia y paz", "Desconectar pantallas laborales"]),
+              makeAction("Practicar pasatiempo manual lejos de pantallas", "T1", ["Elegir actividad manual relajante", "Dedicar dos horas semanales", "Disfrutar sin exigencia"]),
+              makeAction("Hacer caminatas en naturaleza cada mes", "T1", ["Visitar parque, playa o sendero", "Contemplar creación en silencio", "Recargar energía mental"]),
+              makeAction("Disfrutar lectura recreativa sin fines productivos", "T2", ["Leer novelas o biografías inspiradoras", "Leer por puro disfrute", "Alternar con lectura técnica"]),
+              makeAction("Planificar escapadas cortas de renovación trimestral", "T2", ["Organizar paseo de un día económico", "Cambiar de ambiente físico", "Descansar mente"]),
+              makeAction("Escuchar música que inspire paz interior", "T1", ["Crear listas instrumental o sacra", "Usar música suave en transiciones", "Evitar ruido estridente"]),
+              makeAction("Celebrar pequeños logros con recompensas sanas", "T1", ["Reconocer metas cumplidas al mes", "Disfrutar café especial o paseo", "Fomentar motivación positiva"]),
+              makeAction("Desconectar dispositivos una hora antes dormir", "T1", ["Dejar teléfono fuera de la cama", "Evitar noticias antes de dormir", "Proteger calidad del sueño"])
             ]
           },
           {
-            id: 7,
-            name: 'Inglés de Cero a B2',
-            toneName: 'Verde eucalipto',
-            colorBg: '#E8F0ED',
-            colorSoft: '#F3F7F5',
-            colorHeader: '#CFE0D9',
-            colorBorder: '#BAD0C7',
-            colorAccent: '#466B5E',
+            id: 8, name: "8. Impacto, Generosidad y Servicio", color: "#EFECE6",
             actions: [
-              { id: '7-0', text: 'Completar cuarenta y cinco minutos diarios estudio', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Reservar un bloque fijo cada tarde usando el temporizador de 45m.', done: false },
-                { text: 'Marcar la racha en mi registro diario al terminar.', done: false }
-              ]},
-              { id: '7-1', text: 'Dominar vocabulario base y estructuras A1', stage: 'M1-3', done: false, inProgress: false, steps: [
-                { text: 'Aprender 10 palabras frecuentes al día con ejemplos en oración.', done: false },
-                { text: 'Practicar presente simple, preguntas y presentaciones básicas.', done: false }
-              ]},
-              { id: '7-2', text: 'Consolidar gramática funcional y comprensión A2', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Dominar pasado simple, futuro básico y conectores comunes.', done: false },
-                { text: 'Completar lecturas cortas graduadas respondiendo 3 preguntas.', done: false }
-              ]},
-              { id: '7-3', text: 'Escuchar audios en inglés quince minutos diarios', stage: 'M4-6', done: false, inProgress: false, steps: [
-                { text: 'Elegir podcasts lentos o videos con subtítulos en inglés.', done: false },
-                { text: 'Repetir en voz alta 3 frases útiles del audio.', done: false }
-              ]},
-              { id: '7-4', text: 'Practicar conversación guiada dos veces semana', stage: 'M7-12', done: false, inProgress: false, steps: [
-                { text: 'Agendar sesiones con tutor o compañero de intercambio.', done: false },
-                { text: 'Anotar 5 correcciones clave después de cada conversación.', done: false }
-              ]},
-              { id: '7-5', text: 'Incorporar glosario básico de inglés jurídico', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Recopilar términos esenciales de contratos, seguros y privacidad.', done: false },
-                { text: 'Crear tarjetas digitales (flashcards) para repaso semanal.', done: false }
-              ]},
-              { id: '7-6', text: 'Leer artículos técnicos de privacidad en inglés', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Leer 1 artículo corto por semana sobre GDPR o ciberseguridad.', done: false },
-                { text: 'Resumir la idea principal en 3 líneas en español e inglés.', done: false }
-              ]},
-              { id: '7-7', text: 'Certificar o validar nivel B2 alcanzado', stage: 'M13-36', done: false, inProgress: false, steps: [
-                { text: 'Hacer un examen simulacro para confirmar puntaje B2.', done: false },
-                { text: 'Presentar la prueba oficial y añadir el certificado a LinkedIn.', done: false }
-              ]}
+              makeAction("Realizar obra de misericordia cada mes", "T1", ["Visitar enfermos o apoyar familia necesitada", "Hacerlo con humildad y discreción", "Dar tiempo de calidad"]),
+              makeAction("Colaborar en apostolado o voluntariado local", "T2", ["Identificar necesidad en parroquia o comunidad", "Comprometer horas fijas mensuales", "Servir con constancia"]),
+              makeAction("Compartir conocimientos gratuitamente con quien necesita", "T1", ["Orientar a jóvenes en dudas básicas", "Escuchar con empatía", "No buscar reconocimiento"]),
+              makeAction("Donar ropa y objetos en buen estado", "T2", ["Revisar clóset y librero cada semestre", "Seleccionar artículos útiles", "Entregar a obras caritativas"]),
+              makeAction("Apoyar causas sociales con aporte periódico", "T2", ["Elegir obra social confiable", "Destinar aporte mensual fijo", "Orar por esa obra"]),
+              makeAction("Mentorizar o animar a mujeres jóvenes", "T3", ["Compartir experiencias de orden y fe", "Ofrecer consejo prudente", "Motivar su crecimiento"]),
+              makeAction("Evangelizar con ejemplo coherente y alegría", "T1", ["Vivir paciencia y caridad cotidiana", "Dar razón de mi fe con mansedumbre", "Evitar discusiones estériles"]),
+              makeAction("Revisar legado espiritual y humano anual", "T4", ["Evaluar en diciembre cómo serví", "Agradecer frutos del año", "Trazar propósito para 2028"])
             ]
           }
         ]
-      };
-    }
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.pillars) && parsed.pillars.length === 8) {
-            return parsed;
+      },
+      carrera: {
+        title: "Carrera 36M · Abogada Independiente",
+        centralGoal: "Abogada Independiente Especialista: Resp. Civil, Seguros, Datos y Ciberseguridad · Inglés B2 · Reputación y Solidez",
+        stages: ['M1-3', 'M4-6', 'M7-12', 'M13-36'],
+        pillars: [
+          {
+            id: 1, name: "1. Ancla de Calma y Temperamento", color: "#F2E2E0", // Rosa empolvado
+            actions: [
+              makeAction("Iniciar la tarde con silencio breve", "M1-3", ["Cerrar puerta y silenciar alertas", "Respirar profundo cinco minutos", "Encomendar el trabajo profesional"]),
+              makeAction("Elegir una sola tarea prioritaria diaria", "M1-3", ["Anotar la meta clave en papel", "Completarla antes de abrir extras", "Evitar saltar entre temas"]),
+              makeAction("Aplicar regla de cinco minutos iniciales", "M1-3", ["Abrir el documento sin juzgar", "Trabajar cinco minutos seguidos", "Continuar aprovechando el impulso"]),
+              makeAction("Publicar borradores al ochenta por ciento", "M4-6", ["Fijar hora límite de revisión", "Evitar reescribir por miedo", "Publicar y mejorar en marcha"]),
+              makeAction("Anotar ideas sueltas en libreta aparte", "M1-3", ["Dejar libreta junto al teclado", "Escribir ocurrencias sin ejecutarlas", "Revisarlas solo los viernes"]),
+              makeAction("Frenar impulsos de comprar cursos nuevos", "M1-3", ["Aplicar lista de espera de 30 días", "Terminar formación activa primero", "Preguntar si suma a la etapa actual"]),
+              makeAction("Cerrar el escritorio al terminar bloques", "M1-3", ["Guardar pestañas y documentos", "Apagar pantalla a las 6:00 p. m.", "Dejar libreta lista para mañana"]),
+              makeAction("Practicar examen breve de cierre diario", "M1-3", ["Anotar un logro concreto del día", "Identificar una distracción a evitar", "Soltar pendientes con paz"])
+            ]
+          },
+          {
+            id: 2, name: "2. Orden y Constancia Diaria", color: "#E2EAE4", // Salvia
+            actions: [
+              makeAction("Respetar horario fijo de cuatro horas", "M1-3", ["Reservar 2:00 p. m. a 6:00 p. m.", "Comunicar disponibilidad en casa", "Evitar recados en ese bloque"]),
+              makeAction("Dividir la tarde en bloques claros", "M1-3", ["90m Caja y trámites", "90m Especialización y habilidades", "45m Inglés + 15m cierre"]),
+              makeAction("Usar temporizador visual por cada bloque", "M1-3", ["Usar Pomodoro superior en 90m o 45m", "Trabajar hasta que suene la campana", "Tomar pausa breve de estiramiento"]),
+              makeAction("Planificar la semana cada viernes tarde", "M1-3", ["Revisar expedientes pendientes", "Asignar bloques de la próxima semana", "Dejar escritorio despejado"]),
+              makeAction("Mantener carpetas digitales limpias y nombradas", "M1-3", ["Usar formato Año-Mes-Cliente-Asunto", "No dejar archivos sueltos en Escritorio", "Respaldar en nube semanalmente"]),
+              makeAction("Registrar avance diario en una línea", "M1-3", ["Anotar fecha y entregable logrado", "Usar bitácora simple en texto", "Revisar progreso cada mes"]),
+              makeAction("Depurar pendientes acumulados cada fin mes", "M4-6", ["Eliminar tareas que perdieron valor", "Delegar o posponer con criterio", "Simplificar lista activa"]),
+              makeAction("Evaluar cumplimiento trimestral y ajustar ritmo", "M4-6", ["Medir horas reales de enfoque", "Ajustar carga sin culpa", "Renovar metas de la siguiente etapa"])
+            ]
+          },
+          {
+            id: 3, name: "3. Flujo de Caja Inmediato", color: "#F2E9D8", // Arena dorado
+            actions: [
+              makeAction("Armar checklist estándar para gestionar idoneidades", "M1-3", ["Listar documentos y timbres requeridos", "Ordenar pasos ante CSJ en Panamá", "Guardar plantilla lista para usar"]),
+              makeAction("Estandarizar requisitos de trámites municipales frecuentes", "M1-3", ["Recopilar requisitos por municipio", "Anotar tiempos y costos aproximados", "Actualizar tabla de referencia"]),
+              makeAction("Definir tarifas claras por paquetes administrativos", "M1-3", ["Calcular costo de tiempo y traslados", "Fijar precio por paquete cerrado", "Separar honorarios de tasas"]),
+              makeAction("Crear plantillas base de poderes y solicitudes", "M1-3", ["Redactar modelos limpios y revisados", "Usar campos resaltados para editar", "Guardar en carpeta Plantillas"]),
+              makeAction("Ofrecer gestión administrativa a recién graduados", "M1-3", ["Redactar mensaje breve de servicio", "Compartir en grupos jurídicos locales", "Dar seguimiento amable a interesados"]),
+              makeAction("Contactar comercios locales para trámites municipales", "M4-6", ["Hacer lista de 15 comercios cercanos", "Ofrecer apoyo en avisos y permisos", "Dejar tarjeta o contacto digital"]),
+              makeAction("Establecer seguimiento semanal de expedientes activos", "M1-3", ["Revisar estado cada lunes o jueves", "Enviar breve actualización al cliente", "Anticipar vencimientos"]),
+              makeAction("Solicitar reseñas tras entregar trámites exitosos", "M4-6", ["Enviar enlace o mensaje de gratitud", "Pedir testimonio breve de servicio", "Archivar reseñas para portafolio"])
+            ]
+          },
+          {
+            id: 4, name: "4. Especialización Secuencial", color: "#E1E7ED", // Azul pizarra
+            actions: [
+              makeAction("Completar formación base en Compliance corporativo", "M1-3", ["Elegir un curso o guía base", "Estudiar en bloques de 90 minutos", "Resumir conceptos clave en fichas"]),
+              makeAction("Redactar manual básico de prevención lavado", "M4-6", ["Estructurar políticas de debida diligencia", "Adaptar a normativa panameña", "Guardar versión modelo"]),
+              makeAction("Estudiar marco legal de Responsabilidad Civil", "M7-12", ["Analizar jurisprudencia relevante local", "Elaborar mapa de tipos de daño", "Documentar casos prácticos"]),
+              makeAction("Analizar pólizas y reclamos de seguros", "M7-12", ["Leer condiciones generales de pólizas", "Identificar exclusiones frecuentes", "Crear checklist de revisión"]),
+              makeAction("Dominar Ley 81 de Protección Datos", "M13-36", ["Estudiar ley y decreto reglamentario", "Anotar obligaciones de responsables", "Revisar sanciones y casos"]),
+              makeAction("Diseñar plantillas de políticas de privacidad", "M13-36", ["Crear aviso de privacidad para web", "Redactar cláusula de consentimiento", "Validar cumplimiento Ley 81"]),
+              makeAction("Cursar especialización en Ciberseguridad para abogados", "M13-36", ["Seleccionar programa práctico confiable", "Aprender respuesta ante incidentes", "Conectar riesgo técnico y legal"]),
+              makeAction("Integrar servicios legales de datos y ciberseguridad", "M13-36", ["Definir paquete de diagnóstico inicial", "Preparar propuesta para pymes", "Lanzar servicio estructurado"])
+            ]
+          },
+          {
+            id: 5, name: "5. Habilidades Técnicas y Oratoria", color: "#EAE4EC", // Malva humo
+            actions: [
+              makeAction("Grabar videos educativos cortos dos veces semana", "M1-3", ["Escribir guion de tres puntos", "Grabar con luz natural sin exceso de tomas", "Revisar dicción y postura"]),
+              makeAction("Practicar lectura en voz alta diaria", "M1-3", ["Leer cinco minutos texto jurídico", "Cuidar pausas y entonación", "Mejorar fluidez verbal"]),
+              makeAction("Aplicar estructura clara en redacción jurídica", "M1-3", ["Ir directo al problema y conclusión", "Usar párrafos cortos y subtítulos", "Eliminar relleno innecesario"]),
+              makeAction("Crear carpeta de cláusulas jurídicas reutilizables", "M4-6", ["Clasificar cláusulas por contrato", "Depurar redacción ambigua", "Actualizar con cada caso real"]),
+              makeAction("Estructurar casos usando matrices de pensamiento crítico", "M7-12", ["Separar hechos, norma y riesgos", "Listar escenarios favorables y adversos", "Tomar notas visuales"]),
+              makeAction("Organizar métricas del despacho en hojas cálculo", "M4-6", ["Registrar consultas, cierres y tiempos", "Usar fórmulas simples de suma", "Revisar tendencias al mes"]),
+              makeAction("Analizar datos de siniestros y sanciones públicas", "M13-36", ["Recopilar resoluciones públicas", "Resumir tendencias en gráficos", "Usar hallazgos en artículos"]),
+              makeAction("Preparar ponencias prácticas con apoyo visual", "M13-36", ["Diseñar diapositivas limpias con poco texto", "Ensayar tiempo con cronómetro", "Incluir ejemplo real"])
+            ]
+          },
+          {
+            id: 6, name: "6. Reputación y Red Académica", color: "#F1E3DB", // Terracota suave
+            actions: [
+              makeAction("Optimizar perfil profesional en LinkedIn e Instagram", "M1-3", ["Escribir titular claro de especialidad", "Subir foto luminosa y serena", "Dejar enlace directo de contacto"]),
+              makeAction("Publicar carruseles prácticos sobre trámites y derechos", "M1-3", ["Responder una duda real por post", "Usar diseño limpio y legible", "Publicar con constancia semanal"]),
+              makeAction("Responder dudas frecuentes con guías descargables", "M4-6", ["Crear PDF breve de una página", "Ofrecerlo a clientes potenciales", "Recopilar correos con permiso"]),
+              makeAction("Conectar con corredores de seguros locales", "M7-12", ["Identificar cinco corredores de confianza", "Proponer café o charla de colaboración", "Compartir contenido útil"]),
+              makeAction("Participar activamente en eventos y congresos jurídicos", "M7-12", ["Elegir dos eventos clave al semestre", "Asistir con preguntas preparadas", "Saludar y seguir en LinkedIn"]),
+              makeAction("Contactar profesores y centros de investigación", "M13-36", ["Escribir correo breve y respetuoso", "Proponer apoyo en investigación", "Mantener relación académica"]),
+              makeAction("Publicar artículos jurídicos en revistas o blogs", "M13-36", ["Elegir tema práctico de nicho", "Redactar borrador claro con citas", "Enviar a revisión editorial"]),
+              makeAction("Postular como ponente o docente invitada", "M13-36", ["Preparar perfil breve de temas", "Enviar propuesta a universidades", "Documentar cada participación"])
+            ]
+          },
+          {
+            id: 7, name: "7. Salud Financiera del Despacho", color: "#EFEAE1", // Lino cálido
+            actions: [
+              makeAction("Separar cuenta bancaria personal de la profesional", "M1-3", ["Abrir cuenta exclusiva de ingresos", "No mezclar compras personales", "Facilitar control contable"]),
+              makeAction("Separar honorarios propios de gastos de clientes", "M1-3", ["Cobrar tasas e impuestos aparte", "Registrar reembolsos en fila distinta", "Proteger el ingreso neto"]),
+              makeAction("Registrar cada ingreso y gasto el mismo día", "M1-3", ["Guardar comprobante digital al instante", "Anotar monto y categoría", "Evitar acumular recibos"]),
+              makeAction("Calcular punto de equilibrio mensual mínimo", "M1-3", ["Sumar costos fijos profesionales", "Definir cuántos trámites se requieren", "Tener meta clara sin ansiedad"]),
+              makeAction("Emitir cotizaciones y recibos formales siempre", "M1-3", ["Usar plantilla profesional con alcance", "Especificar forma y fecha de pago", "Entregar recibo al cobrar"]),
+              makeAction("Destinar porcentaje fijo a fondo de reserva", "M4-6", ["Apartar porcentaje de cada honorario", "Cubrir meses de bajo movimiento", "No tocar salvo emergencia"]),
+              makeAction("Reservar presupuesto mensual para formación y equipo", "M7-12", ["Asignar monto pequeño y constante", "Ahorrar para renovaciones o cursos", "Invertir con retorno claro"]),
+              makeAction("Revisar rentabilidad por servicio cada trimestre", "M7-12", ["Comparar horas invertidas vs. ingreso", "Priorizar servicios más rentables", "Ajustar tarifas si corresponde"])
+            ]
+          },
+          {
+            id: 8, name: "8. Inglés de Cero a B2", color: "#E3ECE8", // Eucalipto suave
+            actions: [
+              makeAction("Completar cuarenta y cinco minutos diarios estudio", "M1-3", ["Proteger bloque final de la tarde", "Usar temporizador en 45m", "Estudiar sin interrupciones"]),
+              makeAction("Dominar vocabulario base y estructuras A1", "M1-3", ["Aprender diez palabras útiles al día", "Repasar verbos esenciales", "Formar frases cortas habladas"]),
+              makeAction("Consolidar gramática funcional y comprensión A2", "M4-6", ["Practicar tiempos pasados y futuros", "Hacer ejercicios breves diarios", "Leer textos cortos adaptados"]),
+              makeAction("Escuchar audios en inglés quince minutos diarios", "M4-6", ["Usar podcasts o noticias lentas", "Escuchar durante caminatas o descansos", "Anotar expresiones nuevas"]),
+              makeAction("Practicar conversación guiada dos veces semana", "M7-12", ["Agendar sesiones con tutor o app", "Hablar sin miedo a equivocarme", "Grabar notas de voz breves"]),
+              makeAction("Incorporar glosario básico de inglés jurídico", "M13-36", ["Traducir términos de contratos y datos", "Crear tarjetas de repaso", "Usar en frases reales"]),
+              makeAction("Leer artículos técnicos de privacidad en inglés", "M13-36", ["Seleccionar un artículo semanal", "Resumir tres ideas en español", "Subrayar conectores útiles"]),
+              makeAction("Certificar o validar nivel B2 alcanzado", "M13-36", ["Realizar examen diagnóstico", "Reforzar áreas débiles", "Presentar prueba formal B2"])
+            ]
           }
-        }
-      } catch (e) {
-        console.warn('No se pudo leer localStorage, usando datos iniciales.', e);
-      }
-      return buildDefaultData();
-    }
-
-    function loadJournal() {
-      try {
-        const saved = localStorage.getItem(JOURNAL_KEY);
-        return saved ? JSON.parse(saved) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveJournal() {
-      try {
-        localStorage.setItem(JOURNAL_KEY, JSON.stringify(state.journal));
-      } catch (e) {
-        console.warn('No se pudo guardar la bitácora.', e);
-      }
-    }
-
-    function todayISO() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
-    function loadBlocksToday() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(BLOCKS_KEY) || '{}');
-        if (saved.date === todayISO() && typeof saved.count === 'number') {
-          return saved.count;
-        }
-      } catch (e) {}
-      return 0;
-    }
-
-    function incrementBlocksToday() {
-      state.blocksToday++;
-      try {
-        localStorage.setItem(BLOCKS_KEY, JSON.stringify({ date: todayISO(), count: state.blocksToday }));
-      } catch (e) {}
-      updateBlocksUI();
-    }
-
-    function updateBlocksUI() {
-      const badge = document.getElementById('today-blocks-badge');
-      if (badge) badge.textContent = `Hoy: ${state.blocksToday}`;
-    }
-
-    // App State
-    let state = {
-      data: loadState(),
-      journal: loadJournal(),
-      blocksToday: loadBlocksToday(),
-      activeFocusActionId: null,
-      viewMode: 'grid',         // 'grid' | 'focus'
-      activeFocusPillar: 0,     // 0..7
-      stageFilter: 'ALL',       // 'ALL' | 'M1-3' | 'M4-6' | 'M7-12' | 'M13-36'
-      editMode: false,
-      todayHighlights: [],
-      drawerActionId: null,
-      editTarget: null
+        ]
+      },
+      today: {
+        morningAnchors: [
+          { text: "Oración de 15 minutos y ofrecimiento del día", done: false },
+          { text: "Entrenamiento de fuerza / caminata al aire libre", done: false },
+          { text: "Tareas del hogar en orden y calma", done: false }
+        ],
+        afternoonBlocks: [
+          { text: "5 min · Silencio breve y calma inicial", done: false },
+          { text: "90 min · Caja, trámites y expedientes", done: false },
+          { text: "90 min · Especialización y habilidades", done: false },
+          { text: "45 min · Inglés diario", done: false },
+          { text: "15 min · Cierre, orden y bitácora", done: false }
+        ],
+        nightAnchors: [
+          { text: "Tiempo en familia sin pantallas", done: false },
+          { text: "Lectura formativa o recreativa (20 min)", done: false },
+          { text: "Examen de conciencia (5 min)", done: false },
+          { text: "Pantallas fuera a las 9:30 p. m.", done: false }
+        ],
+        activeCareerStage: 'M1-3',
+        suggestedMorning: null,   // { pIdx, aIdx } de Vida (Pilares 0, 1, 3)
+        suggestedAfternoon: [],   // [{ pIdx, aIdx }, { pIdx, aIdx }] de Carrera
+        suggestedNight: null      // { pIdx, aIdx } de Vida (Pilares 2, 4, 5, 6, 7)
+      },
+      customQuotes: [] // Citas añadidas por la usuaria (respaldadas en localStorage y JSON)
     };
 
-    function saveState() {
+    // Base de datos exacta de Frases de los Santos y Días Difíciles
+    const QUOTE_CATEGORIES = [
+      'Todas',
+      '1. Vida espiritual',
+      '2. Virtudes y carácter',
+      '3. Vocación jurídica',
+      '4. Vida cotidiana'
+    ];
+
+    const BASE_QUOTES = [
+      // 1. Vida espiritual
+      { category: '1. Vida espiritual', text: '«Nada anteponer al amor de Cristo».', source: 'San Benito, Regla, cap. 4, 21.' },
+      { category: '1. Vida espiritual', text: '«En todo amar y servir».', source: 'San Ignacio de Loyola, Ejercicios Espirituales, principio y fundamento.' },
+      { category: '1. Vida espiritual', text: '«Tomad, Señor, y recibid toda mi libertad, mi memoria, mi entendimiento y toda mi voluntad».', source: 'San Ignacio de Loyola, Ejercicios Espirituales, 234.' },
+      { category: '1. Vida espiritual', text: '«No es otra cosa oración mental, a mi parecer, sino tratar de amistad, estando muchas veces tratando a solas con quien sabemos nos ama».', source: 'Santa Teresa de Jesús, Libro de la Vida, 8, 5.' },
+      { category: '1. Vida espiritual', text: '«Donde no hay amor, pon amor y sacarás amor».', source: 'San Juan de la Cruz, máxima tradicionalmente atribuida.' },
+      { category: '1. Vida espiritual', text: '«Quien reza se salva; quien no reza se condena».', source: 'San Alfonso María de Ligorio, síntesis de su enseñanza sobre la oración.' },
+      { category: '1. Vida espiritual', text: '«En tiempo de desolación nunca hacer mudanza».', source: 'San Ignacio de Loyola, Ejercicios Espirituales, 318.' },
+      { category: '1. Vida espiritual', text: '«Dios mío, ven en mi auxilio; Señor, date prisa en socorrerme».', source: 'Salmo 69, 2.' },
+      // 2. Virtudes y carácter
+      { category: '2. Virtudes y carácter', text: '«Una grande y muy determinada determinación de no parar hasta llegar».', source: 'Santa Teresa de Jesús, Camino de perfección, 21, 2.' },
+      { category: '2. Virtudes y carácter', text: '«Ahora mismo, ya voy; déjame un poco».', source: 'San Agustín, Confesiones, VIII, 5.' },
+      { category: '2. Virtudes y carácter', text: '«Si cada año extirpásemos un vicio, pronto seríamos perfectos».', source: 'Imitación de Cristo, I, 11.' },
+      { category: '2. Virtudes y carácter', text: '«Olvidando lo que queda atrás y lanzándome a lo que está por delante, corro hacia la meta».', source: 'Filipenses 3, 13-14.' },
+      { category: '2. Virtudes y carácter', text: '«Estad firmes e inconmovibles, progresando siempre en la obra del Señor».', source: '1 Corintios 15, 58.' },
+      { category: '2. Virtudes y carácter', text: '«Ve, perezoso, a la hormiga, observa sus caminos y sé sabio».', source: 'Proverbios 6, 6.' },
+      { category: '2. Virtudes y carácter', text: '«La paciencia todo lo alcanza».', source: 'Santa Teresa de Jesús, poema Nada te turbe.' },
+      { category: '2. Virtudes y carácter', text: '«La diligencia exige comenzar y perseverar en el bien, sin dejarse dominar por la pereza ni por la búsqueda de comodidad».', source: 'Enseñanza espiritual sobre la virtud de la diligencia.' },
+      { category: '2. Virtudes y carácter', text: '«La prudencia no consiste en pensar indefinidamente, sino en deliberar rectamente y elegir los medios adecuados para obrar bien».', source: 'Santo Tomás de Aquino, Suma Teológica, II-II, cuestiones 47-56.' },
+      { category: '2. Virtudes y carácter', text: '«La acedia es una tristeza ante el bien espiritual que puede llevar a rechazar o aplazar aquello que conduce al bien».', source: 'Santo Tomás de Aquino, Suma Teológica, II-II, cuestión 35.' },
+      // 3. Vocación jurídica
+      { category: '3. Vocación jurídica', text: '«Advocatus et non latro, res miranda populo».', source: 'Máxima tradicional asociada a San Ivo.' },
+      { category: '3. Vocación jurídica', text: '«La ley debe estudiarse con rigor, aplicarse con justicia y utilizarse al servicio de la verdad».', source: 'Síntesis de la tradición jurídica y moral de San Raimundo de Peñafort.' },
+      { category: '3. Vocación jurídica', text: '«La defensa de la verdad requiere sabiduría, firmeza y fortaleza ante la presión».', source: 'Enseñanza inspirada en la tradición de Santa Catalina de Alejandría.' },
+      { category: '3. Vocación jurídica', text: '«La justicia exige dar a cada uno lo que le corresponde».', source: 'Santo Tomás de Aquino, Suma Teológica, II-II, cuestión 58.' },
+      { category: '3. Vocación jurídica', text: '«La conciencia no debe sacrificarse por conveniencia, reconocimiento o beneficio temporal».', source: 'Enseñanza inspirada en Santo Tomás Moro.' },
+      { category: '3. Vocación jurídica', text: '«El ejercicio de la profesión debe realizarse con rectitud de intención, responsabilidad y honestidad».', source: 'Aplicación de la doctrina moral de San Alfonso María de Ligorio.' },
+      { category: '3. Vocación jurídica', text: '«Todo cuanto hagáis, de palabra o de obra, hacedlo todo en nombre del Señor Jesús».', source: 'Colosenses 3, 17.' },
+      { category: '3. Vocación jurídica', text: '«Todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres».', source: 'Colosenses 3, 23.' },
+      // 4. Vida cotidiana
+      { category: '4. Vida cotidiana', text: '«Encomienda al Señor tus obras, y tus proyectos se realizarán».', source: 'Proverbios 16, 3.' },
+      { category: '4. Vida cotidiana', text: '«No os inquietéis por cosa alguna».', source: 'Filipenses 4, 6.' },
+      { category: '4. Vida cotidiana', text: '«Descargad en Él todas vuestras preocupaciones, porque Él cuida de vosotros».', source: '1 Pedro 5, 7.' },
+      { category: '4. Vida cotidiana', text: '«Venid a mí todos los que estáis cansados y agobiados, y yo os aliviaré».', source: 'Mateo 11, 28.' },
+      { category: '4. Vida cotidiana', text: '«Si el Señor no construye la casa, en vano se cansan los albañiles».', source: 'Salmo 126 (127), 1.' },
+      { category: '4. Vida cotidiana', text: '«Si el Señor quiere, viviremos y haremos esto o aquello».', source: 'Santiago 4, 15.' },
+      { category: '4. Vida cotidiana', text: '«Honrar y cuidar a los padres es una responsabilidad que no debe olvidarse con el paso del tiempo».', source: 'Eclesiástico 3, 12-14.' },
+      { category: '4. Vida cotidiana', text: '«La preocupación por el mañana no debe impedir cumplir fielmente el deber de hoy».', source: 'Aplicación de Mateo 6, 34.' },
+      { category: '4. Vida cotidiana', text: '«La administración de los bienes exige prudencia, responsabilidad y moderación».', source: 'Síntesis de la enseñanza moral cristiana sobre la virtud de la prudencia.' },
+      { category: '4. Vida cotidiana', text: '«La caridad debe comenzar por quienes Dios ha puesto cerca de nosotros y por los deberes cotidianos que tenemos a nuestro cargo».', source: 'Aplicación de la doctrina cristiana sobre la caridad.' }
+    ];
+
+    const DIFFICULT_DAYS_QUOTES = [
+      { label: 'Cuando postergue', text: '«Ahora mismo, ya voy; déjame un poco».', source: 'San Agustín.' },
+      { label: 'Cuando me cueste orar', text: '«Dios mío, ven en mi auxilio».', source: 'Salmo 69, 2.' },
+      { label: 'Cuando sienta desánimo', text: '«¿Por qué te abates, alma mía, y te turbas dentro de mí? Espera en Dios».', source: 'Salmo 42, 6.' },
+      { label: 'Cuando tenga miedo al futuro', text: '«Descargad en Él todas vuestras preocupaciones».', source: '1 Pedro 5, 7.' },
+      { label: 'Cuando cometa un error', text: '«Olvidando lo que queda atrás y lanzándome a lo que está por delante».', source: 'Filipenses 3, 13.' },
+      { label: 'Cuando me falte constancia', text: '«Una grande y muy determinada determinación de no parar hasta llegar».', source: 'Santa Teresa de Jesús.' },
+      { label: 'Cuando deba tomar una decisión', text: '«Pide prudencia, considera las consecuencias y no decidas bajo el dominio del temor o del impulso».', source: 'Regla de prudencia.' },
+      { label: 'Cuando el trabajo parezca pequeño', text: '«Hazlo con rectitud de intención y ofrécelo a Dios».', source: 'Regla de intención recta.' }
+    ];
+
+    let quoteUI = {
+      activeCategory: 'Todas',
+      currentQuote: null,
+      difficultLabel: null
+    };
+
+    let appState = loadAppState();
+    let ui = {
+      activeTab: 'today', // 'today' | 'vida' | 'carrera'
+      boardViewMode: 'grid', // 'grid' | 'focus'
+      focusPillarIndex: 0,
+      stageFilter: 'ALL',
+      editMode: false,
+      highlightedToday: [],
+      drawer: null // { board: 'vida'|'carrera', pIdx, aIdx }
+    };
+
+    function loadAppState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
-      } catch (e) {
-        console.warn('No se pudo guardar en localStorage.', e);
-      }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.customQuotes)) parsed.customQuotes = [];
+          return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateDualProgress();
     }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0');
-      t.classList.add('opacity-100');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        t.classList.remove('opacity-100');
-        t.classList.add('opacity-0');
-      }, 2800);
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-[#3D3530] text-[#FAF7F2] text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-all duration-300 opacity-0 translate-y-2';
+      el.textContent = msg;
+      c.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2700);
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // Stage badge styles
-    function getStageBadgeClass(stage) {
-      switch (stage) {
-        case 'M1-3':   return 'bg-[#FFFFFF]/80 text-[#6F4E4B] border-[#DEC5C2]';
-        case 'M4-6':   return 'bg-[#FFFFFF]/80 text-[#4E634A] border-[#C6D4C2]';
-        case 'M7-12':  return 'bg-[#FFFFFF]/80 text-[#735D36] border-[#DDD0B6]';
-        case 'M13-36': return 'bg-[#FFFFFF]/80 text-[#43566B] border-[#C2CFD9]';
-        default:       return 'bg-white text-[#5B4F47] border-[#D9CEC3]';
-      }
-    }
-
-    // Find action reference by ID
-    function getActionRef(actionId) {
-      for (const pillar of state.data.pillars) {
-        const action = pillar.actions.find(a => a.id === actionId);
-        if (action) return { pillar, action };
-      }
-      return null;
-    }
-
-    // Progress calculation
-    function updateProgressUI() {
-      let done = 0;
-      let total = 0;
-      const stages = {
-        'M1-3':   { done: 0, total: 0 },
-        'M4-6':   { done: 0, total: 0 },
-        'M7-12':  { done: 0, total: 0 },
-        'M13-36': { done: 0, total: 0 }
+    // Progreso Dual
+    function updateDualProgress() {
+      const calc = (boardKey) => {
+        let done = 0;
+        appState[boardKey].pillars.forEach(p => p.actions.forEach(a => { if (a.completed) done++; }));
+        return done;
       };
-      state.data.pillars.forEach(p => {
-        p.actions.forEach(a => {
-          total++;
-          if (a.done) done++;
-          if (stages[a.stage]) {
-            stages[a.stage].total++;
-            if (a.done) stages[a.stage].done++;
+      const vDone = calc('vida');
+      const cDone = calc('carrera');
+      const vPct = Math.round((vDone / 64) * 100);
+      const cPct = Math.round((cDone / 64) * 100);
+
+      document.getElementById('vida-progress-bar').style.width = `${vPct}%`;
+      document.getElementById('vida-progress-text').textContent = `${vDone}/64 (${vPct}%)`;
+      document.getElementById('carrera-progress-bar').style.width = `${cPct}%`;
+      document.getElementById('carrera-progress-text').textContent = `${cDone}/64 (${cPct}%)`;
+
+      const pEl = document.getElementById('print-progress');
+      if (pEl) pEl.textContent = `Vida 2027: ${vDone}/64 · Carrera 36M: ${cDone}/64`;
+    }
+
+    // Navegación de Pestañas
+    function switchTab(tab) {
+      ui.activeTab = tab;
+      ui.stageFilter = 'ALL';
+      ui.highlightedToday = [];
+
+      ['today', 'vida', 'carrera'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#3D3530] shadow-sm transition flex items-center gap-1.5';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl text-[#6A5E56] hover:text-[#3D3530] transition flex items-center gap-1.5';
+        }
+      });
+
+      const secToday = document.getElementById('section-today');
+      const secManda = document.getElementById('section-mandalart');
+      const toolbar = document.getElementById('mandalart-toolbar');
+
+      if (tab === 'today') {
+        secToday.classList.remove('hidden');
+        secManda.classList.add('hidden');
+        toolbar.classList.add('hidden');
+        toolbar.classList.remove('flex');
+        renderTodayView();
+      } else {
+        secToday.classList.add('hidden');
+        secManda.classList.remove('hidden');
+        secManda.classList.add('flex');
+        toolbar.classList.remove('hidden');
+        toolbar.classList.add('flex');
+        document.getElementById('print-title').textContent = tab === 'vida' ? 'Plan de Vida Integral 2027 (AMDG)' : 'Carrera 36M · Abogada Independiente';
+        document.getElementById('print-subtitle').textContent = appState[tab].centralGoal;
+        renderStageFilters();
+        renderBoardView();
+      }
+    }
+
+    // ==================== LÓGICA DE "MI DÍA HOY" ====================
+    function ensureTodaySuggestions() {
+      const pickRandom = (boardKey, allowedPillarIndices, stageFilter = 'ALL', excludeKeys = []) => {
+        const pool = [];
+        allowedPillarIndices.forEach(pIdx => {
+          const p = appState[boardKey].pillars[pIdx];
+          if (!p) return;
+          p.actions.forEach((a, aIdx) => {
+            const key = `${pIdx}-${aIdx}`;
+            const matchesStage = stageFilter === 'ALL' || a.stage === stageFilter;
+            if (!a.completed && matchesStage && !excludeKeys.includes(key)) {
+              pool.push({ pIdx, aIdx, key });
+            }
+          });
+        });
+        if (pool.length === 0) return null;
+        return pool[Math.floor(Math.random() * pool.length)];
+      };
+
+      // Mañana: Pilares 1, 2, 4 -> índices 0, 1, 3
+      const m = appState.today.suggestedMorning;
+      if (!m || appState.vida.pillars[m.pIdx]?.actions[m.aIdx]?.completed) {
+        appState.today.suggestedMorning = pickRandom('vida', [0, 1, 3], 'ALL');
+      }
+
+      // Noche: Pilares 3, 5, 6, 7, 8 -> índices 2, 4, 5, 6, 7
+      const n = appState.today.suggestedNight;
+      if (!n || appState.vida.pillars[n.pIdx]?.actions[n.aIdx]?.completed) {
+        appState.today.suggestedNight = pickRandom('vida', [2, 4, 5, 6, 7], 'ALL');
+      }
+
+      // Tarde: 2 acciones de Carrera filtradas por etapa activa
+      const stage = appState.today.activeCareerStage || 'M1-3';
+      appState.today.suggestedAfternoon = (appState.today.suggestedAfternoon || []).filter(item => {
+        const a = appState.carrera.pillars[item.pIdx]?.actions[item.aIdx];
+        return a && !a.completed && (stage === 'ALL' || a.stage === stage);
+      });
+      while (appState.today.suggestedAfternoon.length < 2) {
+        const excl = appState.today.suggestedAfternoon.map(x => `${x.pIdx}-${x.aIdx}`);
+        const next = pickRandom('carrera', [0,1,2,3,4,5,6,7], stage, excl);
+        if (!next) break;
+        appState.today.suggestedAfternoon.push(next);
+      }
+    }
+
+    function rerollSuggestion(slot) {
+      const pickOne = (boardKey, allowedPillarIndices, stageFilter = 'ALL', excludeKeys = []) => {
+        const pool = [];
+        allowedPillarIndices.forEach(pIdx => {
+          appState[boardKey].pillars[pIdx].actions.forEach((a, aIdx) => {
+            const key = `${pIdx}-${aIdx}`;
+            if (!a.completed && (stageFilter === 'ALL' || a.stage === stageFilter) && !excludeKeys.includes(key)) {
+              pool.push({ pIdx, aIdx, key });
+            }
+          });
+        });
+        if (!pool.length) return null;
+        return pool[Math.floor(Math.random() * pool.length)];
+      };
+
+      if (slot === 'morning') {
+        const excl = appState.today.suggestedMorning ? [`${appState.today.suggestedMorning.pIdx}-${appState.today.suggestedMorning.aIdx}`] : [];
+        const picked = pickOne('vida', [0, 1, 3], 'ALL', excl);
+        if (picked) appState.today.suggestedMorning = picked;
+      } else if (slot === 'night') {
+        const excl = appState.today.suggestedNight ? [`${appState.today.suggestedNight.pIdx}-${appState.today.suggestedNight.aIdx}`] : [];
+        const picked = pickOne('vida', [2, 4, 5, 6, 7], 'ALL', excl);
+        if (picked) appState.today.suggestedNight = picked;
+      } else if (slot === 'afternoon') {
+        const stage = appState.today.activeCareerStage || 'M1-3';
+        const picked = [];
+        for (let i = 0; i < 2; i++) {
+          const next = pickOne('carrera', [0,1,2,3,4,5,6,7], stage, picked.map(x => x.key));
+          if (next) picked.push(next);
+        }
+        appState.today.suggestedAfternoon = picked;
+      }
+      saveAppState();
+      renderTodayView();
+    }
+
+    function changeActiveCareerStage(stage) {
+      appState.today.activeCareerStage = stage;
+      appState.today.suggestedAfternoon = [];
+      saveAppState();
+      renderTodayView();
+    }
+
+    function renderChecklist(listId, arr, stateKey) {
+      const el = document.getElementById(listId);
+      el.innerHTML = arr.map((item, idx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EAE2D6] cursor-pointer hover:bg-[#F3ECE1] transition">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleAnchor('${stateKey}', ${idx})"
+            class="mt-0.5 w-4 h-4 rounded accent-[#3D3530] shrink-0 cursor-pointer" />
+          <span class="text-xs leading-snug ${item.done ? 'line-through text-[#8D8179]' : 'text-[#3D3530]'}">${escapeHtml(item.text)}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleAnchor(stateKey, idx) {
+      appState.today[stateKey][idx].done = !appState.today[stateKey][idx].done;
+      saveAppState();
+      renderTodayView();
+    }
+
+    function renderSuggestionCard(boardKey, item) {
+      if (!item) {
+        return `<div class="p-3 rounded-2xl bg-[#F5F0E8] text-xs text-[#6A5E56] text-center">¡Todas las acciones de esta selección están completadas! 🎉</div>`;
+      }
+      const p = appState[boardKey].pillars[item.pIdx];
+      const a = p.actions[item.aIdx];
+      const doneSteps = a.steps.filter(s => s.done).length;
+      return `
+        <div onclick="openDrawer('${boardKey}', ${item.pIdx}, ${item.aIdx})"
+          class="p-3.5 rounded-2xl border border-[#DDD4C6] hover:border-[#3D3530]/40 hover:shadow-md transition cursor-pointer flex flex-col gap-2"
+          style="background-color: ${p.color};">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-[10px] font-semibold text-[#5C5048]">${escapeHtml(p.name)}</span>
+            <span class="q-badge mt-0">${a.stage}</span>
+          </div>
+          <p class="text-xs font-semibold text-[#3D3530] leading-snug ${a.completed ? 'line-through opacity-60' : ''}">
+            ${escapeHtml(a.text)}
+          </p>
+          <div class="flex items-center justify-between text-[11px] text-[#5C5048] pt-1">
+            <span>Micro-pasos: ${doneSteps}/${a.steps.length}</span>
+            <span class="font-semibold underline">Abrir pasos →</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTodayView() {
+      renderSaintsBanner();
+      document.getElementById('active-career-stage').value = appState.today.activeCareerStage || 'M1-3';
+      ensureTodaySuggestions();
+      renderChecklist('morning-anchors-list', appState.today.morningAnchors, 'morningAnchors');
+      renderChecklist('afternoon-blocks-list', appState.today.afternoonBlocks, 'afternoonBlocks');
+      renderChecklist('night-anchors-list', appState.today.nightAnchors, 'nightAnchors');
+
+      document.getElementById('today-morning-suggestion').innerHTML = renderSuggestionCard('vida', appState.today.suggestedMorning);
+      document.getElementById('today-night-suggestion').innerHTML = renderSuggestionCard('vida', appState.today.suggestedNight);
+      document.getElementById('today-afternoon-suggestions').innerHTML = (appState.today.suggestedAfternoon || [])
+        .map(item => renderSuggestionCard('carrera', item)).join('') || `<div class="p-3 rounded-2xl bg-[#F5F0E8] text-xs text-[#6A5E56] text-center">No hay acciones pendientes en esta etapa.</div>`;
+    }
+
+    // ==================== LÓGICA DE MANDALARTS 9x9 ====================
+    function renderStageFilters() {
+      const bar = document.getElementById('stage-filter-bar');
+      const stages = ui.activeTab === 'vida' ? VIDA_STAGES : CARRERA_STAGES;
+      bar.innerHTML = stages.map(s => {
+        const active = ui.stageFilter === s;
+        const label = s === 'ALL' ? 'Todos' : s;
+        return `<button onclick="setStageFilter('${s}')" class="px-2.5 py-1 text-xs font-medium rounded-lg transition ${active ? 'bg-white text-[#3D3530] shadow-sm font-semibold' : 'text-[#6A5E56] hover:text-[#3D3530]'}">${label}</button>`;
+      }).join('');
+    }
+
+    function setStageFilter(stage) {
+      ui.stageFilter = stage;
+      ui.highlightedToday = [];
+      renderStageFilters();
+      renderBoardView();
+    }
+
+    function setBoardViewMode(mode) {
+      ui.boardViewMode = mode;
+      const g = document.getElementById('grid-view-container');
+      const f = document.getElementById('focus-view-container');
+      const gb = document.getElementById('view-grid-btn');
+      const fb = document.getElementById('view-focus-btn');
+      if (mode === 'grid') {
+        g.classList.remove('hidden'); f.classList.add('hidden');
+        gb.className = 'px-3 py-1 text-xs font-medium rounded-lg bg-white text-[#3D3530] shadow-sm transition';
+        fb.className = 'px-3 py-1 text-xs font-medium rounded-lg text-[#6A5E56] hover:text-[#3D3530] transition';
+      } else {
+        g.classList.add('hidden'); f.classList.remove('hidden'); f.classList.add('flex');
+        fb.className = 'px-3 py-1 text-xs font-medium rounded-lg bg-white text-[#3D3530] shadow-sm transition';
+        gb.className = 'px-3 py-1 text-xs font-medium rounded-lg text-[#6A5E56] hover:text-[#3D3530] transition';
+      }
+      renderBoardView();
+    }
+
+    function renderBoardView() {
+      if (ui.activeTab === 'today') return;
+      if (ui.boardViewMode === 'grid') renderGrid();
+      else renderFocusView();
+    }
+
+    function renderGrid() {
+      const boardKey = ui.activeTab;
+      const board = appState[boardKey];
+      const container = document.getElementById('mandalart-grid');
+      container.innerHTML = '';
+
+      OUTER_BLOCK_MAP.forEach(pillarIdx => {
+        const block = document.createElement('div');
+        block.className = pillarIdx === -1
+          ? `mandalart-block ${boardKey === 'vida' ? 'center-block-vida' : 'center-block-carrera'}`
+          : 'mandalart-block';
+
+        if (pillarIdx === -1) {
+          OUTER_BLOCK_MAP.forEach(innerIdx => {
+            const cell = document.createElement('div');
+            if (innerIdx === -1) {
+              cell.className = `cell text-[10.5px] sm:text-xs px-2 ${boardKey === 'vida' ? 'center-goal-vida' : 'center-goal-carrera'}`;
+              cell.innerHTML = `<span class="cell-text">${escapeHtml(board.centralGoal)}</span>`;
+              cell.ondblclick = () => editCentralGoal(boardKey);
+              cell.onclick = () => { if (ui.editMode) editCentralGoal(boardKey); };
+            } else {
+              const p = board.pillars[innerIdx];
+              const doneCount = p.actions.filter(a => a.completed).length;
+              cell.className = 'cell pillar-header text-[10.5px] sm:text-[11px]';
+              cell.style.backgroundColor = p.color;
+              cell.innerHTML = `<span class="cell-text">${escapeHtml(p.name)}</span><span class="cell-steps-count text-[9px] font-normal text-[#5C5048] mt-1">${doneCount}/8</span>`;
+              cell.onclick = () => {
+                if (ui.editMode) editPillarName(boardKey, innerIdx);
+                else { ui.focusPillarIndex = innerIdx; setBoardViewMode('focus'); }
+              };
+              cell.ondblclick = (e) => { e.stopPropagation(); editPillarName(boardKey, innerIdx); };
+            }
+            block.appendChild(cell);
+          });
+        } else {
+          const p = board.pillars[pillarIdx];
+          let aCount = 0;
+          for (let pos = 0; pos < 9; pos++) {
+            const cell = document.createElement('div');
+            if (pos === 4) {
+              cell.className = 'cell pillar-header text-[10.5px] sm:text-[11px]';
+              cell.style.backgroundColor = p.color;
+              cell.innerHTML = `<span class="cell-text">${escapeHtml(p.name)}</span>`;
+              cell.onclick = () => {
+                if (ui.editMode) editPillarName(boardKey, pillarIdx);
+                else { ui.focusPillarIndex = pillarIdx; setBoardViewMode('focus'); }
+              };
+            } else {
+              const aIdx = aCount++;
+              const a = p.actions[aIdx];
+              const key = `${pillarIdx}-${aIdx}`;
+              const match = ui.stageFilter === 'ALL' || a.stage === ui.stageFilter;
+              const isToday = ui.highlightedToday.includes(key);
+              const doneSteps = a.steps.filter(s => s.done).length;
+
+              cell.className = `cell text-[10px] sm:text-[10.5px] ${a.completed ? 'completed' : ''} ${!match ? 'dimmed' : ''} ${isToday ? 'highlight-today' : ''}`;
+              cell.style.backgroundColor = p.color;
+              cell.innerHTML = `
+                ${a.completed ? `<span class="cell-check-dot absolute top-1 right-1 text-[#3D3530] text-[10px] font-bold">✓</span>` : ''}
+                <span class="cell-text">${escapeHtml(a.text)}</span>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <span class="q-badge">${a.stage}</span>
+                  ${doneSteps > 0 ? `<span class="cell-steps-count text-[9px] text-[#5C5048]">${doneSteps}/${a.steps.length}</span>` : ''}
+                </div>
+              `;
+              cell.onclick = () => {
+                if (ui.editMode) editActionInline(boardKey, pillarIdx, aIdx);
+                else openDrawer(boardKey, pillarIdx, aIdx);
+              };
+              cell.ondblclick = (e) => { e.stopPropagation(); editActionInline(boardKey, pillarIdx, aIdx); };
+            }
+            block.appendChild(cell);
+          }
+        }
+        container.appendChild(block);
+      });
+    }
+
+    function renderFocusView() {
+      const boardKey = ui.activeTab;
+      const board = appState[boardKey];
+      const tabs = document.getElementById('focus-pillar-tabs');
+      const content = document.getElementById('focus-pillar-content');
+
+      tabs.innerHTML = board.pillars.map((p, idx) => `
+        <button onclick="ui.focusPillarIndex=${idx};renderFocusView();"
+          class="px-3 py-1.5 rounded-full text-xs border transition ${idx === ui.focusPillarIndex ? 'border-[#3D3530] font-semibold shadow-sm' : 'border-transparent text-[#6A5E56]'}"
+          style="background-color:${p.color};">
+          ${escapeHtml(p.name)}
+        </button>
+      `).join('');
+
+      const p = board.pillars[ui.focusPillarIndex];
+      const doneCount = p.actions.filter(a => a.completed).length;
+      content.style.borderTop = `5px solid ${p.color}`;
+      content.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-[#EAE2D6]">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-[#3D3530]">${escapeHtml(p.name)}</h2>
+            <p class="text-xs text-[#6A5E56]">Haz clic en cualquier acción para abrir sus micro-ejecuciones.</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full self-start sm:self-center" style="background-color:${p.color};">${doneCount} / 8 completadas</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${p.actions.map((a, aIdx) => {
+            const match = ui.stageFilter === 'ALL' || a.stage === ui.stageFilter;
+            const doneSteps = a.steps.filter(s => s.done).length;
+            return `
+              <div onclick="openDrawer('${boardKey}', ${ui.focusPillarIndex}, ${aIdx})"
+                class="p-4 rounded-2xl border border-[#E2D9CC] hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3 ${a.completed ? 'opacity-65' : ''} ${!match ? 'opacity-30' : ''}"
+                style="background-color:${p.color}88;">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium text-[#3D3530] ${a.completed ? 'line-through' : ''}">${escapeHtml(a.text)}</span>
+                  <span class="q-badge mt-0 shrink-0">${a.stage}</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-[#5C5048]">
+                  <span>Micro-pasos: ${doneSteps}/${a.steps.length}</span>
+                  <span class="font-semibold">${a.completed ? '✓ Completada' : 'Abrir pasos →'}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function pickTwoForTodayInBoard() {
+      const boardKey = ui.activeTab;
+      if (boardKey === 'today') return;
+      const pool = [];
+      appState[boardKey].pillars.forEach((p, pIdx) => {
+        p.actions.forEach((a, aIdx) => {
+          if (!a.completed && (ui.stageFilter === 'ALL' || a.stage === ui.stageFilter)) {
+            pool.push(`${pIdx}-${aIdx}`);
           }
         });
       });
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('progress-label').textContent = `${done} / ${total} · ${pct}%`;
-      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
-      const mini = document.getElementById('stage-progress-mini');
-      if (mini) {
-        mini.innerHTML = Object.entries(stages)
-          .map(([k, v]) => `<span>${k}: <strong class="text-[#4A3B39]">${v.done}/${v.total}</strong></span>`)
-          .join('');
-      }
-      const printProg = document.getElementById('print-progress');
-      if (printProg) printProg.textContent = `Avance global: ${done} / ${total} acciones (${pct}%)`;
+      if (!pool.length) return showToast('¡No hay acciones pendientes en esta selección!');
+      pool.sort(() => Math.random() - 0.5);
+      ui.highlightedToday = pool.slice(0, 2);
+      if (ui.boardViewMode === 'focus') setBoardViewMode('grid');
+      else renderGrid();
+      showToast('✨ Resaltadas 2 acciones pendientes al azar.');
     }
 
-    // Outer 3x3 grid layout mapping
-    const OUTER_SLOTS = [0, 1, 2, 3, 'CENTER', 4, 5, 6, 7];
+    // ==================== DRAWER DE MICRO-EJECUCIONES ====================
+    function openDrawer(boardKey, pIdx, aIdx) {
+      ui.drawer = { boardKey, pIdx, aIdx };
+      const board = appState[boardKey];
+      const p = board.pillars[pIdx];
+      const a = p.actions[aIdx];
 
-    function renderGrid9x9() {
-      const container = document.getElementById('grid-9x9');
-      container.innerHTML = '';
+      document.getElementById('drawer-board-badge').textContent = boardKey === 'vida' ? '🌿 Vida 2027' : '⚖️ Carrera 36M';
+      document.getElementById('drawer-board-badge').style.backgroundColor = boardKey === 'vida' ? '#2F4538' : '#4A3B39';
 
-      OUTER_SLOTS.forEach(slot => {
-        const subgrid = document.createElement('div');
-        subgrid.className = 'subgrid-3x3 grid grid-cols-3 gap-1.5 p-2 rounded-2xl border-2 shadow-sm';
+      const pb = document.getElementById('drawer-pillar-badge');
+      pb.textContent = p.name;
+      pb.style.backgroundColor = p.color;
 
-        if (slot === 'CENTER') {
-          subgrid.style.backgroundColor = '#F3ECE5';
-          subgrid.style.borderColor = '#CBBFB3';
+      const sel = document.getElementById('drawer-stage-select');
+      sel.innerHTML = board.stages.map(s => `<option value="${s}" ${s === a.stage ? 'selected' : ''}>${s}</option>`).join('');
 
-          OUTER_SLOTS.forEach(innerSlot => {
-            const cell = document.createElement('div');
-            if (innerSlot === 'CENTER') {
-              cell.className = 'mandalart-cell rounded-xl p-2 flex flex-col items-center justify-center text-center cursor-pointer transition hover:brightness-110 min-h-[96px] shadow-md';
-              cell.style.backgroundColor = '#4A3B39';
-              cell.style.color = '#FFFFFF';
-              cell.innerHTML = `
-                <span class="text-[8.5px] uppercase tracking-widest opacity-80 font-semibold mb-1">Objetivo Central</span>
-                <p class="cell-text text-[10px] sm:text-[10.5px] font-semibold leading-snug">${escapeHtml(state.data.centralGoal)}</p>
-              `;
-              cell.addEventListener('click', () => {
-                if (state.editMode) openEditModal('goal', null);
-              });
-              cell.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                openEditModal('goal', null);
-              });
-            } else {
-              const p = state.data.pillars[innerSlot];
-              const pDone = p.actions.filter(a => a.done).length;
-              cell.className = 'mandalart-cell rounded-xl p-2 flex flex-col items-center justify-center text-center cursor-pointer transition hover:shadow-md min-h-[96px] border';
-              cell.style.backgroundColor = p.colorHeader;
-              cell.style.borderColor = p.colorBorder;
-              cell.innerHTML = `
-                <span class="text-[8.5px] font-bold uppercase tracking-wider mb-0.5" style="color:${p.colorAccent}">Pilar ${p.id + 1}</span>
-                <p class="cell-text text-[10px] sm:text-[10.5px] font-bold leading-tight text-[#3D3530]">${escapeHtml(p.name)}</p>
-                <span class="mt-1 text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-white/70" style="color:${p.colorAccent}">${pDone}/8</span>
-              `;
-              cell.addEventListener('click', () => {
-                if (state.editMode) {
-                  openEditModal('pillar', p.id);
-                } else {
-                  state.activeFocusPillar = p.id;
-                  setViewMode('focus');
-                }
-              });
-              cell.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                openEditModal('pillar', p.id);
-              });
-            }
-            subgrid.appendChild(cell);
-          });
-        } else {
-          const pillar = state.data.pillars[slot];
-          subgrid.style.backgroundColor = pillar.colorSoft;
-          subgrid.style.borderColor = pillar.colorBorder;
+      document.getElementById('drawer-action-title').textContent = a.text;
+      document.getElementById('drawer-action-input').value = a.text;
+      updateDrawerCompleteBtn(a.completed);
+      renderDrawerSteps();
 
-          const actionSlotMap = [0, 1, 2, 3, 'PILLAR', 4, 5, 6, 7];
-          actionSlotMap.forEach(aSlot => {
-            const cell = document.createElement('div');
-            if (aSlot === 'PILLAR') {
-              const pDone = pillar.actions.filter(a => a.done).length;
-              cell.className = 'mandalart-cell rounded-xl p-2 flex flex-col items-center justify-center text-center cursor-pointer transition hover:brightness-95 min-h-[96px] border';
-              cell.style.backgroundColor = pillar.colorHeader;
-              cell.style.borderColor = pillar.colorBorder;
-              cell.innerHTML = `
-                <span class="text-[8.5px] font-bold uppercase tracking-wider mb-0.5" style="color:${pillar.colorAccent}">Pilar ${pillar.id + 1}</span>
-                <p class="cell-text text-[10px] sm:text-[10.5px] font-bold leading-tight text-[#3D3530]">${escapeHtml(pillar.name)}</p>
-                <span class="mt-1 text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-white/75" style="color:${pillar.colorAccent}">${pDone}/8</span>
-              `;
-              cell.addEventListener('click', () => {
-                if (state.editMode) {
-                  openEditModal('pillar', pillar.id);
-                } else {
-                  state.activeFocusPillar = pillar.id;
-                  setViewMode('focus');
-                }
-              });
-              cell.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                openEditModal('pillar', pillar.id);
-              });
-            } else {
-              const action = pillar.actions[aSlot];
-              const isStageMatch = state.stageFilter === 'ALL' || action.stage === state.stageFilter;
-              const isToday = state.todayHighlights.includes(action.id);
-              const microDone = action.steps.filter(s => s.done).length;
-              const microTotal = action.steps.length;
-
-              cell.className = `mandalart-cell rounded-xl p-2 flex flex-col justify-between cursor-pointer transition hover:shadow-md min-h-[96px] border ${isToday ? 'today-highlight' : ''} ${!isStageMatch ? 'opacity-25 grayscale-[30%]' : ''}`;
-              cell.style.backgroundColor = action.done ? pillar.colorHeader : pillar.colorBg;
-              cell.style.borderColor = pillar.colorBorder;
-
-              cell.innerHTML = `
-                <div class="flex items-start justify-between gap-1">
-                  <span class="stage-badge text-[8.5px] font-bold px-1.5 py-[1px] rounded border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
-                  ${action.done
-                    ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-white text-[9px] font-bold" style="background-color:${pillar.colorAccent}">✓</span>`
-                    : action.inProgress
-                      ? `<span class="inline-flex items-center gap-0.5 text-[8px] font-bold px-1.5 py-[1px] rounded-full bg-white/90 border" style="color:${pillar.colorAccent}; border-color:${pillar.colorAccent}">● En curso</span>`
-                      : `<span class="text-[8.5px] font-semibold text-[#786B63]">${microDone}/${microTotal}</span>`
-                  }
-                </div>
-                <p class="cell-text text-[10px] leading-snug font-medium text-[#3D3530] my-1 ${action.done ? 'line-through opacity-70' : ''}">
-                  ${escapeHtml(action.text)}
-                </p>
-              `;
-
-              cell.addEventListener('click', () => {
-                if (state.editMode) {
-                  openEditModal('action', action.id);
-                } else {
-                  openDrawer(action.id);
-                }
-              });
-              cell.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                openEditModal('action', action.id);
-              });
-            }
-            subgrid.appendChild(cell);
-          });
-        }
-
-        container.appendChild(subgrid);
+      const bd = document.getElementById('drawer-backdrop');
+      const pn = document.getElementById('drawer-panel');
+      bd.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bd.classList.remove('opacity-0');
+        pn.classList.remove('translate-x-full');
       });
-    }
-
-    function renderFocusMode() {
-      const tabs = document.getElementById('focus-pillar-tabs');
-      const card = document.getElementById('focus-pillar-card');
-      tabs.innerHTML = '';
-
-      state.data.pillars.forEach(p => {
-        const active = p.id === state.activeFocusPillar;
-        const doneCount = p.actions.filter(a => a.done).length;
-        const btn = document.createElement('button');
-        btn.className = `px-3 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${active ? 'shadow-sm ring-2 ring-[#4A3B39]/25' : 'opacity-80 hover:opacity-100'}`;
-        btn.style.backgroundColor = active ? p.colorHeader : p.colorSoft;
-        btn.style.borderColor = p.colorBorder;
-        btn.style.color = '#3D3530';
-        btn.innerHTML = `<span>${p.id + 1}. ${escapeHtml(p.name)}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/75" style="color:${p.colorAccent}">${doneCount}/8</span>`;
-        btn.onclick = () => {
-          state.activeFocusPillar = p.id;
-          renderFocusMode();
-        };
-        tabs.appendChild(btn);
-      });
-
-      const pillar = state.data.pillars[state.activeFocusPillar];
-      const pDone = pillar.actions.filter(a => a.done).length;
-      card.style.backgroundColor = pillar.colorSoft;
-      card.style.borderColor = pillar.colorBorder;
-
-      card.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b" style="border-color:${pillar.colorBorder}">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider" style="color:${pillar.colorAccent}">Pilar ${pillar.id + 1} · ${pillar.toneName}</span>
-            <h2 class="font-serif-display text-3xl font-bold text-[#3D3530] mt-0.5">${escapeHtml(pillar.name)}</h2>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/80 border" style="border-color:${pillar.colorBorder}; color:${pillar.colorAccent}">${pDone} de 8 completadas</span>
-            <button onclick="openEditModal('pillar', ${pillar.id})" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/80 hover:bg-white border border-[#D9CEC3] text-[#3D3530] transition">✎ Editar</button>
-          </div>
-        </div>
-        <div id="focus-actions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-      `;
-
-      const actionsGrid = card.querySelector('#focus-actions-grid');
-      pillar.actions.forEach(action => {
-        const isStageMatch = state.stageFilter === 'ALL' || action.stage === state.stageFilter;
-        const isToday = state.todayHighlights.includes(action.id);
-        const microDone = action.steps.filter(s => s.done).length;
-
-        const el = document.createElement('div');
-        el.className = `rounded-2xl p-4 border cursor-pointer transition hover:shadow-md flex flex-col justify-between min-h-[145px] ${isToday ? 'today-highlight' : ''} ${!isStageMatch ? 'opacity-30' : ''}`;
-        el.style.backgroundColor = action.done ? pillar.colorHeader : '#FFFFFF';
-        el.style.borderColor = pillar.colorBorder;
-
-        el.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getStageBadgeClass(action.stage)}">${action.stage}</span>
-              <span class="text-xs font-semibold" style="color:${action.done || action.inProgress ? pillar.colorAccent : '#786B63'}">
-                ${action.done ? '✓ Completada' : action.inProgress ? '● En curso' : `${microDone}/${action.steps.length} micro-pasos`}
-              </span>
-            </div>
-            <h3 class="text-sm font-semibold text-[#3D3530] mt-2.5 leading-snug ${action.done ? 'line-through opacity-70' : ''}">
-              ${escapeHtml(action.text)}
-            </h3>
-          </div>
-          <div class="mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] text-[#786B63]" style="border-color:${pillar.colorBg}">
-            <span>Ver micro-ejecuciones</span>
-            <span style="color:${pillar.colorAccent}">→</span>
-          </div>
-        `;
-        el.addEventListener('click', () => {
-          if (state.editMode) openEditModal('action', action.id);
-          else openDrawer(action.id);
-        });
-        el.addEventListener('dblclick', (e) => {
-          e.stopPropagation();
-          openEditModal('action', action.id);
-        });
-        actionsGrid.appendChild(el);
-      });
-    }
-
-    function renderAll() {
-      updateProgressUI();
-      if (state.viewMode === 'grid') {
-        document.getElementById('view-grid-container').classList.remove('hidden');
-        document.getElementById('view-focus-container').classList.add('hidden');
-        renderGrid9x9();
-      } else {
-        document.getElementById('view-grid-container').classList.add('hidden');
-        document.getElementById('view-focus-container').classList.remove('hidden');
-        renderFocusMode();
-      }
-      if (state.drawerActionId) {
-        populateDrawer(state.drawerActionId);
-      }
-    }
-
-    // View mode switcher
-    function setViewMode(mode) {
-      state.viewMode = mode;
-      const bGrid = document.getElementById('btn-view-grid');
-      const bFocus = document.getElementById('btn-view-focus');
-      if (mode === 'grid') {
-        bGrid.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-white text-[#4A3B39] shadow-sm transition';
-        bFocus.className = 'px-3 py-1 text-xs font-semibold rounded-lg text-[#786B63] hover:text-[#3D3530] transition';
-      } else {
-        bFocus.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-white text-[#4A3B39] shadow-sm transition';
-        bGrid.className = 'px-3 py-1 text-xs font-semibold rounded-lg text-[#786B63] hover:text-[#3D3530] transition';
-      }
-      renderAll();
-    }
-
-    // Stage Filter
-    function setStageFilter(stage) {
-      state.stageFilter = stage;
-      state.todayHighlights = [];
-      document.querySelectorAll('.stage-filter-btn').forEach(btn => {
-        if (btn.dataset.stage === stage) {
-          btn.className = 'stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-[#4A3B39] text-white transition';
-        } else {
-          btn.className = 'stage-filter-btn px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white border border-[#D9CEC3] text-[#5B4F47] hover:bg-[#F5EFE8] transition';
-        }
-      });
-      renderAll();
-    }
-
-    // "¿Qué hago hoy?" random 2 pending actions from selected stage
-    function pickTodayActions() {
-      const candidates = [];
-      state.data.pillars.forEach(p => {
-        p.actions.forEach(a => {
-          const match = state.stageFilter === 'ALL' || a.stage === state.stageFilter;
-          if (match && !a.done) candidates.push(a.id);
-        });
-      });
-      if (candidates.length === 0) {
-        showToast('¡No quedan acciones pendientes en esta etapa!');
-        return;
-      }
-      const shuffled = candidates.sort(() => Math.random() - 0.5);
-      state.todayHighlights = shuffled.slice(0, Math.min(2, shuffled.length));
-      if (state.viewMode !== 'grid') setViewMode('grid');
-      else renderAll();
-      showToast(`Resaltadas ${state.todayHighlights.length} acciones sugeridas para tu tarde.`);
-    }
-
-    // Edit Mode toggle
-    function toggleEditMode() {
-      state.editMode = !state.editMode;
-      const btn = document.getElementById('btn-edit-mode');
-      const bar = document.getElementById('edit-hint-bar');
-      if (state.editMode) {
-        btn.textContent = 'Modo Edición: ON';
-        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#4A3B39] bg-[#4A3B39] text-white transition shadow-sm';
-        bar.classList.remove('hidden');
-      } else {
-        btn.textContent = 'Modo Edición: OFF';
-        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#D9CEC3] bg-white hover:bg-[#F5EFE8] text-[#3D3530] transition';
-        bar.classList.add('hidden');
-      }
-    }
-
-    // Side Drawer
-    function openDrawer(actionId) {
-      state.drawerActionId = actionId;
-      populateDrawer(actionId);
-      document.getElementById('drawer-backdrop').classList.remove('hidden');
-      document.getElementById('action-drawer').classList.remove('translate-x-full');
     }
 
     function closeDrawer() {
-      state.drawerActionId = null;
-      document.getElementById('drawer-backdrop').classList.add('hidden');
-      document.getElementById('action-drawer').classList.add('translate-x-full');
+      const bd = document.getElementById('drawer-backdrop');
+      const pn = document.getElementById('drawer-panel');
+      bd.classList.add('opacity-0');
+      pn.classList.add('translate-x-full');
+      setTimeout(() => { bd.classList.add('hidden'); ui.drawer = null; }, 260);
     }
 
-    function populateDrawer(actionId) {
-      const ref = getActionRef(actionId);
-      if (!ref) return;
-      const { pillar, action } = ref;
+    function updateDrawerCompleteBtn(done) {
+      const btn = document.getElementById('drawer-complete-btn');
+      btn.className = done
+        ? 'px-3.5 py-2 rounded-xl text-xs font-semibold border bg-[#3D3530] text-[#FAF7F2] border-[#3D3530]'
+        : 'px-3.5 py-2 rounded-xl text-xs font-semibold border bg-[#F5F0E8] text-[#3D3530] border-[#D8CEBF] hover:bg-[#EAE2D5]';
+      btn.textContent = done ? '✓ Completada' : 'Marcar completada';
+    }
 
-      const header = document.getElementById('drawer-header');
-      header.style.backgroundColor = pillar.colorSoft;
+    function toggleCurrentActionComplete() {
+      if (!ui.drawer) return;
+      const a = appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx];
+      a.completed = !a.completed;
+      updateDrawerCompleteBtn(a.completed);
+      saveAppState();
+      if (ui.activeTab === 'today') renderTodayView();
+      else renderBoardView();
+    }
 
-      const pBadge = document.getElementById('drawer-pillar-badge');
-      pBadge.textContent = `Pilar ${pillar.id + 1}: ${pillar.name}`;
-      pBadge.style.backgroundColor = pillar.colorHeader;
-      pBadge.style.color = pillar.colorAccent;
+    function updateCurrentActionStage(stage) {
+      if (!ui.drawer) return;
+      appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx].stage = stage;
+      saveAppState();
+      if (ui.activeTab === 'today') renderTodayView();
+      else renderBoardView();
+    }
 
-      const sBadge = document.getElementById('drawer-stage-badge');
-      sBadge.textContent = action.stage;
-      sBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStageBadgeClass(action.stage)}`;
+    function updateCurrentActionTitle(val) {
+      if (!ui.drawer || !val.trim()) return;
+      appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx].text = val.trim();
+      document.getElementById('drawer-action-title').textContent = val.trim();
+      saveAppState();
+      if (ui.activeTab === 'today') renderTodayView();
+      else renderBoardView();
+    }
 
-      document.getElementById('drawer-action-title').textContent = action.text;
-      document.getElementById('drawer-stage-select').value = action.stage;
+    function renderDrawerSteps() {
+      if (!ui.drawer) return;
+      const a = appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx];
+      const done = a.steps.filter(s => s.done).length;
+      document.getElementById('drawer-steps-progress').textContent = `${done} / ${a.steps.length}`;
+      document.getElementById('drawer-steps-list').innerHTML = a.steps.map((s, sIdx) => `
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E6DFD5] group">
+          <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleDrawerStep(${sIdx})"
+            class="mt-0.5 w-4 h-4 rounded accent-[#3D3530] cursor-pointer shrink-0" />
+          <span onclick="editDrawerStep(${sIdx})" class="flex-1 text-xs leading-relaxed cursor-pointer ${s.done ? 'line-through text-[#8D8179]' : 'text-[#3D3530]'}">${escapeHtml(s.text)}</span>
+          <button onclick="deleteDrawerStep(${sIdx})" class="opacity-0 group-hover:opacity-100 text-[#9B8F87] hover:text-red-600 text-xs px-1">×</button>
+        </div>
+      `).join('');
+    }
 
-      const compBtn = document.getElementById('drawer-complete-btn');
-      const progBtn = document.getElementById('drawer-progress-btn');
-      const statusSub = document.getElementById('drawer-status-sub');
-      if (action.done) {
-        statusSub.textContent = '¡Acción completada!';
-        compBtn.textContent = 'Marcar pendiente';
-        compBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFE8DF] text-[#3D3530] hover:bg-[#E3D8CC] transition';
-        progBtn.classList.add('hidden');
+    function toggleDrawerStep(sIdx) {
+      const a = appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx];
+      a.steps[sIdx].done = !a.steps[sIdx].done;
+      saveAppState();
+      renderDrawerSteps();
+      if (ui.activeTab === 'today') renderTodayView();
+      else renderBoardView();
+    }
+
+    function addNewStep() {
+      const inp = document.getElementById('new-step-input');
+      const val = inp.value.trim();
+      if (!val || !ui.drawer) return;
+      appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx].steps.push({ text: val, done: false });
+      inp.value = '';
+      saveAppState();
+      renderDrawerSteps();
+    }
+
+    function editDrawerStep(sIdx) {
+      const step = appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx].steps[sIdx];
+      const next = prompt('Editar micro-ejecución:', step.text);
+      if (next !== null && next.trim()) {
+        step.text = next.trim();
+        saveAppState();
+        renderDrawerSteps();
+      }
+    }
+
+    function deleteDrawerStep(sIdx) {
+      appState[ui.drawer.boardKey].pillars[ui.drawer.pIdx].actions[ui.drawer.aIdx].steps.splice(sIdx, 1);
+      saveAppState();
+      renderDrawerSteps();
+    }
+
+    // Modo Edición
+    function toggleEditMode() {
+      ui.editMode = !ui.editMode;
+      document.body.classList.toggle('edit-mode-active', ui.editMode);
+      document.getElementById('edit-mode-label').textContent = ui.editMode ? 'Salir Edición' : 'Modo Edición';
+      document.getElementById('edit-mode-banner').classList.toggle('hidden', !ui.editMode);
+    }
+
+    function editCentralGoal(boardKey) {
+      const next = prompt('Editar Objetivo Central:', appState[boardKey].centralGoal);
+      if (next !== null && next.trim()) {
+        appState[boardKey].centralGoal = next.trim();
+        saveAppState(); renderBoardView();
+      }
+    }
+
+    function editPillarName(boardKey, pIdx) {
+      const p = appState[boardKey].pillars[pIdx];
+      const next = prompt('Editar nombre del Pilar:', p.name);
+      if (next !== null && next.trim()) {
+        p.name = next.trim();
+        saveAppState(); renderBoardView();
+      }
+    }
+
+    function editActionInline(boardKey, pIdx, aIdx) {
+      const a = appState[boardKey].pillars[pIdx].actions[aIdx];
+      const next = prompt('Editar texto de la acción:', a.text);
+      if (next !== null && next.trim()) {
+        a.text = next.trim();
+        saveAppState();
+        renderBoardView();
+      }
+    }
+
+    function renderSaintsBanner() {
+      const pillsEl = document.getElementById('quote-category-pills');
+      pillsEl.innerHTML = QUOTE_CATEGORIES.map(cat => {
+        const active = quoteUI.activeCategory === cat && !quoteUI.difficultLabel;
+        return `<button onclick="selectQuoteCategory('${cat}')" class="px-2.5 py-1 text-[11px] rounded-full transition border ${active ? 'bg-[#8C6D3F] text-white border-[#8C6D3F] font-semibold' : 'bg-white text-[#6E625A] border-[#E6DFD5] hover:bg-[#F4EDE1] hover:text-[#3D3530]'}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      const menuEl = document.getElementById('diff-days-menu');
+      menuEl.innerHTML = DIFFICULT_DAYS_QUOTES.map((item, idx) => `
+        <button onclick="selectDifficultDay(${idx})" class="text-left px-3 py-1.5 text-xs rounded-xl text-[#3D3530] hover:bg-[#F4EDE1] transition">
+          ${escapeHtml(item.label)}
+        </button>
+      `).join('');
+
+      if (!quoteUI.currentQuote) {
+        rotateQuote(false);
       } else {
-        progBtn.classList.remove('hidden');
-        if (action.inProgress) {
-          statusSub.textContent = 'Actualmente en curso';
-          progBtn.textContent = '● En curso';
-          progBtn.className = 'px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-[#EEDFDA] text-[#4A3B39] border border-[#D9BEB6] transition';
-        } else {
-          statusSub.textContent = 'Pendiente de completar';
-          progBtn.textContent = 'En curso';
-          progBtn.className = 'px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white text-[#786B63] border border-[#D9CEC3] hover:bg-[#F5EFE8] transition';
-        }
-        compBtn.textContent = '✓ Completar';
-        compBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#4A3B39] hover:bg-[#3A2D2B] text-white transition shadow-sm';
+        displayQuote(quoteUI.currentQuote, quoteUI.difficultLabel);
       }
-
-      const list = document.getElementById('drawer-steps-list');
-      list.innerHTML = '';
-      const stepsDone = action.steps.filter(s => s.done).length;
-      document.getElementById('drawer-steps-count').textContent = `${stepsDone} / ${action.steps.length}`;
-
-      action.steps.forEach((step, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-start gap-2.5 bg-white border border-[#E5DCD3] rounded-xl p-3 group transition hover:border-[#CBBFB3]';
-        row.innerHTML = `
-          <input type="checkbox" ${step.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-[#4A3B39] cursor-pointer" />
-          <span class="flex-1 text-xs leading-relaxed text-[#3D3530] ${step.done ? 'line-through opacity-60' : ''}" contenteditable="true" spellcheck="false">${escapeHtml(step.text)}</span>
-          <button class="opacity-0 group-hover:opacity-100 text-[#A8988B] hover:text-rose-700 text-xs px-1 transition" title="Eliminar paso">✕</button>
-        `;
-        const checkbox = row.querySelector('input');
-        const span = row.querySelector('span');
-        const delBtn = row.querySelector('button');
-
-        checkbox.addEventListener('change', () => {
-          step.done = checkbox.checked;
-          saveState();
-          renderAll();
-        });
-        span.addEventListener('blur', () => {
-          const val = span.textContent.trim();
-          if (val) {
-            step.text = val;
-            saveState();
-          } else {
-            span.textContent = step.text;
-          }
-        });
-        delBtn.addEventListener('click', () => {
-          action.steps.splice(idx, 1);
-          saveState();
-          renderAll();
-        });
-
-        list.appendChild(row);
-      });
     }
 
-    function toggleDrawerActionComplete() {
-      if (!state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      action.done = !action.done;
-      if (action.done) {
-        action.inProgress = false;
-        state.todayHighlights = state.todayHighlights.filter(id => id !== action.id);
+    function getAllQuotesPool(category) {
+      const all = BASE_QUOTES.concat(appState.customQuotes || []);
+      if (category === 'Todas') return all;
+      return all.filter(q => q.category === category);
+    }
+
+    function selectQuoteCategory(cat) {
+      quoteUI.activeCategory = cat;
+      quoteUI.difficultLabel = null;
+      document.getElementById('diff-days-menu').classList.add('hidden');
+      rotateQuote(false);
+      renderSaintsBanner();
+    }
+
+    function rotateQuote(rerenderPills = true) {
+      quoteUI.difficultLabel = null;
+      const pool = getAllQuotesPool(quoteUI.activeCategory);
+      if (!pool.length) return;
+      let next = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && quoteUI.currentQuote && next.text === quoteUI.currentQuote.text) {
+        const idx = pool.findIndex(q => q.text === quoteUI.currentQuote.text);
+        next = pool[(idx + 1) % pool.length];
       }
-      saveState();
-      renderAll();
+      quoteUI.currentQuote = next;
+      displayQuote(next, null);
+      if (rerenderPills) renderSaintsBanner();
     }
 
-    function toggleDrawerActionInProgress() {
-      if (!state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      if (action.done) return;
-      action.inProgress = !action.inProgress;
-      saveState();
-      renderAll();
+    function toggleDifficultDaysMenu() {
+      document.getElementById('diff-days-menu').classList.toggle('hidden');
     }
 
-    function startFocusOnDrawerAction(mins) {
-      if (!state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      if (!action.done) {
-        action.inProgress = true;
-        saveState();
-      }
-      state.activeFocusActionId = action.id;
-      const banner = document.getElementById('active-focus-banner');
-      document.getElementById('active-focus-text').textContent = `${action.text} (${mins}m)`;
-      banner.classList.remove('hidden');
-      banner.classList.add('flex');
-      setTimerMinutes(mins);
-      toggleTimer();
-      closeDrawer();
-      renderAll();
+    function selectDifficultDay(idx) {
+      const item = DIFFICULT_DAYS_QUOTES[idx];
+      if (!item) return;
+      quoteUI.currentQuote = { category: 'Días difíciles', text: item.text, source: item.source };
+      quoteUI.difficultLabel = item.label;
+      document.getElementById('diff-days-menu').classList.add('hidden');
+      displayQuote(quoteUI.currentQuote, item.label);
+      renderSaintsBanner();
     }
 
-    function clearActiveFocus() {
-      state.activeFocusActionId = null;
-      const banner = document.getElementById('active-focus-banner');
-      banner.classList.add('hidden');
-      banner.classList.remove('flex');
-    }
+    function displayQuote(q, diffLabel) {
+      const catEl = document.getElementById('quote-category-label');
+      const diffEl = document.getElementById('quote-diff-label');
+      document.getElementById('quote-text').textContent = q.text;
+      document.getElementById('quote-source').textContent = `— ${q.source}`;
 
-    function updateDrawerStage(newStage) {
-      if (!state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      action.stage = newStage;
-      saveState();
-      renderAll();
-    }
-
-    function addDrawerStep(e) {
-      e.preventDefault();
-      const input = document.getElementById('new-step-input');
-      const text = input.value.trim();
-      if (!text || !state.drawerActionId) return;
-      const { action } = getActionRef(state.drawerActionId);
-      action.steps.push({ text, done: false });
-      input.value = '';
-      saveState();
-      renderAll();
-    }
-
-    function openEditFromDrawer() {
-      if (state.drawerActionId) openEditModal('action', state.drawerActionId);
-    }
-
-    // Edit Modal
-    function openEditModal(type, id) {
-      state.editTarget = { type, id };
-      const titleEl = document.getElementById('edit-modal-title');
-      const textEl = document.getElementById('edit-modal-text');
-      const stageWrap = document.getElementById('edit-modal-stage-wrap');
-      const stageEl = document.getElementById('edit-modal-stage');
-
-      if (type === 'goal') {
-        titleEl.textContent = 'Editar Objetivo Central';
-        textEl.value = state.data.centralGoal;
-        stageWrap.classList.add('hidden');
-      } else if (type === 'pillar') {
-        const p = state.data.pillars[id];
-        titleEl.textContent = `Editar Pilar ${id + 1}`;
-        textEl.value = p.name;
-        stageWrap.classList.add('hidden');
-      } else if (type === 'action') {
-        const { action } = getActionRef(id);
-        titleEl.textContent = 'Editar Acción';
-        textEl.value = action.text;
-        stageEl.value = action.stage;
-        stageWrap.classList.remove('hidden');
-      }
-
-      const modal = document.getElementById('edit-modal-backdrop');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      textEl.focus();
-    }
-
-    function closeEditModal() {
-      state.editTarget = null;
-      const modal = document.getElementById('edit-modal-backdrop');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveEditModal() {
-      if (!state.editTarget) return;
-      const val = document.getElementById('edit-modal-text').value.trim();
-      if (!val) return;
-      const { type, id } = state.editTarget;
-      if (type === 'goal') {
-        state.data.centralGoal = val;
-      } else if (type === 'pillar') {
-        state.data.pillars[id].name = val;
-      } else if (type === 'action') {
-        const { action } = getActionRef(id);
-        action.text = val;
-        action.stage = document.getElementById('edit-modal-stage').value;
-      }
-      saveState();
-      closeEditModal();
-      renderAll();
-      showToast('Cambios guardados automáticamente.');
-    }
-
-    // POMODORO TIMER with Web Audio soft chime
-    let timerMinutes = 25;
-    let timerSeconds = 25 * 60;
-    let timerInterval = null;
-    let timerRunning = false;
-
-    function updateTimerDisplay() {
-      const m = Math.floor(timerSeconds / 60);
-      const s = timerSeconds % 60;
-      document.getElementById('timer-display').textContent =
-        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function setTimerMinutes(mins) {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      timerMinutes = mins;
-      timerSeconds = mins * 60;
-      document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
-      document.querySelectorAll('.timer-preset').forEach(btn => {
-        if (btn.textContent === `${mins}m`) {
-          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#4A3B39] bg-[#4A3B39] text-white transition';
-        } else {
-          btn.className = 'timer-preset px-2 py-1 text-[11px] font-semibold rounded-lg border border-[#E5DCD3] bg-[#FAF7F2] hover:bg-[#EFE8DF] text-[#3D3530] transition';
-        }
-      });
-      updateTimerDisplay();
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('timer-toggle-btn');
-      if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        btn.textContent = 'Iniciar';
+      if (diffLabel) {
+        catEl.textContent = '🕊️ Días difíciles';
+        diffEl.textContent = diffLabel;
+        diffEl.classList.remove('hidden');
       } else {
-        if (timerSeconds <= 0) timerSeconds = timerMinutes * 60;
-        timerRunning = true;
-        btn.textContent = 'Pausar';
-        timerInterval = setInterval(() => {
-          timerSeconds--;
-          updateTimerDisplay();
-          if (timerSeconds <= 0) {
-            clearInterval(timerInterval);
-            timerRunning = false;
-            btn.textContent = 'Iniciar';
-            incrementBlocksToday();
-            playSoftChime();
-            showToast('⏰ Bloque finalizado y sumado a tu cuenta de hoy. Toma un breve descanso.');
-          }
-        }, 1000);
+        catEl.textContent = q.category;
+        diffEl.classList.add('hidden');
       }
     }
 
-    function resetTimer() {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      timerSeconds = timerMinutes * 60;
-      document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
-      updateTimerDisplay();
+    function openAddQuoteModal() {
+      document.getElementById('add-quote-modal').classList.remove('hidden');
+      document.getElementById('new-quote-text').focus();
     }
 
-    function playSoftChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.25);
-          gain.gain.setValueAtTime(0.001, now + i * 0.25);
-          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.25 + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.25 + 1.4);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.25);
-          osc.stop(now + i * 0.25 + 1.5);
-        });
-      } catch (e) {
-        console.warn('No se pudo reproducir el sonido:', e);
+    function closeAddQuoteModal() {
+      document.getElementById('add-quote-modal').classList.add('hidden');
+    }
+
+    function saveNewQuote() {
+      const category = document.getElementById('new-quote-category').value;
+      const rawText = document.getElementById('new-quote-text').value.trim();
+      const source = document.getElementById('new-quote-source').value.trim() || 'Cuaderno personal';
+      if (!rawText) {
+        showToast('Escribe el texto de la frase.');
+        return;
       }
+      const formattedText = rawText.startsWith('«') ? rawText : `«${rawText}»`;
+      const newQ = { category, text: formattedText, source };
+      if (!Array.isArray(appState.customQuotes)) appState.customQuotes = [];
+      appState.customQuotes.push(newQ);
+      saveAppState();
+
+      quoteUI.activeCategory = category;
+      quoteUI.difficultLabel = null;
+      quoteUI.currentQuote = newQ;
+
+      document.getElementById('new-quote-text').value = '';
+      document.getElementById('new-quote-source').value = '';
+      closeAddQuoteModal();
+      renderSaintsBanner();
+      showToast('Frase añadida a tu cuaderno y guardada.');
     }
 
-    // Export / Import JSON
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Exportar / Importar JSON unificado
+    function exportAllJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mandalart_plan_36m_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `Mandalart-Unificado-2027-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Respaldo JSON descargado.');
+      showToast('Respaldo JSON unificado exportado correctamente.');
     }
 
-    function triggerImportJSON() {
-      document.getElementById('import-file-input').click();
-    }
-
-    function handleImportJSON(e) {
-      const file = e.target.files[0];
+    function importAllJSON(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = (e) => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && parsed.centralGoal && Array.isArray(parsed.pillars) && parsed.pillars.length === 8) {
-            state.data = parsed;
-            saveState();
-            renderAll();
-            showToast('Plan importado correctamente.');
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.vida && parsed.carrera) {
+            if (!Array.isArray(parsed.customQuotes)) parsed.customQuotes = [];
+            appState = parsed;
+            saveAppState();
+            if (ui.activeTab === 'today') renderTodayView();
+            else renderBoardView();
+            showToast('Respaldo importado con éxito.');
           } else {
-            showToast('El archivo JSON no tiene el formato válido.');
+            showToast('El archivo JSON no tiene el formato unificado válido.');
           }
         } catch (err) {
           showToast('Error al leer el archivo JSON.');
         }
       };
       reader.readAsText(file);
-      e.target.value = '';
+      event.target.value = '';
     }
 
-    // DAILY JOURNAL (Bitácora)
-    function openJournalModal() {
-      renderJournalList();
-      const modal = document.getElementById('journal-modal-backdrop');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('journal-entry-input').focus();
+    // Temporizador Pomodoro con sonido suave (Web Audio API)
+    let pomoTotalSeconds = 25 * 60;
+    let pomoRemaining = 25 * 60;
+    let pomoInterval = null;
+    let pomoRunning = false;
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoRemaining / 60)).padStart(2, '0');
+      const s = String(pomoRemaining % 60).padStart(2, '0');
+      const disp = document.getElementById('pomo-display');
+      if (disp) disp.textContent = `${m}:${s}`;
     }
 
-    function closeJournalModal() {
-      const modal = document.getElementById('journal-modal-backdrop');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function setPomodoro(minutes) {
+      pausePomodoro();
+      pomoTotalSeconds = minutes * 60;
+      pomoRemaining = pomoTotalSeconds;
+      updatePomoUI();
+      document.querySelectorAll('.pomo-preset').forEach(btn => {
+        if (btn.textContent === `${minutes}m`) {
+          btn.className = 'pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#3D3530] text-[#FAF9F5] font-medium transition';
+        } else {
+          btn.className = 'pomo-preset px-2 py-1 text-[11px] rounded-lg bg-[#F5F0E8] hover:bg-[#EAE2D5] text-[#3D3530] font-medium transition';
+        }
+      });
     }
 
-    function renderJournalList() {
-      const list = document.getElementById('journal-entries-list');
-      if (!state.journal.length) {
-        list.innerHTML = `<p class="text-xs text-[#A3958B] text-center py-6">Aún no hay entradas. Escribe tu primer logro de la tarde hoy.</p>`;
-        return;
+    function togglePomodoro() {
+      if (pomoRunning) {
+        pausePomodoro();
+      } else {
+        pomoRunning = true;
+        document.getElementById('pomo-toggle-btn').textContent = 'Pausar';
+        document.getElementById('pomo-status-dot').classList.add('animate-ping');
+        pomoInterval = setInterval(() => {
+          if (pomoRemaining > 0) {
+            pomoRemaining--;
+            updatePomoUI();
+          } else {
+            pausePomodoro();
+            playGentleChime();
+            showToast('🌿 Tiempo completado. Toma un respiro sereno.');
+          }
+        }, 1000);
       }
-      list.innerHTML = state.journal.map((item, idx) => `
-        <div class="bg-white border border-[#E5DCD3] rounded-xl px-3.5 py-2.5 flex items-start justify-between gap-2 group">
-          <div>
-            <span class="text-[10px] font-bold text-[#786B63]">${escapeHtml(item.date)}</span>
-            <p class="text-xs text-[#3D3530] leading-relaxed">${escapeHtml(item.text)}</p>
-          </div>
-          <button onclick="deleteJournalEntry(${idx})" class="opacity-0 group-hover:opacity-100 text-[#A8988B] hover:text-rose-700 text-xs px-1 transition" title="Eliminar entrada">✕</button>
-        </div>
-      `).join('');
     }
 
-    function addJournalEntry(e) {
-      e.preventDefault();
-      const input = document.getElementById('journal-entry-input');
-      const text = input.value.trim();
-      if (!text) return;
-      state.journal.unshift({ date: todayISO(), text });
-      saveJournal();
-      input.value = '';
-      renderJournalList();
-      showToast('Logro guardado en tu bitácora.');
+    function pausePomodoro() {
+      pomoRunning = false;
+      clearInterval(pomoInterval);
+      const btn = document.getElementById('pomo-toggle-btn');
+      const dot = document.getElementById('pomo-status-dot');
+      if (btn) btn.textContent = 'Iniciar';
+      if (dot) dot.classList.remove('animate-ping');
     }
 
-    function deleteJournalEntry(idx) {
-      state.journal.splice(idx, 1);
-      saveJournal();
-      renderJournalList();
+    function resetPomodoro() {
+      pausePomodoro();
+      pomoRemaining = pomoTotalSeconds;
+      updatePomoUI();
     }
 
-    // RESTORE ORIGINAL PLAN MODAL
-    function openResetConfirmModal() {
-      const modal = document.getElementById('reset-modal-backdrop');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResetConfirmModal() {
-      const modal = document.getElementById('reset-modal-backdrop');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmResetPlan() {
-      state.data = buildDefaultData();
-      state.todayHighlights = [];
-      clearActiveFocus();
-      saveState();
-      closeResetConfirmModal();
-      renderAll();
-      showToast('Plan original restaurado correctamente.');
-    }
-
-    // Keyboard shortcut: Esc closes open drawer or modals
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeEditModal();
-        closeJournalModal();
-        closeResetConfirmModal();
-        closeDrawer();
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [528, 660].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.25);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.25 + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.25 + 1.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.25);
+          osc.stop(now + idx * 0.25 + 1.9);
+        });
+      } catch (e) {
+        console.warn('Audio no disponible:', e);
       }
-    });
+    }
 
-    // Initialize
     window.addEventListener('DOMContentLoaded', () => {
-      updateTimerDisplay();
-      updateBlocksUI();
-      renderAll();
+      updateDualProgress();
+      updatePomoUI();
+      switchTab('today');
     });
   </script>
 </body>
